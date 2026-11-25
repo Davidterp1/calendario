@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>24 Días Contigo — Halloween Town en Navidad</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y ESTILOS BASE (ESTÉTICA PESADILLA ANTES DE NAVIDAD)
+       ========================================================================== */
+    :root {
+      --sky-top: #070312;
+      --sky-mid: #16092b;
+      --sky-bottom: #26123d;
+      --bone-white: #f3e8ff;
+      --mist-color: rgba(192, 132, 252, 0.14);
+      --pumpkin: #f97316;
+      --pumpkin-glow: rgba(249, 115, 22, 0.7);
+      --gold: #fbbf24;
+      --ectoplasm: #34d399;
+      --ectoplasm-glow: rgba(52, 211, 153, 0.45);
+      --violet-accent: #a855f7;
+      --manor-dark: #140c1c;
+      --manor-wall: #1f142b;
+      --iron-border: #4c1d95;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bottom) 82%, #1a1026 100%);
+      color: var(--bone-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .spooky-fog {
+      position: fixed;
+      bottom: 0;
+      left: -10%;
+      width: 120%;
+      height: 180px;
+      background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.16) 0%, rgba(15, 7, 26, 0) 75%);
+      pointer-events: none;
+      z-index: 2;
+      animation: fogDrift 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes fogDrift {
+      0% { transform: translateX(-3%) scaleY(0.95); opacity: 0.6; }
+      100% { transform: translateX(3%) scaleY(1.08); opacity: 0.95; }
+    }
+
+    .fairy-lights {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0.65rem 0.5rem 1.25rem;
+      border-bottom: 2px solid rgba(168, 85, 247, 0.25);
+      background: rgba(7, 3, 18, 0.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .bulb {
+      width: 14px;
+      height: 20px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      animation: twinkle 1.8s infinite alternate;
+      transition: opacity 0.3s, box-shadow 0.3s;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 4px;
+      width: 6px;
+      height: 5px;
+      background: #1e1b4b;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #f97316; box-shadow: 0 0 15px #f97316; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #a855f7; box-shadow: 0 0 15px #a855f7; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #10b981; box-shadow: 0 0 15px #10b981; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #fbbf24; box-shadow: 0 0 15px #fbbf24; animation-delay: 1.35s; }
+
+    body.lights-off .bulb {
+      opacity: 0.2;
+      box-shadow: none;
+      animation: none;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.5; transform: scale(0.94) rotate(-3deg); }
+      100% { opacity: 1; transform: scale(1.1) rotate(3deg); }
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 800px;
+      padding: 1.6rem 1rem 0.8rem;
+    }
+
+    .nightmare-moon {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fef3c7, #fde047 55%, #f59e0b 100%);
+      box-shadow: 0 0 50px rgba(251, 191, 36, 0.55), 0 0 90px rgba(168, 85, 247, 0.35);
+      margin: 0 auto 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nightmare-moon::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: -6px;
+      width: 96px;
+      height: 34px;
+      background: #0d061a;
+      border-radius: 55% 45% 0 0;
+      transform: rotate(-6deg);
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      background: linear-gradient(90deg, #fbbf24 0%, #f97316 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.85));
+      letter-spacing: 1px;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      color: #e9d5ff;
+      font-size: 1.05rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .ambiance-bar {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .pill-btn {
+      background: rgba(20, 12, 28, 0.82);
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      color: var(--bone-white);
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .pill-btn:hover {
+      background: rgba(249, 115, 22, 0.22);
+      border-color: var(--pumpkin);
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.35);
+    }
+
+    /* ==========================================================================
+       2. ESCENARIO DE LA MANSIÓN GÓTICA DE ADVIENTO
+       ========================================================================== */
+    .village-scene {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1120px;
+      margin-top: 1.2rem;
+      padding: 0 1rem 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .scenery-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 1.5rem;
+      margin-bottom: -14px;
+      pointer-events: none;
+    }
+
+    .cabin-wrapper {
+      position: relative;
+      width: 200px;
+      height: 135px;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -12px;
+      right: 36px;
+      width: 15px;
+      height: 15px;
+      background: rgba(216, 180, 254, 0.45);
+      border-radius: 50%;
+      animation: riseSmoke 4s infinite ease-out;
+    }
+    .smoke:nth-child(2) { animation-delay: 1.3s; }
+    .smoke:nth-child(3) { animation-delay: 2.6s; }
+
+    @keyframes riseSmoke {
+      0% { transform: translateY(0) scale(0.7); opacity: 0.75; }
+      100% { transform: translateY(-60px) translateX(20px) scale(2.3); opacity: 0; }
+    }
+
+    .advent-mansion {
+      width: 100%;
+      background: linear-gradient(180deg, #231433 0%, #12091c 100%);
+      border: 4px solid #581c87;
+      border-radius: 20px 20px 14px 14px;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.85), inset 0 0 50px rgba(88, 28, 135, 0.35);
+      position: relative;
+      padding: 2.3rem 1.5rem 2.5rem;
+    }
+
+    .mansion-roof {
+      position: relative;
+      width: 103%;
+      left: -1.5%;
+      height: 36px;
+      background: linear-gradient(180deg, #e9d5ff 0%, #94a3b8 65%, #3b0764 100%);
+      border-radius: 28px 28px 14px 14px;
+      margin-bottom: -14px;
+      z-index: 6;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65);
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+    }
+
+    .icicle {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 20px solid rgba(216, 180, 254, 0.85);
+      transform: translateY(18px);
+    }
+
+    .windows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .window-door {
+      aspect-ratio: 4 / 4.5;
+      border-radius: 50% 50% 8px 8px / 28% 28% 8px 8px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0.5rem 0.7rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 3px solid #581c87;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .window-door::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: #e9d5ff;
+      border-top: 2px solid #a855f7;
+    }
+
+    .window-pane-cross {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-top: 2px solid rgba(15, 7, 26, 0.45);
+      top: 52%;
+    }
+
+    .window-door.locked {
+      background: linear-gradient(180deg, #0b0614 0%, #170d26 100%);
+      border-color: #3b2654;
+      opacity: 0.88;
+      cursor: not-allowed;
+    }
+
+    .window-door.unlocked {
+      background: radial-gradient(circle at center, #fef08a 0%, #f97316 78%, #9a3412 100%);
+      border-color: var(--gold);
+      box-shadow: 0 0 24px var(--pumpkin-glow);
+      animation: lanternPulse 2.2s infinite alternate;
+      color: #270902;
+    }
+
+    @keyframes lanternPulse {
+      0% { box-shadow: 0 0 14px rgba(249, 115, 22, 0.45); transform: translateY(0); }
+      100% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.9); transform: translateY(-3px); }
+    }
+
+    .window-door.opened {
+      background: radial-gradient(circle at center, #d1fae5 0%, #10b981 78%, #064e3b 100%);
+      border-color: #6ee7b7;
+      color: #022c22;
+      box-shadow: 0 0 16px var(--ectoplasm-glow);
+    }
+
+    .window-door:not(.locked):hover {
+      transform: translateY(-5px) scale(1.03);
+    }
+
+    .win-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .win-number {
+      font-size: 1.9rem;
+      font-weight: 900;
+      z-index: 2;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .window-door.locked .win-number {
+      color: #7e6999;
+      text-shadow: none;
+    }
+
+    .win-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      z-index: 2;
+      margin-bottom: 6px;
+      background: rgba(0, 0, 0, 0.28);
+      color: inherit;
+    }
+
+    .window-door.locked .win-label {
+      color: #8b75a8;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .snow-ground {
+      width: 100%;
+      height: 46px;
+      background: linear-gradient(180deg, #e9d5ff 0%, #94a3b8 55%, #3b0764 100%);
+      border-radius: 50% 50% 0 0 / 22px 22px 0 0;
+      margin-top: -12px;
+      box-shadow: 0 -6px 24px rgba(168, 85, 247, 0.35);
+    }
+
+    /* ==========================================================================
+       3. MODAL PRINCIPAL DE REGALOS Y MINIJUEGOS
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 2, 14, 0.88);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      z-index: 100;
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: linear-gradient(180deg, #1e112e 0%, #0e0717 100%);
+      border: 2px solid var(--pumpkin);
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(168, 85, 247, 0.25);
+      transition: background 0.5s, border-color 0.5s;
+    }
+
+    .modal-content.horror-mode {
+      background: radial-gradient(circle at center, #1f0508 0%, #050102 100%);
+      border-color: #dc2626;
+      box-shadow: 0 0 55px rgba(220, 38, 38, 0.4);
+      animation: subtleFlicker 4s infinite;
+    }
+
+    @keyframes subtleFlicker {
+      0%, 96%, 100% { opacity: 1; }
+      97% { opacity: 0.86; }
+      98% { opacity: 1; }
+      99% { opacity: 0.8; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--bone-white);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background: rgba(249, 115, 22, 0.3);
+    }
+
+    .modal-title {
+      color: var(--gold);
+      font-size: 1.65rem;
+      margin-bottom: 1rem;
+      padding-right: 2rem;
+    }
+
+    .modal-content.horror-mode .modal-title {
+      color: #ef4444;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .modal-body {
+      line-height: 1.65;
+      font-size: 1.05rem;
+      color: #f3e8ff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #140702;
+      font-weight: 800;
+      border: none;
+      padding: 0.7rem 1.3rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: transform 0.15s, filter 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #27173b;
+      color: #f3e8ff;
+      border: 1px solid #581c87;
+      padding: 0.65rem 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #3b2259;
+    }
+
+    .btn-horror {
+      background: #7f1d1d;
+      color: #fecaca;
+      border: 1px solid #ef4444;
+      padding: 0.75rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      margin-top: 0.8rem;
+      margin-right: 0.6rem;
+      transition: background 0.2s;
+    }
+
+    .btn-horror:hover {
+      background: #991b1b;
+    }
+
+    /* ==========================================================================
+       4. ESTILOS DE LOS 3 MINIJUEGOS ESPECIALES
+       ========================================================================== */
+    .escape-room-stage {
+      background: linear-gradient(180deg, #231130 0%, #14091c 75%, #2e153d 75%, #190b24 100%);
+      border: 2px solid #6b21a8;
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin: 1rem 0;
+      position: relative;
+    }
+
+    .room-objects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .room-item {
+      background: rgba(14, 7, 23, 0.85);
+      border: 1px solid #7e22ce;
+      border-radius: 12px;
+      padding: 0.8rem 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .room-item:hover {
+      border-color: var(--pumpkin);
+      transform: translateY(-3px);
+      background: rgba(39, 23, 59, 0.95);
+    }
+
+    .room-item.inspected {
+      border-color: #34d399;
+      background: rgba(6, 78, 59, 0.35);
+    }
+
+    .room-item .obj-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .room-item .obj-name {
+      font-size: 0.82rem;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .clue-screen {
+      background: #090410;
+      border-left: 4px solid var(--pumpkin);
+      padding: 0.9rem 1rem;
+      border-radius: 0 8px 8px 0;
+      min-height: 64px;
+      font-size: 0.95rem;
+      color: #f3e8ff;
+      margin-bottom: 1rem;
+    }
+
+    .safe-box {
+      background: #170d26;
+      border: 2px solid #581c87;
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .safe-box input {
+      background: #090410;
+      border: 2px solid var(--pumpkin);
+      color: #4ade80;
+      font-family: 'Courier New', monospace;
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 6px;
+      text-align: center;
+      width: 140px;
+      padding: 0.45rem;
+      border-radius: 8px;
+    }
+
+    .er-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #090410;
+      border: 1px solid #6b21a8;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      margin-bottom: 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .er-inventory {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .inv-badge {
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid var(--pumpkin);
+      color: #fed7aa;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .typewriter-box {
+      font-family: 'Courier New', Courier, monospace;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid #450a0a;
+      padding: 1.35rem;
+      border-radius: 10px;
+      color: #fca5a5;
+      margin: 0.9rem 0;
+      line-height: 1.75;
+      font-size: 0.98rem;
+      box-shadow: inset 0 0 25px rgba(127, 29, 29, 0.25);
+    }
+
+    .typewriter-box p { margin-bottom: 0.95rem; }
+    .typewriter-box p:last-child { margin-bottom: 0; }
+
+    .horror-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      background: rgba(69, 10, 10, 0.45);
+      border: 1px solid #7f1d1d;
+      padding: 0.65rem 0.95rem;
+      border-radius: 8px;
+      margin-top: 0.6rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.85rem;
+      color: #fecaca;
+    }
+
+    .horror-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #1f0707;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+
+    .horror-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7f1d1d, #ef4444);
+      transition: width 0.4s ease;
+    }
+
+    .detective-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1rem 0;
+      border-bottom: 1px solid #4c1d95;
+      padding-bottom: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: #170d26;
+      color: #c4b5fd;
+      border: 1px solid #4c1d95;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn.active {
+      background: var(--pumpkin);
+      color: #140702;
+      border-color: var(--pumpkin);
+    }
+
+    .suspect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.7rem;
+      margin: 0.8rem 0;
+    }
+
+    .suspect-card {
+      background: #0e0717;
+      border: 1px solid #4c1d95;
+      border-radius: 10px;
+      padding: 0.75rem;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .suspect-card:hover, .suspect-card.selected {
+      border-color: var(--pumpkin);
+      background: #231433;
+    }
+
+    .deduction-form {
+      display: grid;
+      gap: 0.75rem;
+      background: #0e0717;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid #4c1d95;
+    }
+
+    .deduction-form select {
+      width: 100%;
+      padding: 0.6rem;
+      background: #1e112e;
+      color: white;
+      border: 1px solid #6b21a8;
+      border-radius: 6px;
+      margin-top: 0.25rem;
+    }
+
+    .notebook-box {
+      background: #090410;
+      border: 1px solid #4c1d95;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       5. ESTÉTICA UNIFICADA DE PASE / VALE DE HALLOWEEN TOWN + CAJA ANILLO (DÍA 24)
+       ========================================================================== */
+    .nightmare-pass {
+      background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 45%, #f97316 100%);
+      color: #270902;
+      border: 3px dashed #7c2d12;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 0.6rem 0;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(249, 115, 22, 0.35);
+    }
+
+    .nightmare-pass::before, .nightmare-pass::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      background: #150b21;
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+    .nightmare-pass::before { left: -14px; }
+    .nightmare-pass::after { right: -14px; }
+
+    .pass-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(124, 45, 18, 0.35);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.8rem;
+    }
+
+    .pass-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #7c2d12;
+      margin-bottom: 0.55rem;
+    }
+
+    .pass-body p {
+      line-height: 1.65;
+      font-size: 1.02rem;
+    }
+
+    .pass-footer {
+      margin-top: 1.05rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed rgba(124, 45, 18, 0.45);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .nightmare-pass.spectral {
+      background: linear-gradient(135deg, #f3e8ff 0%, #d8b4fe 50%, #9333ea 100%);
+      color: #1e0536;
+      border-color: #4c1d95;
+      box-shadow: 0 12px 30px rgba(147, 51, 234, 0.35);
+    }
+    .nightmare-pass.spectral .pass-title { color: #3b0764; }
+    .nightmare-pass.spectral .pass-header,
+    .nightmare-pass.spectral .pass-footer { border-color: rgba(59, 7, 100, 0.35); }
+
+    .ring-stage {
+      text-align: center;
+      padding: 1.6rem 1rem;
+      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.2) 0%, rgba(14, 7, 23, 0.85) 75%);
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      border-radius: 18px;
+      margin: 1rem 0;
+    }
+
+    .velvet-box {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(145deg, #4c1d95, #1e0536);
+      border: 3px solid var(--gold);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 28px rgba(168, 85, 247, 0.45);
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s;
+    }
+
+    .velvet-box:hover {
+      transform: scale(1.06);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85), 0 0 42px rgba(249, 115, 22, 0.7);
+    }
+
+    .velvet-box.opened {
+      background: radial-gradient(circle at center, #fef3c7 0%, #7e22ce 65%, #1e0536 100%);
+      animation: ringGlow 2s infinite alternate;
+    }
+
+    @keyframes ringGlow {
+      0% { box-shadow: 0 0 25px rgba(168, 85, 247, 0.6); }
+      100% { box-shadow: 0 0 55px rgba(251, 191, 36, 0.95); }
+    }
+
+    .ring-icon {
+      font-size: 4.2rem;
+      animation: floatRing 2.5s ease-in-out infinite;
+    }
+
+    @keyframes floatRing {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.08); }
+    }
+
+    .toast-notice {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: #14091c;
+      border: 2px solid var(--pumpkin);
+      color: var(--bone-white);
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+      z-index: 200;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast-notice.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dev-controls {
+      position: relative;
+      z-index: 10;
+      margin: 1rem auto 2.5rem;
+      padding: 0.75rem 1.2rem;
+      background: rgba(20, 12, 28, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: #c4b5fd;
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (max-width: 600px) {
+      .scenery-header { padding: 0 0.5rem; }
+      .cabin-wrapper { width: 145px; height: 105px; }
+      .windows-grid { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+      .advent-mansion { padding: 1.5rem 0.8rem 1.8rem; }
+      .modal-content { padding: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snowCanvas"></canvas>
+  <div class="spooky-fog"></div>
+
+  <div class="fairy-lights" id="fairyLights"></div>
+
+  <header>
+    <div class="nightmare-moon" aria-hidden="true"></div>
+    <h1>🎃 24 Días Contigo 🎄</h1>
+    <p>Un rincón entre Halloween Town y la Navidad. Cada ventana de nuestra mansión guarda un hechizo, un juego o una sorpresa para ti.</p>
+    <div class="ambiance-bar">
+      <button class="pill-btn" id="toggleLightsBtn">🕯️ Apagar/Encender Faroles</button>
+      <button class="pill-btn" id="toggleSnowBtn">❄️ Tormenta Espectral</button>
+    </div>
+  </header>
+
+  <section class="village-scene">
+    <div class="scenery-header">
+      <div class="cabin-wrapper">
+        <div class="smoke"></div>
+        <div class="smoke"></div>
+        <div class="smoke"></div>
+        <svg viewBox="0 0 210 135" width="100%" height="100%">
+          <path d="M22,26 Q28,18 33,25 Q38,18 44,26 Q38,24 33,28 Q28,24 22,26 Z" fill="#090410" />
+          <path d="M168,18 Q173,12 177,17 Q181,12 186,18 Q181,16 177,20 Q173,16 168,18 Z" fill="#090410" />
+          <polygon points="136,20 156,22 153,58 134,58" fill="#3b2654" />
+          <rect x="131" y="17" width="28" height="6" fill="#e9d5ff" rx="2" />
+          <rect x="35" y="64" width="130" height="68" fill="#231433" rx="4" />
+          <polygon points="18,67 100,14 182,67" fill="#3b0764" />
+          <polyline points="18,67 100,14 182,67" fill="none" stroke="#e9d5ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M88,132 L88,96 Q100,82 112,96 L112,132 Z" fill="#12091c" />
+          <rect x="50" y="84" width="22" height="24" fill="#f97316" rx="4" />
+          <rect x="128" y="84" width="22" height="24" fill="#f97316" rx="4" />
+          <ellipse cx="26" cy="122" rx="12" ry="10" fill="#f97316" />
+          <polygon points="16,114 26,101 35,114" fill="#dc2626" />
+          <circle cx="26" cy="100" r="3" fill="#ffffff" />
+        </svg>
+      </div>
+
+      <div style="width: 130px; height: 140px;">
+        <svg viewBox="0 0 130 140" width="100%" height="100%">
+          <path d="M58,140 Q62,120 56,106 L70,106 Q74,122 72,140 Z" fill="#1e0b36" />
+          <polygon points="65,12 22,64 106,62" fill="#1e1b4b" />
+          <polygon points="63,36 14,90 114,88" fill="#312e81" />
+          <polygon points="66,60 8,114 120,112" fill="#3b0764" />
+          <polygon points="65,2 68,10 77,10 70,15 73,23 65,18 57,23 60,15 53,10 62,10" fill="#f97316" />
+          <circle cx="50" cy="52" r="4.5" fill="#f97316" />
+          <circle cx="76" cy="48" r="4.5" fill="#34d399" />
+          <circle cx="40" cy="80" r="5" fill="#c084fc" />
+          <circle cx="68" cy="76" r="5" fill="#fbbf24" />
+          <circle cx="88" cy="82" r="4.5" fill="#f97316" />
+          <circle cx="32" cy="104" r="5" fill="#34d399" />
+          <circle cx="64" cy="100" r="5.5" fill="#c084fc" />
+          <circle cx="94" cy="103" r="5" fill="#fbbf24" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="mansion-roof" id="mansionRoof"></div>
+
+    <div class="advent-mansion">
+      <div class="windows-grid" id="calendarGrid"></div>
+    </div>
+
+    <div class="snow-ground"></div>
+  </section>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" id="modalContent">
+      <button class="close-btn" id="closeModal" aria-label="Cerrar">&times;</button>
+      <h2 class="modal-title" id="modalTitle">Día X</h2>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-notice" id="toastNotice"></div>
+
+  <div class="dev-controls">
+    <span>🦇 Modo Creador:</span>
+    <button class="btn-secondary" id="toggleTestMode">Desbloquear todos los días (Prueba)</button>
+    <button class="btn-secondary" id="resetProgress">Reiniciar progreso</button>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. CONFIGURACIÓN DE LOS 24 REGALOS Y MINIJUEGOS (HALLOWEEN + NAVIDAD)
+       ========================================================================== */
+    const regalos = {
+      1: {
+        titulo: "Día 1: ",
+        icono: "🐱",
+        sello: "Criatura de la Mansión",
+        cabecera: "¡Te he regalado un gato!",
+        texto: "¡Feliz 1 de diciembre! La mansión necesitaba un compañero de aventuras con ronroneos incluidos, así que hoy llega a tu vida un gato muy especial. ¡A disfrutarlo y a darle mil mimos!",
+        pieIzq: "Adopción / regalo oficial",
+        pieDer: "Ronroneos asegurados 🐾"
+      },
+      2: {
+        titulo: "Día 2: ¡Está vivo! Energía para tu móvil",
+        icono: "⚡",
+        sello: "Experimento del Dr. Finkelstein",
+        cabecera: "Un Cargador Nuevo para Resucitar tu Batería",
+        texto: "Como no podías seguir este calendario con el cargador roto y el móvil al 1%, hoy toca devolverle la vida con una descarga de energía fresca. ¡Búscalo, que ya está listo para estrenar!",
+        pieIzq: "Carga al 100% garantizada",
+        pieDer: "Para que no te pierdas ni un día ⚡"
+      },
+      3: {
+        titulo: "Día 3: El Tesoro Más Buscado de Halloween Town",
+        icono: "🧥",
+        sello: "Vale Oficial de Entrega Especial",
+        cabecera: "Tu Chaqueta de Adidas",
+        texto: "¿Te acuerdas de aquella chaqueta de Adidas que te encantó pero estaba imposible de precio? ¡Pues la he conseguido para ti! El trineo de Jack viene volando con ella desde muy lejos: si aún no ha aterrizado hoy, este vale te la reserva oficialmente hasta que llegue a tus manos.",
+        pieIzq: "Estado: En camino en el trineo 🛷",
+        pieDer: "Canjeable en cuanto aterrice 🖤"
+      },
+      4: {
+        titulo: "Día 4: Poción de Cacao Oscuro",
+        icono: "🍫",
+        sello: "Alijo de Dulces Oscuros",
+        cabecera: "Reserva Secreta de Chocolate",
+        texto: "He guardado un alijo de chocolate para sobrevivir al invierno más frío. Hoy te toca tu dulce favorito sin compartir (a menos que quieras).",
+        pieIzq: "Edición limitada",
+        pieDer: "100% cacao y cariño 👻"
+      },
+      5: {
+        titulo: "Día 5: Vale por un Masaje Descontracturante",
+        icono: "🕯️",
+        sello: "Ritual de Relajación",
+        cabecera: "Sesión de Spa a la Luz de las Velas",
+        texto: "30 minutos de masaje de espalda y cuello con música ambiental para espantar todos los males de la semana.",
+        pieIzq: "Canjeable hoy mismo",
+        pieDer: "100% Garantizado 👻"
+      },
+      6: {
+        titulo: "Día 6: Paseo nocturno bajo las luces",
+        icono: "🌙",
+        sello: "Ruta de la Luna Llena",
+        cabecera: "Paseo Bajo las Luces de Invierno",
+        texto: "Abrígate bien: hoy salimos a dar un paseo nocturno de la mano para ver las luces navideñas de la ciudad como dos criaturas de la noche.",
+        pieIzq: "Incluye abrazo de abrigo",
+        pieDer: "Noche mágica ❄️"
+      },
+      7: {
+        titulo: "Día 7: Cena sin cocinar ni fregar",
+        icono: "🍕",
+        sello: "Banquete de la Mansión",
+        cabecera: "Noche Libre de Fogones",
+        texto: "Hoy la cocina descansa. Pedimos exactamente lo que te apetezca cenar y yo me encargo de recogerlo absolutamente todo.",
+        pieIzq: "Cero platos por lavar",
+        pieDer: "A tu servicio 🦇"
+      },
+      8: {
+        titulo: "Día 8: Recuerdo favorito del año",
+        icono: "📸",
+        sello: "Archivo de la Memoria",
+        cabecera: "Mi Momento Favorito Contigo",
+        texto: "De todas nuestras aventuras juntos este año, me quedo con cada vez que me haces reír hasta que me duele la barriga. Eres mi persona favorita en este mundo y en el más allá.",
+        pieIzq: "Recuerdo inmortalizado",
+        pieDer: "Te quiero infinito 💜"
+      },
+      9: {
+        titulo: "Día 9: Noche de juegos de mesa",
+        icono: "🎲",
+        sello: "Tablero de Halloween Town",
+        cabecera: "Duelo de Juegos y Postre",
+        texto: "Elige nuestro juego de mesa o cartas favorito. Si ganas tú, eliges el postre de mañana; si gano yo... también lo eliges tú.",
+        pieIzq: "Trampas prohibidas",
+        pieDer: "Revancha incluida 🎲"
+      },
+      10: {
+        titulo: "Día 10: Escape Room — La Cripta de Santa",
+        icono: "🗝️",
+        especial: "escapeRoom"
+      },
+      11: {
+        titulo: "Día 11: Vale por un «Sí a todo»",
+        icono: "🔮",
+        sello: "Talismán Supremo",
+        cabecera: "Comodín: Tú Decides el Plan",
+        texto: "Úsalo para elegir restaurante, película, escapada de tarde o capricho sin debate alguno.",
+        pieIzq: "Un solo uso mágico",
+        pieDer: "Sin preguntas ✨"
+      },
+      12: {
+        titulo: "Día 12: Sesión de fotos improvisada",
+        icono: "🦇",
+        sello: "Retrato de Temporada",
+        cabecera: "Posado Gótico-Navideño",
+        texto: "Hoy nos hacemos unas fotos juntos con jerseys navideños (o estilo gótico) para guardar el recuerdo de estas fiestas.",
+        pieIzq: "Vale por poses épicas",
+        pieDer: "Álbum de invierno 📸"
+      },
+      13: {
+        titulo: "Día 13: Martes 13 de Buena Suerte",
+        icono: "🐈‍⬛",
+        sello: "Amuleto del Gato Negro",
+        cabecera: "Un Deseo Extra de Suerte",
+        texto: "Dicen que el 13 da mala suerte, pero desde que te conocí me tocó el premio gordo todos los días. Hoy tienes derecho a un deseo extra.",
+        pieIzq: "Suerte de nuestro lado",
+        pieDer: "Pide un deseo 🌙"
+      },
+      14: {
+        titulo: "Día 14: Postre casero o de pastelería",
+        icono: "🧁",
+        sello: "Poción Dulce",
+        cabecera: "Merienda Especial para Dos",
+        texto: "Hoy merendamos algo delicioso juntos. Tú eliges el sitio o la receta y yo me encargo de que aparezca por arte de magia.",
+        pieIzq: "Calorías de felicidad",
+        pieDer: "Dulce noche 🧁"
+      },
+      15: {
+        titulo: "Día 15: Relato Interactivo — La Ventana 15",
+        icono: "👻",
+        especial: "horrorStory"
+      },
+      16: {
+        titulo: "Día 16: Cita sorpresa en la ciudad",
+        icono: "🎭",
+        sello: "Invitación Misteriosa",
+        cabecera: "Cita Sorpresa Planeada",
+        texto: "Prepárate este fin de semana porque tengo planeada una cita especial para los dos. Solo tienes que traer ganas de pasarlo bien.",
+        pieIzq: "Detalles confidenciales",
+        pieDer: "Nos vemos allí 🎭"
+      },
+      17: {
+        titulo: "Día 17: Carta desde el otro lado",
+        icono: "💌",
+        sello: "Pergamino del Corazón",
+        cabecera: "Nota Sin Motivo Especial",
+        texto: "Quería recordarte hoy, sin motivo especial, lo muchísimo que te quiero y lo feliz que me hace construir nuestra propia historia rara y maravillosa.",
+        pieIzq: "Lacrado con cariño",
+        pieDer: "Siempre contigo 💌"
+      },
+      18: {
+        titulo: "Día 18: Noche de tapas o cena romántica",
+        icono: "🍷",
+        sello: "Banquete de Medianoche",
+        cabecera: "Cena Especial para Dos",
+        texto: "Tú eliges el restaurante o el menú especial en casa con velas y brindis incluido.",
+        pieIzq: "Válido cualquier noche",
+        pieDer: "Salud por nosotros 🥂"
+      },
+      19: {
+        titulo: "Día 19: Tarde de sofá y cero obligaciones",
+        icono: "🛋️",
+        sello: "Tregua Invernal",
+        cabecera: "Modo Reposo Absoluto",
+        texto: "Hoy queda terminantemente prohibido estresarse. Manta, serie, bebida caliente y mimos ilimitados.",
+        pieIzq: "Alarmas apagadas",
+        pieDer: "Mimos ilimitados 🛋️"
+      },
+      20: {
+        titulo: "Día 20: Pequeño detalle físico",
+        icono: "🎁",
+        sello: "Encomienda Real",
+        cabecera: "Sorpresa Fuera de la Pantalla",
+        texto: "Mira debajo de tu almohada o pregúntame por la «Caja N.º 20»... hoy hay un detallito real esperándote en el mundo físico.",
+        pieIzq: "Entrega en mano",
+        pieDer: "¡Búscalo ya! 🎁"
+      },
+      21: {
+        titulo: "Día 21: Solsticio de Invierno",
+        icono: "❄️",
+        sello: "Noche Más Larga del Año",
+        cabecera: "Brindis y Deseo de Solsticio",
+        texto: "Hoy es la noche más larga del año: el momento perfecto para pedir un deseo juntos y celebrarlo con chocolate caliente.",
+        pieIzq: "Magia de invierno",
+        pieDer: "Juntos en la noche ❄️"
+      },
+      22: {
+        titulo: "Día 22: Murder Mystery en la Mansión",
+        icono: "🔎",
+        especial: "murderMystery"
+      },
+      23: {
+        titulo: "Día 23: La víspera del gran final",
+        icono: "⏳",
+        sello: "Última Cuenta Atrás",
+        cabecera: "A un Paso de Nochebuena",
+        texto: "Solo queda una ventana en toda la mansión... Descansa bien esta noche porque mañana se abre el último secreto de este calendario.",
+        pieIzq: "Queda solo 1 día",
+        pieDer: "Dulces sueños ⏳"
+      },
+      24: {
+        titulo: "Día 24: El Tesoro Final de Nochebuena",
+        icono: "💍",
+        especial: "finalRing"
+      }
+    };
+
+    /* ==========================================================================
+       2. ESTADO, FECHAS Y RENDERIZADO DE LA MANSIÓN
+       ========================================================================== */
+    const STORAGE_KEY = "nightmare_advent_opened_v1";
+    let openedDays = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let testMode = false;
+
+    const calendarGrid = document.getElementById("calendarGrid");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalContent = document.getElementById("modalContent");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const toastNotice = document.getElementById("toastNotice");
+
+    const fairyLights = document.getElementById("fairyLights");
+    for (let i = 0; i < 26; i++) {
+      const b = document.createElement("div");
+      b.className = "bulb";
+      fairyLights.appendChild(b);
+    }
+    const mansionRoof = document.getElementById("mansionRoof");
+    for (let i = 0; i < 18; i++) {
+      const ic = document.createElement("div");
+      ic.className = "icicle";
+      mansionRoof.appendChild(ic);
+    }
+
+    function showToast(msg) {
+      toastNotice.textContent = msg;
+      toastNotice.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toastNotice.classList.remove("show"), 3200);
+    }
+
+    function isDayUnlocked(day) {
+      if (testMode) return true;
+      const now = new Date();
+      if (now.getMonth() === 11 && now.getDate() >= day) return true;
+      return false;
+    }
+
+    function renderCalendar() {
+      calendarGrid.innerHTML = "";
+      for (let day = 1; day <= 24; day++) {
+        const data = regalos[day];
+        const unlocked = isDayUnlocked(day);
+        const isOpened = openedDays.includes(day);
+
+        const card = document.createElement("div");
+        card.className = "window-door " + (!unlocked ? "locked" : isOpened ? "opened" : "unlocked");
+
+        const statusIcon = !unlocked ? "🔒" : data.icono;
+        const statusText = !unlocked ? "Cerrado" : isOpened ? "Abierto" : "¡Abrir!";
+
+        card.innerHTML = `
+          <div class="window-pane-cross"></div>
+          <div class="win-top"><span>${statusIcon}</span><span>Dic</span></div>
+          <div class="win-number">${day}</div>
+          <div class="win-label">${statusText}</div>
+        `;
+
+        card.addEventListener("click", () => {
+          if (!unlocked) {
+            showToast(`🦇 ¡Aún no! Esta ventana se abrirá el ${day} de diciembre.`);
+            return;
+          }
+          if (!openedDays.includes(day)) {
+            openedDays.push(day);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(openedDays));
+            renderCalendar();
+          }
+          openDayModal(day);
+        });
+
+        calendarGrid.appendChild(card);
+      }
+    }
+
+    function renderStandardPass(day, data) {
+      const isSpectral = day % 2 === 0;
+      const numCode = String(day).padStart(3, "0");
+      return `
+        <div class="nightmare-pass ${isSpectral ? "spectral" : ""}">
+          <div class="pass-header">
+            <span>${data.icono} ${data.sello}</span>
+            <span>N.º ${numCode}</span>
+          </div>
+          <div class="pass-title">${data.cabecera}</div>
+          <div class="pass-body">
+            <p>${data.texto}</p>
+          </div>
+          <div class="pass-footer">
+            <span>${data.pieIzq}</span>
+            <span>${data.pieDer}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function openDayModal(day) {
+      const data = regalos[day];
+      modalContent.classList.remove("horror-mode");
+      modalTitle.textContent = `${data.icono} ${data.titulo}`;
+
+      if (!data.especial) {
+        modalBody.innerHTML = renderStandardPass(day, data);
+      } else if (data.especial === "escapeRoom") {
+        renderEscapeRoom();
+      } else if (data.especial === "horrorStory") {
+        modalContent.classList.add("horror-mode");
+        renderHorrorStory(0);
+      } else if (data.especial === "murderMystery") {
+        renderMurderMystery();
+      } else if (data.especial === "finalRing") {
+        renderFinalRing();
+      }
+
+      modalOverlay.classList.add("active");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modalOverlay.classList.remove("active");
+    });
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) modalOverlay.classList.remove("active");
+    });
+
+    /* ==========================================================================
+       3. MINIJUEGO DÍA 10: ESCAPE ROOM DE LA CRIPTA DE SANTA
+       ========================================================================== */
+    function renderEscapeRoom() {
+      let cluesFound = new Set();
+      modalBody.innerHTML = `
+        <p>Has quedado encerrada en el taller secreto de Jack Skellington. Examina los objetos para descubrir la combinación de <strong>4 dígitos</strong> que abre el cofre navideño.</p>
+        <div class="er-hud">
+          <span>🕯️ Sala: Taller Embrujado</span>
+          <div class="er-inventory" id="erInv">Pistas: 0 / 4</div>
+        </div>
+        <div class="escape-room-stage">
+          <div class="room-objects">
+            <div class="room-item" data-clue="1" data-text="🎃 En la calabaza tallada brilla el primer número grabado a fuego: <strong>1</strong>.">
+              <span class="obj-icon">🎃</span><span class="obj-name">Calabaza Tallada</span>
+            </div>
+            <div class="room-item" data-clue="2" data-text="📜 Un pergamino de Oogie Boogie dice: «El segundo dígito es el número <strong>0</strong>».">
+              <span class="obj-icon">📜</span><span class="obj-name">Pergamino Antiguo</span>
+            </div>
+            <div class="room-item" data-clue="3" data-text="🕯️ Entre tres candelabros apagados, solo quedan <strong>3</strong> velas moradas encendidas.">
+              <span class="obj-icon">🕯️</span><span class="obj-name">Candelabros</span>
+            </div>
+            <div class="room-item" data-clue="4" data-text="💀 Bajo el gorro de Santa de una calavera hay una nota: «El último número es el <strong>1</strong> (como el 31 de octubre)».">
+              <span class="obj-icon">💀</span><span class="obj-name">Calavera Festiva</span>
+            </div>
+          </div>
+          <div class="clue-screen" id="erClueText">Haz clic en los objetos de la habitación para inspeccionarlos...</div>
+          <div class="safe-box">
+            <div>
+              <strong>🔐 Cofre del Tesoro:</strong>
+              <div style="font-size:0.82rem;color:#c4b5fd;">Introduce el código de 4 cifras</div>
+            </div>
+            <div style="display:flex;gap:0.5rem;align-items:center;">
+              <input type="text" id="erCodeInput" maxlength="4" placeholder="0000">
+              <button class="btn-primary" id="erUnlockBtn">Abrir</button>
+            </div>
+          </div>
+        </div>
+        <div id="erReward"></div>
+      `;
+
+      modalBody.querySelectorAll(".room-item").forEach(item => {
+        item.addEventListener("click", () => {
+          item.classList.add("inspected");
+          cluesFound.add(item.dataset.clue);
+          document.getElementById("erClueText").innerHTML = item.dataset.text;
+          document.getElementById("erInv").innerHTML = `<span class="inv-badge">Pistas halladas: ${cluesFound.size} / 4</span>`;
+        });
+      });
+
+      document.getElementById("erUnlockBtn").addEventListener("click", () => {
+        const val = document.getElementById("erCodeInput").value.trim();
+        if (val === "1031") {
+          document.getElementById("erReward").innerHTML = `
+            <div class="nightmare-pass">
+              <div class="pass-header"><span>🗝️ ¡Escape Completado!</span><span>1031</span></div>
+              <div class="pass-title">Vale por una Escapada o Tarde de Misterio</div>
+              <div class="pass-body"><p>Has resuelto el enigma de Halloween Town. Ganaste una tarde de cine, escape room real o plan secreto elegido para los dos.</p></div>
+              <div class="pass-footer"><span>Misión Superada</span><span>Eres imparable 🏆</span></div>
+            </div>
+          `;
+        } else {
+          showToast("❌ Código incorrecto. Revisa las 4 pistas de la sala.");
+        }
+      });
+    }
+
+    /* ==========================================================================
+       4. MINIJUEGO DÍA 15: HISTORIA INTERACTIVA DE TERROR NAVIDEÑO
+       ========================================================================== */
+    const horrorChapters = [
+      {
+        title: "Capítulo I: Las 00:00 en la Mansión",
+        progress: 33,
+        text: `<p>La nieve cae en silencio fuera de la mansión, pero dentro del pasillo el reloj de péndulo se detiene justo a medianoche. Sobre la alfombra aparece un paquete envuelto en papel negro con un lazo rojo sangre.</p>
+               <p>No tiene remitente, pero en la etiqueta está escrito tu nombre con tinta plateada que aún parece húmeda...</p>`,
+        choices: [
+          { label: "Abrir la caja con cuidado", next: 1 },
+          { label: "Seguir las huellas de nieve hacia el salón", next: 2 }
+        ]
+      },
+      {
+        title: "Capítulo II: El Susurro del Árbol",
+        progress: 66,
+        text: `<p>Dentro de la caja solo hay un cascabel antiguo. Al rozarlo, no suena: en su lugar, todas las luces del árbol de Navidad se tiñen de verde espectral y una sombra alta con gorro de Santa te saluda desde el reflejo del espejo.</p>`,
+        choices: [
+          { label: "Hacer sonar el cascabel tres veces", next: 3 }
+        ]
+      },
+      {
+        title: "Capítulo II: El Salón Helado",
+        progress: 66,
+        text: `<p>Las huellas terminan frente a la chimenea apagada. En las cenizas alguien ha dibujado un corazón y una calabaza sonriente. De pronto, las velas se encienden solas iluminando una nota escondida.</p>`,
+        choices: [
+          { label: "Leer la nota junto al fuego", next: 3 }
+        ]
+      },
+      {
+        title: "Final: El Hechizo de Navidad",
+        progress: 100,
+        text: `<p>La sombra del espejo resulta ser el espíritu de Halloween Town trayendo un mensaje desde el mundo real: <em>«Ni los fantasmas, ni la oscuridad ni el invierno dan tanto miedo como un día sin ti»</em>.</p>
+               <p style="color:#fde68a;margin-top:0.8rem;">🎁 <strong>Recompensa desbloqueada:</strong> Vale por una noche de pelis de miedo (o comedia) abrazados bajo la manta con tus snacks favoritos.</p>`,
+        choices: [
+          { label: "Volver a leer desde el inicio", next: 0 }
+        ]
+      }
+    ];
+
+    function renderHorrorStory(idx) {
+      const ch = horrorChapters[idx];
+      modalBody.innerHTML = `
+        <div class="horror-hud">
+          <span>🕯️ ${ch.title}</span>
+          <span>Progreso: ${ch.progress}%</span>
+        </div>
+        <div class="horror-progress-bar"><div class="horror-progress-fill" style="width:${ch.progress}%"></div></div>
+        <div class="typewriter-box">${ch.text}</div>
+        <div id="horrorChoices"></div>
+      `;
+      const box = document.getElementById("horrorChoices");
+      ch.choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "btn-horror";
+        btn.textContent = `▶ ${c.label}`;
+        btn.addEventListener("click", () => renderHorrorStory(c.next));
+        box.appendChild(btn);
+      });
+    }
+
+    /* ==========================================================================
+       5. MINIJUEGO DÍA 22: MURDER MYSTERY EN HALLOWEEN TOWN
+       ========================================================================== */
+    function renderMurderMystery() {
+      modalBody.innerHTML = `
+        <p>¡Alguien ha robado el <strong>Saco de Regalos de Navidad</strong> de la torre norte! Interroga a los sospechosos y deduce quién fue, con qué objeto y dónde lo escondió.</p>
+        <div class="detective-tabs">
+          <button class="tab-btn active" data-tab="suspects">🕵️ Sospechosos</button>
+          <button class="tab-btn" data-tab="clues">🔎 Pistas de la Escena</button>
+          <button class="tab-btn" data-tab="accuse">⚖️ Acusar</button>
+        </div>
+        <div id="mmTabContent"></div>
+      `;
+
+      const tabContainer = document.getElementById("mmTabContent");
+      const tabs = modalBody.querySelectorAll(".tab-btn");
+
+      function showTab(name) {
+        tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+        if (name === "suspects") {
+          tabContainer.innerHTML = `
+            <div class="suspect-grid">
+              <div class="suspect-card" data-info="🎃 <strong>Jack:</strong> «Estaba ensayando villancicos en el cementerio. ¡Yo jamás escondería los regalos, me encanta repartirlos!»">
+                <div style="font-size:2rem;">💀</div><strong>Jack</strong><div style="font-size:0.8rem;color:#c4b5fd;">Rey Calabaza</div>
+              </div>
+              <div class="suspect-card" data-info="🧵 <strong>Sally:</strong> «Estuve cosiendo trajes toda la noche, pero vi a alguien bajar hacia el sótano con una linterna verde.»">
+                <div style="font-size:2rem;">🧵</div><strong>Sally</strong><div style="font-size:0.8rem;color:#c4b5fd;">Alquimista</div>
+              </div>
+              <div class="suspect-card" data-info="🎲 <strong>Oogie Boogie:</strong> «¿Un saco enorme de regalos? ¡Suena a una gran apuesta! Aunque mis dados dicen que no fui yo... o tal vez sí.»">
+                <div style="font-size:2rem;">🎲</div><strong>Oogie</strong><div style="font-size:0.8rem;color:#c4b5fd;">Jugador</div>
+              </div>
+            </div>
+            <div class="notebook-box" id="suspectTestimony">Haz clic en un sospechoso para escuchar su coartada...</div>
+          `;
+          tabContainer.querySelectorAll(".suspect-card").forEach(c => {
+            c.addEventListener("click", () => {
+              tabContainer.querySelectorAll(".suspect-card").forEach(x => x.classList.remove("selected"));
+              c.classList.add("selected");
+              document.getElementById("suspectTestimony").innerHTML = c.dataset.info;
+            });
+          });
+        } else if (name === "clues") {
+          tabContainer.innerHTML = `
+            <div class="notebook-box">
+              <p>🟢 <strong>Pista 1:</strong> En la nieve de la torre norte quedaron marcas de <strong>dados cargados</strong>.</p>
+              <p style="margin-top:0.5rem;">🟢 <strong>Pista 2:</strong> Un hilo de tela de saco de arpillera enganchado junto a una <strong>linterna verde</strong>.</p>
+              <p style="margin-top:0.5rem;">🟢 <strong>Pista 3:</strong> El rastro lleva directamente a la trampilla del <strong>Sótano Embrujado</strong>.</p>
+            </div>
+          `;
+        } else if (name === "accuse") {
+          tabContainer.innerHTML = `
+            <div class="deduction-form">
+              <label>¿Quién robó el saco?
+                <select id="mmWho">
+                  <option value="Jack">Jack</option>
+                  <option value="Sally">Sally</option>
+                  <option value="Oogie">Oogie Boogie</option>
+                </select>
+              </label>
+              <label>¿Qué objeto dejó como pista?
+                <select id="mmWhat">
+                  <option value="Aguja">Una aguja de coser</option>
+                  <option value="Dados">Unos dados cargados</option>
+                  <option value="Gorro">Un gorro de Santa</option>
+                </select>
+              </label>
+              <label>¿Dónde escondió los regalos?
+                <select id="mmWhere">
+                  <option value="Cementerio">En el cementerio</option>
+                  <option value="Sotano">En el Sótano Embrujado</option>
+                  <option value="Tejado">En el tejado</option>
+                </select>
+              </label>
+              <button class="btn-primary" id="mmSolveBtn">Resolver Misterio</button>
+            </div>
+            <div id="mmResult" style="margin-top:1rem;"></div>
+          `;
+          document.getElementById("mmSolveBtn").addEventListener("click", () => {
+            const who = document.getElementById("mmWho").value;
+            const what = document.getElementById("mmWhat").value;
+            const where = document.getElementById("mmWhere").value;
+            if (who === "Oogie" && what === "Dados" && where === "Sotano") {
+              document.getElementById("mmResult").innerHTML = `
+                <div class="nightmare-pass spectral">
+                  <div class="pass-header"><span>🕵️‍♀️ ¡Caso Resuelto!</span><span>Detective Oficial</span></div>
+                  <div class="pass-title">Has salvado la Navidad en Halloween Town</div>
+                  <div class="pass-body"><p>¡Exacto! Fue Oogie Boogie con sus dados en el Sótano Embrujado. Como recompensa, tienes derecho a elegir nuestro próximo plan especial de fin de semana.</p></div>
+                  <div class="pass-footer"><span>Misterio Cerrado</span><span>Brillante 🧠✨</span></div>
+                </div>
+              `;
+            } else {
+              showToast("🤔 Algo no cuadra en tu deducción. Revisa las pistas de la escena.");
+            }
+          });
+        }
+      }
+
+      tabs.forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+      showTab("suspects");
+    }
+
+    /* ==========================================================================
+       6. DÍA 24: CAJA INTERACTIVA DEL ANILLO / SORPRESA FINAL
+       ========================================================================== */
+    function renderFinalRing() {
+      modalBody.innerHTML = `
+        <p>Has abierto las 24 ventanas de nuestra mansión entre Halloween y Navidad. Toca la caja de terciopelo morado para descubrir el último regalo...</p>
+        <div class="ring-stage">
+          <div class="velvet-box" id="velvetBox">
+            <span style="font-size:3.2rem;" id="boxEmoji">🎁</span>
+            <span style="font-size:0.78rem;color:#fde68a;margin-top:0.3rem;" id="boxHint">Toca para abrir</span>
+          </div>
+          <div id="finalMessage" style="display:none;margin-top:1rem;">
+            <h3 style="color:#fbbf24;font-size:1.45rem;margin-bottom:0.5rem;">✨ ¡Feliz Navidad, mi amor! ✨</h3>
+            <p>Gracias por compartir conmigo cada día, cada risa y cada locura. Este símbolo es para recordarte que siempre quiero estar a tu lado, en Halloween, en Navidad y todos los días del año.</p>
+          </div>
+        </div>
+      `;
+
+      const box = document.getElementById("velvetBox");
+      box.addEventListener("click", () => {
+        box.classList.add("opened");
+        document.getElementById("boxEmoji").innerHTML = `<span class="ring-icon">💍</span>`;
+        document.getElementById("boxHint").textContent = "Para siempre";
+        document.getElementById("finalMessage").style.display = "block";
+      });
+    }
+
+    /* ==========================================================================
+       7. CONTROLES DE AMBIENTE, MODO CREADOR Y NIEVE EN CANVAS
+       ========================================================================== */
+    document.getElementById("toggleLightsBtn").addEventListener("click", () => {
+      document.body.classList.toggle("lights-off");
+    });
+
+    document.getElementById("toggleTestMode").addEventListener("click", (e) => {
+      testMode = !testMode;
+      e.target.textContent = testMode ? "Volver a bloqueo por fecha real" : "Desbloquear todos los días (Prueba)";
+      renderCalendar();
+      showToast(testMode ? "🦇 Modo Prueba activo: todas las ventanas abiertas" : "🔒 Bloqueo por fecha de diciembre restaurado");
+    });
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      openedDays = [];
+      localStorage.removeItem(STORAGE_KEY);
+      renderCalendar();
+      showToast("🕯️ Progreso reiniciado");
+    });
+
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    let snowCount = 95;
+    let flakes = [];
+
+    function initSnow() {
+      flakes = Array.from({ length: snowCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.8 + 1,
+        d: Math.random() * 1.2 + 0.4,
+        tint: Math.random() > 0.8 ? "rgba(216, 180, 254, 0.75)" : "rgba(255, 255, 255, 0.8)"
+      }));
+    }
+
+    document.getElementById("toggleSnowBtn").addEventListener("click", () => {
+      snowCount = snowCount === 95 ? 240 : 95;
+      initSnow();
+    });
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, width, height);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.fillStyle = f.tint;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        f.y += f.d;
+        f.x += Math.sin(f.y * 0.015) * 0.6;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    initSnow();
+    animateSnow();
+    renderCalendar();
+  </script>
+</body>
+</html>
