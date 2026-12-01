@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -380,7 +379,10 @@
 
     .top-controls-row {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
       align-items: center;
       margin-top: 1.15rem;
     }
@@ -1405,9 +1407,8 @@
         <path d="M12 2L14.6 8.2L21.3 8.8L16.2 13.2L17.7 19.8L12 16.3L6.3 19.8L7.8 13.2L2.7 8.8L9.4 8.2L12 2Z" fill="#78350f" stroke="#451a03" stroke-width="1.2"/>
       </svg>
     </div>
-    <div class="eyebrow-subtitle">Edición Especial de Invierno</div>
+    <div class="eyebrow-subtitle">Edición Especial Para Mi Mujer</div>
     <h1>24 Días de Diciembre</h1>
-    <p>Un calendario navideño con regalos, planes y juegos largos para ir abriendo día a día.</p>
 
     <div class="top-controls-row">
       <div class="progress-pill">
@@ -1509,49 +1510,49 @@
         pieDer: "Listo para usar"
       },
       3: {
-        titulo: "Día 3 · Manta y chocolate caliente",
-        icono: "☕",
+        titulo: "Día 3 · Vale para un viaje fuera",
+        icono: "✈️",
         etiqueta: "3 de diciembre",
-        cabecera: "Tarde acogedora contra el frío",
-        texto: "Hoy toca bajar el ritmo: manta encima, algo calentito para tomar y cero prisas. Un buen arranque tranquilo para el invierno.",
-        pieIzq: "Plan de sofá",
-        pieDer: "Calor de hogar"
+        cabecera: "Un viaje fuera del país a tu elección",
+        texto: "Vale oficial para hacer un viaje fuera de nuestro país donde tú elijas. No tiene por qué ser ahora mismo: puede ser más adelante, cuando nos apetezca o tengamos mas dineros.",
+        pieIzq: "Vale de viaje",
+        pieDer: "Lo eliges tú"
       },
       4: {
-        titulo: "Día 4 · KitKat",
-        icono: "🍫",
+        titulo: "Día 4 · Luces de Madrid y paseo",
+        icono: "✨",
         etiqueta: "4 de diciembre",
-        cabecera: "Algo dulce para el frío",
-        texto: "Un poco de Kitkat siempre viene bien te quiero.",
-        pieIzq: "Reserva de invierno",
-        pieDer: "Sin repartir"
+        cabecera: "Ir a ver las luces a Madrid y dar una vuelta",
+        texto: "Propuesta para ir juntos a ver las luces de Madrid y dar una vuelta tranquila.",
+        pieIzq: "Propuesta de plan",
+        pieDer: "Luces y paseo"
       },
       5: {
-        titulo: "Día 5 · Masaje",
-        icono: "💆",
+        titulo: "Día 5 · Vale de maratón juntos",
+        icono: "📺",
         etiqueta: "5 de diciembre",
-        cabecera: "Descarga de espalda y cuello",
-        texto: "Cuando quieras hoy te doy un buen masaje en la espalda y el cuello para quitarte tensión de encima.",
-        pieIzq: "Vale para hoy",
-        pieDer: "Sin prisas"
+        cabecera: "Maratón de serie, anime o lo que quieras",
+        texto: "Vale para un maratón juntos de alguna serie, algún anime o cualquier cosa que te apetezca ver.",
+        pieIzq: "Vale de maratón",
+        pieDer: "A tu elección"
       },
       6: {
-        titulo: "Día 6 · Paseo nocturno",
-        icono: "🌙",
+        titulo: "Día 6 · Bolsa de pistachos",
+        icono: "🥜",
         etiqueta: "6 de diciembre",
-        cabecera: "Salir a ver las luces de noche",
-        texto: "Abrígate bien que hoy salimos a dar una vuelta por la noche a ver las luces y tomar algo o estirar las piernas.",
-        pieIzq: "Plan de noche",
-        pieDer: "Lleva abrigo"
+        cabecera: "Porque sé que te gustan",
+        texto: "Una bolsa de pistachos porque sé que te gustan.Te quiero ",
+        pieIzq: "Regalo del día 6",
+        pieDer: "A picar"
       },
       7: {
-        titulo: "Día 7 · Una camara de video Vintage",
-        icono: "📸",
+        titulo: "Día 7 · Kit Kats",
+        icono: "🍫",
         etiqueta: "7 de diciembre",
-        cabecera: "Este es el regalo",
-        texto: "Se que te gustan los recuerdo y viendo una peli contigo me encanto la idea de tener una camara pequeña de video antigua con la que grabar nuestras aventuras.",
-        pieIzq: "📸",
-        pieDer: "Para nuestras futuras misiones secundarias"
+        cabecera: "Unos Kit Kats para ti",
+        texto: "Unos Kit Kats para mi mujer.",
+        pieIzq: "Regalo del día 7",
+        pieDer: "A break, have a Kit Kat"
       },
       8: {
         tipo: "escape_room",
@@ -1593,152 +1594,29 @@
         premioTexto: "¡Bien hecho! Hoy tienes vale para elegir la peli o serie de esta noche y decidir qué picamos mientras la vemos."
       },
       9: {
-        tipo: "horror",
-        titulo: "Día 9 · Historia de miedo (modo oscuro)",
-        icono: "🕯️",
-        escenas: {
-          inicio: {
-            tension: 20,
-            texto: "Son las 12:45 de la noche en una casa apartada entre pinares y nieve. Se apaga la luz de toda la calle y la calefacción deja de hacer ruido. En el porche trasero suena un golpe seco, como si alguien hubiera apoyado la mano en el cristal.",
-            opciones: [
-              { texto: "Coger la linterna y asomarte a la ventana del pasillo", siguiente: "ventana_pasillo" },
-              { texto: "Cerrar el pestillo de la cocina y revisar los candados", siguiente: "cocina" },
-              { texto: "Subir directo al piso de arriba y llamar por teléfono", siguiente: "arriba" }
-            ]
-          },
-          ventana_pasillo: {
-            tension: 45,
-            texto: "Afuera nieva con fuerza. Con el haz de luz ves pisadas que llegan hasta el umbral y se paran ahí, sin pisadas de vuelta. Al apartar la vista, en el espejo del recibidor parece moverse una sombra detrás de ti.",
-            opciones: [
-              { texto: "Girarte rápido apuntando con la linterna", siguiente: "espejo_frente" },
-              { texto: "Apagar la linterna y quedarte pegado a la pared", siguiente: "espejo_oculto" }
-            ]
-          },
-          cocina: {
-            tension: 40,
-            texto: "La puerta de la cocina tiene el pestillo echado, pero la trampilla que da a la bodega está ligeramente levantada. Desde abajo sube aire helado y un crujido de madera vieja.",
-            opciones: [
-              { texto: "Abrir la trampilla y alumbrar hacia abajo", siguiente: "bodega" },
-              { texto: "Poner una silla pesada encima y volver al salón", siguiente: "salon_noche" }
-            ]
-          },
-          arriba: {
-            tension: 35,
-            texto: "En el rellano de arriba no hay cobertura en el móvil, pero la puerta del desván está entornada y golpea despacio con la corriente.",
-            opciones: [
-              { texto: "Empujar la puerta del desván para ver qué hay", siguiente: "desvan" },
-              { texto: "Entrar en el dormitorio y echar la llave", siguiente: "dormitorio" }
-            ]
-          },
-          espejo_frente: {
-            tension: 65,
-            texto: "No hay nadie detrás de ti. Solo era el reflejo de una rama de pino moviéndose contra la ventana del fondo. Sin embargo, el picaporte de la puerta principal empieza a girar despacio.",
-            opciones: [
-              { texto: "Ir hacia la puerta y preguntar quién hay", siguiente: "final_vecino" },
-              { texto: "Retroceder hacia el salón y esconderte tras el sofá", siguiente: "final_gatosusto" }
-            ]
-          },
-          espejo_oculto: {
-            tension: 70,
-            texto: "En la oscuridad total oyes pasos muy suaves en el pasillo, pero son ligeros y van acompañados de un maullido bajito junto al rodapié.",
-            opciones: [
-              { texto: "Encender la luz del móvil despacio", siguiente: "final_gatosusto" },
-              { texto: "Abrir la puerta de la calle de golpe", siguiente: "final_vecino" }
-            ]
-          },
-          bodega: {
-            tension: 75,
-            texto: "Al alumbrar los peldaños ves un par de ojos brillantes reflejando la luz... y un collar con un cascabel que tintinea cuando se mueve.",
-            opciones: [
-              { texto: "Bajar un par de escalones llamando suavemente", siguiente: "final_gatosusto" },
-              { texto: "Cerrar la trampilla y subir a comprobar la calle", siguiente: "final_viento" }
-            ]
-          },
-          salon_noche: {
-            tension: 55,
-            texto: "En el salón la chimenea todavía tiene brasas. Una ráfaga de aire entra por la chimenea y levanta ceniza, haciendo que parezca humo negro.",
-            opciones: [
-              { texto: "Cerrar el tiro de la chimenea y sentarte a esperar", siguiente: "final_viento" },
-              { texto: "Mirar por la ventana delantera hacia la carretera", siguiente: "final_vecino" }
-            ]
-          },
-          desvan: {
-            tension: 60,
-            texto: "Dentro del desván solo hay cajas de adornos navideños y una ventana rota por la que entra la nieve. El ruido venía de una guirnalda metálica golpeando el cristal.",
-            opciones: [
-              { texto: "Recoger la guirnalda y bajar tranquilo", siguiente: "final_viento" },
-              { texto: "Bajar a revisar la planta baja por si acaso", siguiente: "final_gatosusto" }
-            ]
-          },
-          dormitorio: {
-            tension: 50,
-            texto: "Desde la ventana del dormitorio ves que el coche del vecino está aparcado frente a la casa con las luces de emergencia encendidas.",
-            opciones: [
-              { texto: "Bajar a hablar con él desde el porche", siguiente: "final_vecino" },
-              { texto: "Quedarte dentro hasta que se vaya", siguiente: "final_viento" }
-            ]
-          },
-          final_gatosusto: {
-            tension: 100,
-            esFinal: true,
-            texto: "Final 1/3 · El susto del cascabel: No era ningún intruso, solo un gato colado por una gatera con un cascabel viejo. Te ha hecho pegar un buen bote, pero la noche queda salvada."
-          },
-          final_vecino: {
-            tension: 100,
-            esFinal: true,
-            texto: "Final 2/3 · El vecino de la nieve: Era el vecino avisando de que una rama grande había caído sobre el cableado y por eso se fue la luz en toda la zona. Todo en orden."
-          },
-          final_viento: {
-            tension: 100,
-            esFinal: true,
-            texto: "Final 3/3 · Tormenta en el tejado: Era solo el temporal de invierno golpeando ramas, chapas y la chimenea. Te has ganado dormir tranquilo."
-          }
-        }
+        titulo: "Día 9 · Vale luces de Torrejón de Ardoz",
+        icono: "🎡",
+        etiqueta: "9 de diciembre",
+        cabecera: "Ir a ver las luces de Navidad en Torrejón de Ardoz",
+        texto: "Vale para ir juntos a ver las luces a Torrejon de Ardoz.",
+        pieIzq: "Vale navideño",
+        pieDer: "Torrejón de Ardoz"
       },
       10: {
-        tipo: "detective",
-        titulo: "Día 10 · Murder Mystery: El misterio de la bandeja desaparecida",
-        icono: "🕵️",
-        caso: "Durante la cena navideña desapareció la bandeja grande de dulces y turrones recién horneados de la cocina. Revisa el plano de la casa, las pistas y las declaraciones de los tres sospechosos para resolver quién lo hizo, dónde y qué miente en su coartada.",
-        pistas: [
-          "En la cocina quedó azúcar glas esparcido y una envoltura roja arrugada.",
-          "La lámpara del pasillo se encendió a las 22:10 y el reloj de la entrada marcaba esa misma hora.",
-          "En el jardín trasero había huellas recientes sobre la nieve fresca cerca de la ventana de la cocina.",
-          "Uno de los sospechosos afirmó no haberse movido del sofá desde las 20:30, pero tenía azúcar en el jersey."
-        ],
-        sospechosos: [
-          {
-            id: "Leo",
-            nombre: "Leo",
-            rol: "El del sofá",
-            zona: "Salón",
-            coartada: "Dice que no se movió del sofá del salón desde las 20:30."
-          },
-          {
-            id: "Sofía",
-            nombre: "Sofía",
-            rol: "La repostera",
-            zona: "Cocina",
-            coartada: "Dice que salió a pasear al jardín a las 21:00 y no volvió hasta medianoche."
-          },
-          {
-            id: "Mateo",
-            nombre: "Mateo",
-            rol: "El despistado",
-            zona: "Pasillo",
-            coartada: "Dice que estuvo ordenando cajas en el trastero toda la tarde."
-          }
-        ],
-        culpableCorrecto: "Leo",
-        zonaCorrecta: "Cocina",
-        coartadaFalsaCorrecta: "Dice que no se movió del sofá del salón desde las 20:30."
+        titulo: "Día 10 · Cámara de vídeo vintage",
+        icono: "📸",
+        etiqueta: "10 de diciembre",
+        cabecera: "Una cámara de vídeo vintage",
+        texto: "Una cámara de vídeo vintage para grabar momentos y recuerdos juntos con ese toque de época que tanto mola.",
+        pieIzq: "Regalo del día 10",
+        pieDer: "¡A grabar recuerdos!"
       },
       11: {
         titulo: "Día 11 · Unos calcetines calentitos",
         icono: "🧦",
         etiqueta: "11 de diciembre",
         cabecera: "Calcetines para no pasar frío en casa",
-        texto: "Un clásico de invierno que nunca sobra: unos calcetines cómodos y calentitos para estar por casa o salir abrigado cuando bajan las temperaturas.",
+        texto: "Calcetines a juego un par para ti uno para mi.",
         pieIzq: "Regalo del día 11",
         pieDer: "Pies calientes"
       },
@@ -1752,13 +1630,396 @@
         pieDer: "A abrir cáscaras"
       },
       13: {
-        titulo: "Día 13 · Desayuno especial",
-        icono: "🥐",
-        etiqueta: "13 de diciembre",
-        cabecera: "Empezar la mañana con calma",
-        texto: "Hoy te toca un desayuno especial: café o lo que más te guste, algo dulce o salado y cero prisas por la mañana.",
-        pieIzq: "Mañana tranquila",
-        pieDer: "Buen comienzo"
+        tipo: "horror",
+        titulo: "Día 13 · La Cabaña del Pinar Negro (Novela Interactiva)",
+        icono: "🕯️",
+        totalPaginasMeta: 20,
+        escenas: {
+          inicio: {
+            pagina: 1,
+            tension: 12,
+            atm: "tormenta",
+            texto: "Página 1 · 00:15 h — La nieve lleva tres horas cayendo sin tregua sobre el pinar. La cabaña está a cuatro kilómetros de la carretera principal y el viento golpea los postigos de madera como si alguien intentara abrirlos desde fuera. De pronto, las bombillas parpadean dos veces y toda la casa queda a oscuras, salvo por las brasas moribundas de la chimenea.",
+            opciones: [
+              { texto: "Buscar la linterna grande en el cajón del recibidor", siguiente: "pag2_recibidor" },
+              { texto: "Avivar las brasas de la chimenea y mirar por el ventanal", siguiente: "pag2_chimenea" }
+            ]
+          },
+          pag2_recibidor: {
+            pagina: 2,
+            tension: 18,
+            atm: "linterna",
+            texto: "Página 2 · 00:18 h — Abres el cajón a tientas. Tus dedos rozan unas llaves oxidadas, una caja de cerillas húmedas y finalmente el cilindro frío de la linterna de metal. Al encenderla, el haz blanco corta la penumbra del recibidor e ilumina la puerta principal: el felpudo interior está empapado, aunque nadie ha entrado en toda la tarde.",
+            opciones: [
+              { texto: "Revisar el cerrojo y mirar por la mirilla", siguiente: "pag3_mirilla" },
+              { texto: "Seguir el rastro de gotas de agua hacia el pasillo", siguiente: "pag3_pasillo" }
+            ]
+          },
+          pag2_chimenea: {
+            pagina: 2,
+            tension: 18,
+            atm: "chimenea",
+            texto: "Página 2 · 00:18 h — Remueves los troncos con el atizador y una lluvia de chispas ilumina el salón durante un segundo. En el cristal helado del ventanal ves el reflejo de la habitación... y algo más: pegada al vidrio por fuera, la silueta de una mano enguantada se retira despacio hacia la oscuridad del jardín.",
+            opciones: [
+              { texto: "Coger la linterna de la mesa y salir al porche", siguiente: "pag3_mirilla" },
+              { texto: "Apagar el móvil para no dar luz y cruzar al pasillo", siguiente: "pag3_pasillo" }
+            ]
+          },
+          pag3_mirilla: {
+            pagina: 3,
+            tension: 24,
+            atm: "huellas",
+            texto: "Página 3 · 00:22 h — Miras por la mirilla con la respiración contenida. El porche parece vacío bajo la farola apagada, pero en la nieve recién caída se distinguen unas pisadas profundas que suben los tres escalones de madera, se detienen justo frente a la puerta y giran hacia el lateral de la casa.",
+            opciones: [
+              { texto: "Ir hacia la cocina para vigilar la ventana lateral", siguiente: "pag4_cocina" },
+              { texto: "Comprobar el cuadro eléctrico en el pasillo", siguiente: "pag4_cuadro" }
+            ]
+          },
+          pag3_pasillo: {
+            pagina: 3,
+            tension: 24,
+            atm: "linterna",
+            texto: "Página 3 · 00:22 h — El pasillo huele a pino húmedo y tierra fría. Las gotas de agua no van hacia el salón, sino que se detienen junto a la puerta del aseo de invitados y la caja de fusibles. En la pared, el viejo reloj de péndulo se ha detenido exactamente a las 00:15.",
+            opciones: [
+              { texto: "Abrir la tapa del cuadro de fusibles", siguiente: "pag4_cuadro" },
+              { texto: "Avanzar despacio hacia la cocina al fondo", siguiente: "pag4_cocina" }
+            ]
+          },
+          pag4_cuadro: {
+            pagina: 4,
+            tension: 30,
+            atm: "tormenta",
+            texto: "Página 4 · 00:26 h — El interruptor diferencial está bajado, pero no ha saltado por sobrecarga: alguien lo ha bajado manualmente y ha dejado encima de la caja metálica una nota doblada en cuatro con un número escrito a lápiz: '407'. Antes de que puedas subirlo, oyes un golpe seco bajo tus pies.",
+            opciones: [
+              { texto: "Guardar la nota y entrar en la cocina", siguiente: "pag5_trampilla" },
+              { texto: "Subir el diferencial para ver si vuelve la luz", siguiente: "pag5_apagon" }
+            ]
+          },
+          pag4_cocina: {
+            pagina: 4,
+            tension: 30,
+            atm: "linterna",
+            texto: "Página 4 · 00:26 h — En la cocina hace más frío que en el resto de la planta baja. La ventana sobre el fregadero está cerrada por dentro, pero la alfombra de esparto junto a la despensa está desplazada, dejando al descubierto el tirador de hierro de la trampilla de la bodega.",
+            opciones: [
+              { texto: "Acercarte a examinar la trampilla de la bodega", siguiente: "pag5_trampilla" },
+              { texto: "Revisar la despensa y los cajones de los cubiertos", siguiente: "pag5_apagon" }
+            ]
+          },
+          pag5_trampilla: {
+            pagina: 5,
+            tension: 36,
+            atm: "bodega",
+            texto: "Página 5 · 00:30 h — El cerrojo de la trampilla está abierto y una corriente de aire helado sube por la rendija. Al enfocar con la linterna hacia los primeros peldaños de piedra, ves polvo removido recientemente y el brillo metálico de algo caído en el tercer escalón.",
+            opciones: [
+              { texto: "Bajar con cuidado los primeros escalones de la bodega", siguiente: "pag6_escalones" },
+              { texto: "Trancar la trampilla y subir a buscar cobertura arriba", siguiente: "pag6_escalera_arriba" }
+            ]
+          },
+          pag5_apagon: {
+            pagina: 5,
+            tension: 36,
+            atm: "tormenta",
+            texto: "Página 5 · 00:30 h — Al tocar el interruptor, un chispazo azul ilumina el pasillo y se oye un zumbido grave en el exterior, seguido por el crujido de una rama enorme cayendo sobre el tejado. La luz no vuelve, pero desde el piso superior llega el sonido de una puerta cerrándose.",
+            opciones: [
+              { texto: "Subir la escalera hacia el primer piso en silencio", siguiente: "pag6_escalera_arriba" },
+              { texto: "Bajar primero a revisar la bodega por seguridad", siguiente: "pag6_escalones" }
+            ]
+          },
+          pag6_escalones: {
+            pagina: 6,
+            tension: 42,
+            atm: "bodega",
+            texto: "Página 6 · 00:34 h — Desciendes despacio. La madera cruje bajo tu peso y en el tercer peldaño recoges una llave pequeña con una etiqueta de latón grabada: 'Desván'. Abajo, entre los barriles vacíos y las estanterías de conservas, algo se mueve con un roce rápido.",
+            opciones: [
+              { texto: "Alumbrar detrás de las estanterías del fondo", siguiente: "pag7_fondo_bodega" },
+              { texto: "Subir rápido con la llave del desván en el bolsillo", siguiente: "pag7_rellano" }
+            ]
+          },
+          pag6_escalera_arriba: {
+            pagina: 6,
+            tension: 42,
+            atm: "linterna",
+            texto: "Página 6 · 00:34 h — Subes los catorce peldaños pegado a la barandilla para no hacer ruido. En el rellano superior el aire es seco, pero la ventana del fondo golpea rítmicamente contra el marco. Sobre la cómoda del pasillo hay un manojo de llaves antiguas y una vela medio consumida.",
+            opciones: [
+              { texto: "Encender la vela y revisar el rellano", siguiente: "pag7_rellano" },
+              { texto: "Volver un momento a la bodega porque oyes un tintineo abajo", siguiente: "pag7_fondo_bodega" }
+            ]
+          },
+          pag7_fondo_bodega: {
+            pagina: 7,
+            tension: 48,
+            atm: "bodega",
+            texto: "Página 7 · 00:38 h — Apuntas el haz de luz hacia el rincón más oscuro de la bodega. Detrás de unas cajas de madera apiladas hay un respiradero metálico cuya rejilla está doblada hacia dentro, dejando un hueco estrecho por el que entra nieve polvo.",
+            opciones: [
+              { texto: "Comprobar el respiradero y volver a subir a la casa", siguiente: "pag8_corredor" },
+              { texto: "Seguir un rastro de arañazos hasta la escalera interior", siguiente: "pag8_estudio" }
+            ]
+          },
+          pag7_rellano: {
+            pagina: 7,
+            tension: 48,
+            atm: "linterna",
+            texto: "Página 7 · 00:38 h — Con la linterna y la llave en mano observas las tres puertas del piso superior: el dormitorio principal a la izquierda, el antiguo estudio al frente y una puerta estrecha al fondo con una cerradura de latón.",
+            opciones: [
+              { texto: "Entrar primero en el antiguo estudio", siguiente: "pag8_estudio" },
+              { texto: "Avanzar por el corredor hacia el dormitorio principal", siguiente: "pag8_corredor" }
+            ]
+          },
+          pag8_estudio: {
+            pagina: 8,
+            tension: 52,
+            atm: "chimenea",
+            texto: "Página 8 · 00:42 h — El estudio está lleno de libros cubiertos de polvo y mapas topográficos de la sierra. Sobre el escritorio hay un cuaderno abierto por una página escrita con letra nerviosa: 'Si se va la luz en noche de ventisca, no abras la puerta trasera hasta comprobar quién llama'.",
+            opciones: [
+              { texto: "Leer el resto de la página del cuaderno", siguiente: "pag9_diario" },
+              { texto: "Mirar por la ventana del estudio hacia el camino", siguiente: "pag9_ventana_alta" }
+            ]
+          },
+          pag8_corredor: {
+            pagina: 8,
+            tension: 52,
+            atm: "linterna",
+            texto: "Página 8 · 00:42 h — El corredor superior tiene una alfombra gruesa que amortigua tus pasos. Al pasar frente al espejo ovalado del fondo, el reflejo de tu linterna ilumina durante un instante la puerta estrecha del desván: el pestillo se mueve solo de arriba abajo.",
+            opciones: [
+              { texto: "Acercarte a la ventana del corredor para mirar fuera", siguiente: "pag9_ventana_alta" },
+              { texto: "Entrar en el estudio de al lado en busca de explicaciones", siguiente: "pag9_diario" }
+            ]
+          },
+          pag9_diario: {
+            pagina: 9,
+            tension: 56,
+            atm: "chimenea",
+            texto: "Página 9 · 00:46 h — Sigues leyendo el cuaderno bajo la luz de la linterna: 'El viejo transformador del bosque falla siempre con la nieve húmeda. Además, los animales del monte buscan refugio en los respiraderos y el guarda forestal suele pasar a revisar las cabañas aisladas'.",
+            opciones: [
+              { texto: "Guardar el cuaderno y revisar el dormitorio", siguiente: "pag10_dormitorio" },
+              { texto: "Ir hacia la puerta estrecha del desván", siguiente: "pag10_puerta_desvan" }
+            ]
+          },
+          pag9_ventana_alta: {
+            pagina: 9,
+            tension: 56,
+            atm: "coche",
+            texto: "Página 9 · 00:46 h — Desde la altura del primer piso ves el claro del bosque. A unos cien metros, entre los abetos cargados de nieve, se distinguen dos destellos intermitentes de color ámbar, como las luces de emergencia de un vehículo detenido en la pista.",
+            opciones: [
+              { texto: "Ir al dormitorio para intentar llamar desde la ventana", siguiente: "pag10_dormitorio" },
+              { texto: "Subir antes al desván para ver toda la finca desde arriba", siguiente: "pag10_puerta_desvan" }
+            ]
+          },
+          pag10_dormitorio: {
+            pagina: 10,
+            tension: 60,
+            atm: "coche",
+            texto: "Página 10 · 00:50 h — En el dormitorio consigues una raya de señal en el teléfono junto al marco de la ventana. Antes de marcar, un golpe fuerte retumba en el techo justo encima de tu cabeza, seguido de un arrastrar metálico.",
+            opciones: [
+              { texto: "Salir al pasillo y abrir la puerta del desván", siguiente: "pag11_subida_desvan" },
+              { texto: "Bajar rápidamente a la planta baja para vigilar la entrada", siguiente: "pag11_bajada_salon" }
+            ]
+          },
+          pag10_puerta_desvan: {
+            pagina: 10,
+            tension: 60,
+            atm: "viento",
+            texto: "Página 10 · 00:50 h — Introduces la llave de latón en la cerradura de la puerta estrecha. Gira con un chasquido seco. Al empujar la hoja, una ráfaga de aire helado te golpea la cara y apaga casi por completo el calor que quedaba en el rellano.",
+            opciones: [
+              { texto: "Subir los peldaños de madera hacia el desván", siguiente: "pag11_subida_desvan" },
+              { texto: "Cerrar con llave otra vez y bajar al salón", siguiente: "pag11_bajada_salon" }
+            ]
+          },
+          pag11_subida_desvan: {
+            pagina: 11,
+            tension: 64,
+            atm: "viento",
+            texto: "Página 11 · 00:54 h — El desván huele a madera seca, alcanfor y nieve fresca. Un postigo del tragaluz se ha soltado y golpea contra la teja con cada ráfaga de viento. Entre las cajas de adornos navideños hay una radio portátil antigua con antena telescópica.",
+            opciones: [
+              { texto: "Asegurar el postigo del tragaluz y probar la radio", siguiente: "pag12_radio" },
+              { texto: "Revisar el rincón de las cajas viejas del fondo", siguiente: "pag12_cajas" }
+            ]
+          },
+          pag11_bajada_salon: {
+            pagina: 11,
+            tension: 64,
+            atm: "chimenea",
+            texto: "Página 11 · 00:54 h — Bajas al salón y compruebas que las brasas siguen encendidas. En la mesa auxiliar encuentras una radio de emergencia de manivela junto a una caja de herramientas. Afuera vuelve a oírse el sonido de pasos crujiendo sobre la nieve compacta.",
+            opciones: [
+              { texto: "Girar la manivela de la radio de emergencia", siguiente: "pag12_radio" },
+              { texto: "Acercarte con sigilo al recibidor", siguiente: "pag12_cajas" }
+            ]
+          },
+          pag12_radio: {
+            pagina: 12,
+            tension: 68,
+            atm: "viento",
+            texto: "Página 12 · 00:58 h — Entre estática y chasquidos se cuela la voz entrecortada del boletín local: '...aviso por caída de ramas sobre el tendido eléctrico en el sector del Pinar Negro; patrullas rurales revisando accesos y viviendas aisladas...'.",
+            opciones: [
+              { texto: "Escuchar unos segundos más antes de moverte", siguiente: "pag13_senales" },
+              { texto: "Bajar hacia la planta baja con la linterna preparada", siguiente: "pag13_escalera_media" }
+            ]
+          },
+          pag12_cajas: {
+            pagina: 12,
+            tension: 68,
+            atm: "ojos",
+            texto: "Página 12 · 00:58 h — Al mover una caja de cartón humedecida oyes un leve tintineo metálico, como una campanilla diminuta. Dos puntos dorados reflejan la luz de tu linterna durante un segundo y desaparecen detrás de un baúl.",
+            opciones: [
+              { texto: "Agacharte despacio y alumbrar tras el baúl", siguiente: "pag13_senales" },
+              { texto: "Volver al pasillo central para no quedar encerrado", siguiente: "pag13_escalera_media" }
+            ]
+          },
+          pag13_senales: {
+            pagina: 13,
+            tension: 72,
+            atm: "ojos",
+            texto: "Página 13 · 01:02 h — Todo empieza a encajar, pero la tensión no baja: tres golpes firmes y pausados resuenan ahora en la puerta principal de la cabaña. No son golpes de rama ni de viento; alguien está llamando con los nudillos.",
+            opciones: [
+              { texto: "Bajar hasta el recibidor sin encender luces", siguiente: "pag14_recibidor_noche" },
+              { texto: "Asomarte primero desde la ventana lateral", siguiente: "pag14_ventana_lateral" }
+            ]
+          },
+          pag13_escalera_media: {
+            pagina: 13,
+            tension: 72,
+            atm: "huellas",
+            texto: "Página 13 · 01:02 h — A mitad de la escalera te detienes en seco. Tres golpes firmes resuenan en la puerta principal, seguidos de una voz apagada por la ventisca que pregunta si hay alguien dentro.",
+            opciones: [
+              { texto: "Bajar al recibidor y acercarte a la puerta", siguiente: "pag14_recibidor_noche" },
+              { texto: "Mirar primero por la ventana lateral del salón", siguiente: "pag14_ventana_lateral" }
+            ]
+          },
+          pag14_recibidor_noche: {
+            pagina: 14,
+            tension: 76,
+            atm: "huellas",
+            texto: "Página 14 · 01:06 h — En el recibidor el frío entra por debajo de la puerta. El picaporte gira un milímetro y se detiene al topar con el cerrojo. Al mismo tiempo, desde el pasillo de la cocina llega un suave rasguño sobre la madera.",
+            opciones: [
+              { texto: "Comprobar primero el ruido del pasillo de la cocina", siguiente: "pag15_pasillo_oscuro" },
+              { texto: "Preguntar en voz alta quién está al otro lado de la puerta", siguiente: "pag15_voz_puerta" }
+            ]
+          },
+          pag14_ventana_lateral: {
+            pagina: 14,
+            tension: 76,
+            atm: "coche",
+            texto: "Página 14 · 01:06 h — Desde la ventana lateral ves un haz de linterna potente moviéndose en el porche y un todoterreno con rotativo ámbar detenido junto al camino. Pero dentro de la casa, detrás de ti, cae un libro al suelo.",
+            opciones: [
+              { texto: "Girarte hacia el interior del pasillo con la linterna", siguiente: "pag15_pasillo_oscuro" },
+              { texto: "Dar unos golpes en el cristal para hacerte ver fuera", siguiente: "pag15_voz_puerta" }
+            ]
+          },
+          pag15_pasillo_oscuro: {
+            pagina: 15,
+            tension: 80,
+            atm: "ojos",
+            texto: "Página 15 · 01:10 h — El libro caído está junto a la puerta entreabierta de la despensa. En el suelo de madera hay pequeñas huellas húmedas, mucho más pequeñas que una bota humana, que se meten debajo del aparador.",
+            opciones: [
+              { texto: "Iluminar debajo del aparador con cuidado", siguiente: "pag16_aparador" },
+              { texto: "Ir directo hacia la entrada mientras siguen llamando", siguiente: "pag16_entrada_luz" }
+            ]
+          },
+          pag15_voz_puerta: {
+            pagina: 15,
+            tension: 80,
+            atm: "coche",
+            texto: "Página 15 · 01:10 h — Al otro lado de la puerta responde una voz grave y tranquila: '¡Buenas noches! Soy Martín, del servicio forestal. Ha caído un pino sobre la línea eléctrica del valle y estamos avisando a las cabañas'.",
+            opciones: [
+              { texto: "Acercarte a abrir el cerrojo con precaución", siguiente: "pag16_entrada_luz" },
+              { texto: "Revisar antes el ruido que oíste en el aparador", siguiente: "pag16_aparador" }
+            ]
+          },
+          pag16_aparador: {
+            pagina: 16,
+            tension: 84,
+            atm: "ojos",
+            texto: "Página 16 · 01:14 h — Te agachas junto al aparador. En la penumbra brilla un collar rojo con un cascabel diminuto y dos ojos grandes que te miran asustados: es un gato negro empapado de nieve que se coló por el respiradero de la bodega.",
+            opciones: [
+              { texto: "Ofrecerle la mano despacio para que salga", siguiente: "pag17_gato_salon" },
+              { texto: "Dejarlo tranquilo un segundo y abrir la puerta principal", siguiente: "pag17_puerta_abierta" }
+            ]
+          },
+          pag16_entrada_luz: {
+            pagina: 16,
+            tension: 84,
+            atm: "coche",
+            texto: "Página 16 · 01:14 h — Descorres el cerrojo con una mano mientras sostienes la linterna con la otra. Al abrir una rendija ves la chaqueta reflectante del guarda forestal y su todoterreno aparcado en el sendero.",
+            opciones: [
+              { texto: "Abrir la puerta por completo y hablar con él", siguiente: "pag17_puerta_abierta" },
+              { texto: "Asomarte un momento al salón donde sonó otro ruido", siguiente: "pag17_gato_salon" }
+            ]
+          },
+          pag17_gato_salon: {
+            pagina: 17,
+            tension: 88,
+            atm: "ojos",
+            texto: "Página 17 · 01:18 h — El gato sale despacio, sacude la nieve de sus patas y maúlla bajito buscando el calor de la chimenea. Lleva una chapa metálica con el número '407' y un nombre grabado: 'Mochi'.",
+            opciones: [
+              { texto: "Llevarlo junto al fuego y abrir al guarda forestal", siguiente: "pag18_encuentro" },
+              { texto: "Secarlo con una toalla antes de revisar el porche", siguiente: "pag18_calma" }
+            ]
+          },
+          pag17_puerta_abierta: {
+            pagina: 17,
+            tension: 88,
+            atm: "coche",
+            texto: "Página 17 · 01:18 h — El guarda te explica que la avería quedará reparada al amanecer y te entrega dos linternas químicas y una manta térmica de repuesto. Justo entonces, un maullido detrás de tus piernas hace sonreír al hombre.",
+            opciones: [
+              { texto: "Preguntarle si conoce al gato del collar rojo", siguiente: "pag18_encuentro" },
+              { texto: "Darle las gracias y cerrar la puerta al viento", siguiente: "pag18_calma" }
+            ]
+          },
+          pag18_encuentro: {
+            pagina: 18,
+            tension: 92,
+            atm: "chimenea",
+            texto: "Página 18 · 01:22 h — '¡Es el gato de la cabaña 407!', dice el guarda al ver la chapa. 'Se escapó esta tarde cuando empezó la ventisca; sus dueños me pidieron que avisara si lo veía por el pinar. Menos mal que encontró refugio aquí'.",
+            opciones: [
+              { texto: "Preparar un cuenco con agua y avivar la chimenea", siguiente: "pag19_noche_paz" },
+              { texto: "Revisar por última vez ventanas y cerraduras", siguiente: "pag19_ronda_final" }
+            ]
+          },
+          pag18_calma: {
+            pagina: 18,
+            tension: 92,
+            atm: "chimenea",
+            texto: "Página 18 · 01:22 h — Con el pestillo echado de nuevo, el silencio de la cabaña ya no resulta amenazante. El viento sigue silbando entre los pinos, pero cada sonido de la noche tiene por fin una explicación.",
+            opciones: [
+              { texto: "Hacer una última ronda por la casa con la linterna", siguiente: "pag19_ronda_final" },
+              { texto: "Sentarte frente a la chimenea con tu nuevo invitado", siguiente: "pag19_noche_paz" }
+            ]
+          },
+          pag19_noche_paz: {
+            pagina: 19,
+            tension: 96,
+            atm: "chimenea",
+            texto: "Página 19 · 01:26 h — Echas dos troncos secos al hogar. La llama prende con fuerza y tiñe de dorado las paredes de madera mientras el gato se enrosca sobre la alfombra ronroneando como un motor pequeño.",
+            opciones: [
+              { texto: "Pasar a la última página de la noche", siguiente: "pag20_final_hogar" },
+              { texto: "Mirar por última vez la nieve caer tras el cristal", siguiente: "pag20_final_amanecer" }
+            ]
+          },
+          pag19_ronda_final: {
+            pagina: 19,
+            tension: 96,
+            atm: "linterna",
+            texto: "Página 19 · 01:26 h — Compruebas la cocina, la trampilla de la bodega y el postigo del desván. Todo está cerrado y a salvo de la ventisca. Al volver al salón, la tormenta empieza por fin a amainar.",
+            opciones: [
+              { texto: "Cerrar el diario de esta noche (Página 20)", siguiente: "pag20_final_amanecer" },
+              { texto: "Quedarte junto al fuego hasta que vuelva la luz (Página 20)", siguiente: "pag20_final_hogar" }
+            ]
+          },
+          pag20_final_hogar: {
+            pagina: 20,
+            tension: 100,
+            atm: "final",
+            esFinal: true,
+            texto: "Página 20 · Final 1/2 — Refugio en el Pinar Negro: Has sobrevivido a las 20 páginas de la tormenta. Lo que parecía una noche de terror acabó siendo el rescate de un gato perdido y la visita del guarda forestal. Hoy te has ganado una noche de peli, manta y cero sustos."
+          },
+          pag20_final_amanecer: {
+            pagina: 20,
+            tension: 100,
+            atm: "final",
+            esFinal: true,
+            texto: "Página 20 · Final 2/2 — Calma tras la ventisca: Has completado las 20 páginas de la historia. Con toda la cabaña asegurada, el viento se detiene y las primeras luces del alba empiezan a teñir la nieve de azul. Misión nocturna superada."
+          }
+        }
       },
       14: {
         titulo: "Día 14 · Vale luces de Madrid",
@@ -1797,13 +2058,42 @@
         pieDer: "Dulce invierno"
       },
       18: {
-        titulo: "Día 18 · Noche de juegos de mesa o cartas",
-        icono: "🎲",
-        etiqueta: "18 de diciembre",
-        cabecera: "Partidas y risas en casa",
-        texto: "Hoy preparamos unas partidas a algún juego de mesa, cartas o reto rápido y vemos quién gana esta ronda.",
-        pieIzq: "Plan de noche",
-        pieDer: "Pique sano"
+        tipo: "detective",
+        titulo: "Día 18 · Murder Mystery: El misterio de la bandeja desaparecida",
+        icono: "🕵️",
+        caso: "Durante la cena navideña desapareció la bandeja grande de dulces y turrones recién horneados de la cocina. Revisa el plano de la casa, las pistas y las declaraciones de los tres sospechosos para resolver quién lo hizo, dónde y qué miente en su coartada.",
+        pistas: [
+          "En la cocina quedó azúcar glas esparcido y una envoltura roja arrugada.",
+          "La lámpara del pasillo se encendió a las 22:10 y el reloj de la entrada marcaba esa misma hora.",
+          "En el jardín trasero había huellas recientes sobre la nieve fresca cerca de la ventana de la cocina.",
+          "Uno de los sospechosos afirmó no haberse movido del sofá desde las 20:30, pero tenía azúcar en el jersey."
+        ],
+        sospechosos: [
+          {
+            id: "Leo",
+            nombre: "Leo",
+            rol: "El del sofá",
+            zona: "Salón",
+            coartada: "Dice que no se movió del sofá del salón desde las 20:30."
+          },
+          {
+            id: "Sofía",
+            nombre: "Sofía",
+            rol: "La repostera",
+            zona: "Cocina",
+            coartada: "Dice que salió a pasear al jardín a las 21:00 y no volvió hasta medianoche."
+          },
+          {
+            id: "Mateo",
+            nombre: "Mateo",
+            rol: "El despistado",
+            zona: "Pasillo",
+            coartada: "Dice que estuvo ordenando cajas en el trastero toda la tarde."
+          }
+        ],
+        culpableCorrecto: "Leo",
+        zonaCorrecta: "Cocina",
+        coartadaFalsaCorrecta: "Dice que no se movió del sofá del salón desde las 20:30."
       },
       19: {
         titulo: "Día 19 · Carta de cosas que me gustan de ti",
@@ -1892,8 +2182,54 @@
       }
     }
 
+    let referenceDate = new Date();
+    let referencePerfMs = performance.now();
+
+    function getCurrentTrustedDate() {
+      const elapsedMs = Math.max(0, performance.now() - referencePerfMs);
+      return new Date(referenceDate.getTime() + elapsedMs);
+    }
+
+    async function fetchWithTimeout(url, timeoutMs = 3500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function syncTrustedDate() {
+      let parsedDate = null;
+      try {
+        const data = await fetchWithTimeout("https://worldtimeapi.org/api/timezone/Europe/Madrid");
+        if (data && typeof data.datetime === "string") {
+          const candidate = new Date(data.datetime);
+          if (!Number.isNaN(candidate.getTime())) parsedDate = candidate;
+        }
+      } catch (e) {}
+
+      if (!parsedDate) {
+        try {
+          const fallbackData = await fetchWithTimeout("https://timeapi.io/api/time/current/zone?timeZone=Europe%2FMadrid");
+          if (fallbackData && typeof fallbackData.dateTime === "string") {
+            const candidate = new Date(fallbackData.dateTime);
+            if (!Number.isNaN(candidate.getTime())) parsedDate = candidate;
+          }
+        } catch (e) {}
+      }
+
+      if (parsedDate) {
+        referenceDate = parsedDate;
+        referencePerfMs = performance.now();
+      }
+    }
+
     function isDayUnlocked(day) {
-      const now = new Date();
+      const now = getCurrentTrustedDate();
       return now.getMonth() === 11 && now.getDate() >= day;
     }
 
@@ -2276,15 +2612,15 @@
       `;
     }
 
-    // 5B. Escena interactiva de la Historia de Miedo (Día 9)
-    function buildHorrorSceneSVG(nodeKey, step) {
-      const showFlashlight = ["ventana_pasillo", "espejo_frente", "bodega", "final_gatosusto"].includes(nodeKey);
-      const showFootprints = ["ventana_pasillo", "espejo_frente", "espejo_oculto", "final_gatosusto"].includes(nodeKey);
-      const showEyes = ["bodega", "espejo_oculto", "final_gatosusto"].includes(nodeKey);
-      const showAtticWind = ["arriba", "desvan", "final_viento"].includes(nodeKey);
-      const showChimneySmoke = ["salon_noche", "final_viento"].includes(nodeKey);
-      const showNeighborCar = ["dormitorio", "final_vecino"].includes(nodeKey);
-      const isSafeEnding = nodeKey.startsWith("final_");
+    // 5B. Escena interactiva de la Historia de Miedo (Día 13 - 20 páginas)
+    function buildHorrorSceneSVG(nodeKey, step, atm = "tormenta", pagina = 1) {
+      const showFlashlight = ["linterna", "huellas", "bodega", "ojos"].includes(atm);
+      const showFootprints = ["huellas", "coche"].includes(atm);
+      const showEyes = ["ojos", "final"].includes(atm);
+      const showAtticWind = ["viento", "tormenta"].includes(atm);
+      const showChimneySmoke = ["chimenea", "final"].includes(atm);
+      const showNeighborCar = ["coche"].includes(atm);
+      const isSafeEnding = atm === "final" || nodeKey.startsWith("pag20_");
 
       return `
         <svg viewBox="0 0 600 185" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -2328,7 +2664,7 @@
           ` : ""}
 
           <rect x="222" y="76" width="38" height="32" fill="${showFlashlight ? '#fef08a' : '#450a0a'}" opacity="${showFlashlight ? '0.75' : '0.45'}" stroke="#7f1d1d" stroke-width="1.5"/>
-          <rect x="340" y="76" width="38" height="32" fill="${isSafeEnding ? '#fde047' : '#3b0709'}" opacity="${isSafeEnding ? '0.65' : '0.55'}" stroke="#7f1d1d" stroke-width="1.5"/>
+          <rect x="340" y="76" width="38" height="32" fill="${isSafeEnding || showChimneySmoke ? '#fde047' : '#3b0709'}" opacity="${isSafeEnding || showChimneySmoke ? '0.68' : '0.55'}" stroke="#7f1d1d" stroke-width="1.5"/>
 
           <rect x="282" y="82" width="36" height="62" fill="#0c0204" stroke="#7f1d1d" stroke-width="1.8"/>
           <circle cx="312" cy="114" r="2.5" fill="#fca5a5"/>
@@ -2350,7 +2686,7 @@
             <g class="scene-reveal">
               <circle cx="295" cy="128" r="2.6" fill="#facc15"/>
               <circle cx="305" cy="128" r="2.6" fill="#facc15"/>
-              ${nodeKey === "final_gatosusto" ? `<circle cx="300" cy="135" r="2.4" fill="#fbbf24"/>` : ""}
+              ${isSafeEnding ? `<circle cx="300" cy="135" r="2.4" fill="#fbbf24"/>` : ""}
             </g>
           ` : ""}
 
@@ -2367,13 +2703,13 @@
 
           <rect x="0" y="165" width="600" height="20" fill="rgba(10, 2, 4, 0.88)"/>
           <text x="300" y="178" text-anchor="middle" fill="#fecaca" font-size="10" font-family="monospace">
-            00:${44 + step} · ESCENA ${step} · ${isSafeEnding ? 'MISTERIO DE LA NOCHE ACLARADO' : 'EXPLORA CON CUIDADO'}
+            PÁGINA ${pagina} DE 20 · ${isSafeEnding ? 'HISTORIA COMPLETADA · FINAL ALCANZADO' : 'LA CABAÑA DEL PINAR NEGRO'}
           </text>
         </svg>
       `;
     }
 
-    // 5C. Plano interactivo de la casa en Murder Mystery (Día 10)
+    // 5C. Plano interactivo de la casa en Murder Mystery (Día 18)
     function buildDetectiveSceneSVG(detState) {
       const { activeZone, revealedClues, selectedSuspect, solved } = detState;
 
@@ -2573,19 +2909,20 @@
     }
 
     /* ==========================================================================
-       7. MINIJUEGO 2: HISTORIA DE MIEDO INTERACTIVA REACTIVA (DÍA 9)
+       7. MINIJUEGO 2: HISTORIA DE MIEDO INTERACTIVA REACTIVA (DÍA 13 - 20 PÁGINAS)
        ========================================================================== */
-    function renderHorrorGame(gift, nodeKey, history, step) {
+    function renderHorrorGame(gift, nodeKey, history, step, trail = []) {
       const node = gift.escenas[nodeKey];
-      const maxSteps = 4;
-      const pct = Math.min(100, node.tension || Math.round((step / maxSteps) * 100));
+      const totalPages = gift.totalPaginasMeta || 20;
+      const currentPage = node.pagina || step;
+      const pct = Math.min(100, node.tension || Math.round((currentPage / totalPages) * 100));
 
       let html = `
         <div class="scene-banner horror-banner">
-          ${buildHorrorSceneSVG(nodeKey, step)}
+          ${buildHorrorSceneSVG(nodeKey, step, node.atm || "tormenta", currentPage)}
         </div>
         <div class="horror-hud">
-          <span>Escena ${step}</span>
+          <span>Página ${currentPage} / ${totalPages}</span>
           <span>Tensión: ${pct}%</span>
           <span>Decisiones: ${history.length}</span>
         </div>
@@ -2598,37 +2935,56 @@
       `;
 
       if (history.length > 0) {
-        html += `<p style="font-size:0.84rem; color:#fca5a5; margin-bottom:0.5rem;">Camino elegido: ${history.join(" → ")}</p>`;
+        const recentChoices = history.slice(-3).join(" → ");
+        html += `<p style="font-size:0.82rem; color:#fca5a5; margin-bottom:0.5rem;">Últimas decisiones: ${recentChoices}</p>`;
       }
 
       if (node.esFinal) {
+        triggerFestiveBurst(window.innerWidth / 2, window.innerHeight / 2);
         html += `
-          <div style="margin-top:0.8rem;">
-            <button class="btn-horror" id="restartHorrorBtn">Probar otro camino</button>
+          <div style="margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button class="btn-horror" id="restartHorrorBtn">Volver a empezar desde la página 1</button>
           </div>
         `;
         modalBody.innerHTML = html;
         document.getElementById("restartHorrorBtn").addEventListener("click", () => {
-          renderHorrorGame(gift, "inicio", [], 1);
+          renderHorrorGame(gift, "inicio", [], 1, []);
         });
       } else {
         html += `<div id="horrorChoices"></div>`;
+        if (trail.length > 0) {
+          html += `<div style="margin-top:0.65rem;"><button class="btn-secondary" id="prevHorrorPageBtn" style="font-size:0.8rem; padding:0.4rem 0.8rem;">← Volver a la página anterior</button></div>`;
+        }
         modalBody.innerHTML = html;
+
         const choicesDiv = document.getElementById("horrorChoices");
         node.opciones.forEach((op) => {
           const b = document.createElement("button");
           b.className = "btn-horror";
           b.textContent = op.texto;
           b.addEventListener("click", () => {
-            renderHorrorGame(gift, op.siguiente, [...history, op.texto], step + 1);
+            renderHorrorGame(
+              gift,
+              op.siguiente,
+              [...history, op.texto],
+              step + 1,
+              [...trail, { nodeKey, history: [...history], step }]
+            );
           });
           choicesDiv.appendChild(b);
         });
+
+        if (trail.length > 0) {
+          document.getElementById("prevHorrorPageBtn").addEventListener("click", () => {
+            const prev = trail[trail.length - 1];
+            renderHorrorGame(gift, prev.nodeKey, prev.history, prev.step, trail.slice(0, -1));
+          });
+        }
       }
     }
 
     /* ==========================================================================
-       8. MINIJUEGO 3: MURDER MYSTERY REACTIVO (DÍA 10)
+       8. MINIJUEGO 3: MURDER MYSTERY REACTIVO (DÍA 18)
        ========================================================================== */
     function renderDetectiveGame(gift) {
       const detState = {
@@ -2891,13 +3247,20 @@
       createParticles();
     });
 
-    loadState();
-    renderStarfield();
-    renderGarland();
-    resizeCanvas();
-    createParticles();
-    drawAtmosphere();
-    renderCalendar();
+    async function initApp() {
+      loadState();
+      renderStarfield();
+      renderGarland();
+      resizeCanvas();
+      createParticles();
+      drawAtmosphere();
+      renderCalendar();
+
+      await syncTrustedDate();
+      renderCalendar();
+    }
+
+    initApp();
   </script>
 </body>
 </html>
