@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>24 Días de Diciembre · Edición Especial</title>
+  <!-- Fuentes Editoriales y Modernas de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. PALETA DE LUJO INVERNAL Y VARIABLES DE DISEÑO
+       ========================================================================== */
+    :root {
+      --bg-midnight: #040b08;
+      --bg-forest-deep: #091a14;
+      --bg-emerald-mist: #112d22;
+      --gold-light: #fef08a;
+      --gold-pure: #eab308;
+      --gold-antique: #b45309;
+      --gold-border: rgba(234, 179, 8, 0.42);
+      --crimson-rich: #991b1b;
+      --crimson-bright: #dc2626;
+      --crimson-dark: #450a0a;
+      --cream-paper: #fdf8ee;
+      --cream-warm: #f7ecd5;
+      --ink-dark: #231712;
+      --snow-white: #f8fafc;
+      --pine-panel: rgba(11, 29, 22, 0.86);
+      --pine-line: rgba(52, 110, 84, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-midnight);
+      background-image:
+        radial-gradient(ellipse 85% 55% at 50% -10%, rgba(20, 83, 56, 0.48) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 48% at 15% 22%, rgba(16, 62, 58, 0.38) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 45% at 85% 32%, rgba(146, 64, 14, 0.18) 0%, transparent 60%),
+        linear-gradient(180deg, #030907 0%, #091c15 48%, #040d09 100%);
+      color: var(--snow-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       2. CIELO VIVO: AURORA BOREAL, ESTRELLAS TITILANTES Y TRINEO VOLANDO
+       ========================================================================== */
+    .sky-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .aurora-ribbon {
+      position: absolute;
+      top: -18%;
+      left: -12%;
+      width: 124%;
+      height: 58%;
+      background: radial-gradient(ellipse at 50% 30%, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.08) 42%, transparent 74%);
+      filter: blur(34px);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+
+    .aurora-ribbon.turquoise-wave {
+      top: -8%;
+      background: radial-gradient(ellipse at 32% 28%, rgba(45, 212, 191, 0.14), rgba(16, 185, 129, 0.06) 48%, transparent 70%);
+      animation-duration: 19s;
+      animation-direction: alternate-reverse;
+    }
+
+    .aurora-ribbon.warm-glow {
+      top: 4%;
+      background: radial-gradient(ellipse at 70% 25%, rgba(250, 204, 21, 0.11), transparent 62%);
+      animation-duration: 23s;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translateX(-4%) scaleY(0.92) rotate(-1deg); opacity: 0.6; }
+      50% { transform: translateX(1%) scaleY(1.06) rotate(0.5deg); opacity: 0.95; }
+      100% { transform: translateX(4%) scaleY(0.98) rotate(1.2deg); opacity: 0.72; }
+    }
+
+    /* Estrellas titilando en el firmamento */
+    .starfield-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sky-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fef9c3;
+      box-shadow: 0 0 6px rgba(254, 240, 138, 0.8);
+      animation: starTwinkle var(--twinkle-dur, 3.5s) ease-in-out infinite alternate;
+      animation-delay: var(--twinkle-delay, 0s);
+    }
+
+    @keyframes starTwinkle {
+      0% { opacity: 0.15; transform: scale(0.75); }
+      100% { opacity: 0.95; transform: scale(1.2); }
+    }
+
+    /* Estrella fugaz periódica */
+    .shooting-star {
+      position: absolute;
+      top: 12%;
+      left: 78%;
+      width: 130px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(254, 249, 195, 0.95), rgba(250, 204, 21, 0.4), transparent);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 6px #fef08a);
+      opacity: 0;
+      transform: rotate(-24deg);
+      animation: shootAcross 11s cubic-bezier(0.25, 0.8, 0.4, 1) infinite;
+    }
+
+    .shooting-star::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 12px #fef08a, 0 0 20px #facc15;
+    }
+
+    .shooting-star.second {
+      top: 24%;
+      left: 35%;
+      width: 105px;
+      animation-delay: 5.5s;
+      animation-duration: 13s;
+    }
+
+    @keyframes shootAcross {
+      0%, 78% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-24deg) scaleX(0.4);
+      }
+      81% {
+        opacity: 1;
+        transform: translate(-60px, 27px) rotate(-24deg) scaleX(1);
+      }
+      89% {
+        opacity: 0;
+        transform: translate(-340px, 152px) rotate(-24deg) scaleX(0.7);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-340px, 152px) rotate(-24deg);
+      }
+    }
+
+    /* Trineo de Papá Noel cruzando el cielo nocturno */
+    .santa-flyby {
+      position: fixed;
+      top: 13%;
+      left: -260px;
+      width: 220px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.72;
+      filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.35));
+      animation: sleighFlight 34s linear infinite;
+    }
+
+    @keyframes sleighFlight {
+      0% {
+        transform: translateX(0) translateY(0) rotate(-3deg) scale(0.88);
+        opacity: 0;
+      }
+      6% {
+        opacity: 0.78;
+      }
+      35% {
+        transform: translateX(calc(50vw + 130px)) translateY(-28px) rotate(-1deg) scale(0.96);
+      }
+      68% {
+        transform: translateX(calc(100vw + 240px)) translateY(-12px) rotate(2deg) scale(0.9);
+        opacity: 0.75;
+      }
+      74%, 100% {
+        transform: translateX(calc(100vw + 340px)) translateY(0) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    /* Paisaje invernal animado en el horizonte inferior */
+    .winter-horizon {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 155px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .winter-horizon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cabin-window-flicker {
+      animation: hearthFlicker 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes hearthFlicker {
+      0% { opacity: 0.72; filter: drop-shadow(0 0 4px #f59e0b); }
+      50% { opacity: 1; filter: drop-shadow(0 0 11px #fef08a); }
+      100% { opacity: 0.82; filter: drop-shadow(0 0 6px #fbbf24); }
+    }
+
+    .horizon-smoke {
+      animation: horizonSmokeRise 6s ease-in-out infinite;
+    }
+
+    .horizon-smoke.s2 {
+      animation-delay: 2.2s;
+      animation-duration: 7.5s;
+    }
+
+    @keyframes horizonSmokeRise {
+      0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+      30% { opacity: 0.42; }
+      100% { transform: translateY(-28px) translateX(14px) scale(1.45); opacity: 0; }
+    }
+
+    /* Canvas de nieve Bokeh y luciérnagas doradas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* ==========================================================================
+       3. GUIRNALDA SUPERIOR REALISTA CON MECEO DE BRISA Y HALOS DE LUZ
+       ========================================================================== */
+    .garland-header {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      height: 60px;
+      overflow: hidden;
+      pointer-events: none;
+      margin-bottom: -10px;
+      animation: garlandBreeze 6s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    @keyframes garlandBreeze {
+      0% { transform: translateX(-4px) scaleY(0.98); }
+      100% { transform: translateX(4px) scaleY(1.02); }
+    }
+
+    .garland-svg {
+      width: 100%;
+      height: 60px;
+      display: block;
+    }
+
+    .garland-bulb {
+      animation: bulbShimmer 2.4s infinite alternate ease-in-out;
+    }
+
+    .garland-bulb:nth-child(odd) { animation-delay: 0.35s; }
+    .garland-bulb:nth-child(3n) { animation-delay: 0.95s; }
+    .garland-bulb:nth-child(4n) { animation-delay: 1.6s; }
+
+    @keyframes bulbShimmer {
+      0% { opacity: 0.62; }
+      100% { opacity: 1; }
+    }
+
+    /* ==========================================================================
+       4. CABECERA EDITORIAL DE CUENTO DE INVIERNO
+       ========================================================================== */
+    header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 780px;
+      padding: 0.85rem 1.25rem 0.55rem;
+    }
+
+    .crest-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef9c3 0%, #eab308 55%, #92400e 100%);
+      border: 2px solid rgba(254, 240, 138, 0.9);
+      box-shadow:
+        0 0 0 5px rgba(234, 179, 8, 0.14),
+        0 10px 30px rgba(234, 179, 8, 0.45);
+      margin-bottom: 0.85rem;
+      position: relative;
+      animation: crestPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes crestPulse {
+      0% { box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.12), 0 8px 24px rgba(234, 179, 8, 0.35); transform: scale(0.98); }
+      100% { box-shadow: 0 0 0 8px rgba(254, 240, 138, 0.2), 0 12px 36px rgba(250, 204, 21, 0.62); transform: scale(1.03); }
+    }
+
+    .crest-emblem::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(120, 53, 15, 0.6);
+    }
+
+    .eyebrow-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 0.35rem;
+      opacity: 0.92;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      background: linear-gradient(120deg, #fffbeb 10%, #fde68a 45%, #f59e0b 60%, #fef9c3 85%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.75));
+      margin-bottom: 0.6rem;
+      animation: titleGoldShimmer 7s linear infinite;
+    }
+
+    @keyframes titleGoldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    header p {
+      color: #d1fae5;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      max-width: 560px;
+      margin: 0 auto;
+      opacity: 0.92;
+    }
+
+    .top-controls-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      align-items: center;
+      margin-top: 1.15rem;
+    }
+
+    .test-unlock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(153, 27, 27, 0.35);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde68a;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.22s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .test-unlock-btn:hover {
+      background: rgba(185, 28, 28, 0.58);
+      border-color: #fde047;
+      transform: translateY(-1px);
+    }
+
+    .test-unlock-btn.active {
+      background: rgba(20, 83, 45, 0.65);
+      border-color: #4ade80;
+      color: #bbf7d0;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(8, 22, 16, 0.88);
+      border: 1px solid rgba(234, 179, 8, 0.34);
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #fde68a;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .progress-track {
+      width: 118px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #fef08a);
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.7);
+    }
+
+    /* ==========================================================================
+       5. TABLERO CABAÑA DE LUJO CON TEJADO NEVADO Y CORONA BRILLANTE
+       ========================================================================== */
+    .calendar-wrapper {
+      position: relative;
+      z-index: 8;
+      width: 100%;
+      max-width: 1120px;
+      margin-top: 0.85rem;
+      padding: 0 1rem 3.2rem;
+    }
+
+    .cabin-roof-illustration {
+      width: 100%;
+      display: block;
+      margin-bottom: -4px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
+    }
+
+    .chimney-smoke {
+      animation: smokeRise 5.5s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .chimney-smoke-2 {
+      animation: smokeRise 6.8s ease-in-out 2s infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      35% { opacity: 0.48; }
+      100% { transform: translateY(-24px) translateX(9px) scale(1.4); opacity: 0; }
+    }
+
+    .wreath-glow {
+      animation: wreathPulse 3s ease-in-out infinite alternate;
+      transform-origin: 560px 74px;
+    }
+
+    @keyframes wreathPulse {
+      0% { filter: drop-shadow(0 0 3px rgba(250, 204, 21, 0.3)); }
+      100% { filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.85)); }
+    }
+
+    .calendar-board {
+      width: 100%;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.1), transparent 55%),
+        linear-gradient(180deg, rgba(16, 42, 32, 0.94) 0%, rgba(9, 25, 19, 0.96) 55%, rgba(6, 18, 13, 0.98) 100%);
+      border: 2px solid rgba(234, 179, 8, 0.48);
+      border-top: 3px solid #eab308;
+      border-radius: 0 0 24px 24px;
+      padding: 2rem 1.65rem 2.4rem;
+      backdrop-filter: blur(6px);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.82),
+        inset 0 0 0 6px rgba(9, 24, 18, 0.85),
+        inset 0 0 0 7px rgba(234, 179, 8, 0.25);
+    }
+
+    /* ==========================================================================
+       6. PUERTAS DEL CALENDARIO CON VIDA PROPIA, ESCARCHA Y DESTELLOS
+       ========================================================================== */
+    .windows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+      gap: 1.25rem;
+      perspective: 1100px;
+    }
+
+    .window-door {
+      aspect-ratio: 4 / 4.45;
+      border-radius: 16px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0.65rem 0.8rem;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+      user-select: none;
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    /* Marco interior tipo filigrana en todas las puertas */
+    .window-door::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 11px;
+      border: 1px solid rgba(234, 179, 8, 0.26);
+      pointer-events: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .window-door.ornament-double::before {
+      border-style: double;
+      border-width: 3px;
+    }
+
+    /* --- ESTADO 1: BLOQUEADA (Terciopelo verde bosque + escarcha en esquinas) --- */
+    .window-door.locked {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(224, 242, 254, 0.16) 0%, transparent 28%),
+        radial-gradient(circle at 100% 100%, rgba(224, 242, 254, 0.14) 0%, transparent 26%),
+        radial-gradient(circle at 30% 20%, rgba(28, 72, 54, 0.58), transparent 70%),
+        linear-gradient(165deg, #0f291e 0%, #081711 100%);
+      border: 1.5px solid rgba(234, 179, 8, 0.24);
+      color: #8ab3a1;
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.44),
+        inset 0 1px 0 rgba(224, 242, 254, 0.12);
+      cursor: not-allowed;
+    }
+
+    .window-door.locked:hover {
+      border-color: rgba(234, 179, 8, 0.48);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.52), 0 0 14px rgba(234, 179, 8, 0.14);
+    }
+
+    /* --- ESTADO 2: DISPONIBLE HOY (Carmesí festivo, lazo dorado, shimmer continuo) --- */
+    .window-door.unlocked {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(248, 113, 113, 0.36), transparent 65%),
+        linear-gradient(155deg, #b91c1c 0%, #7f1d1d 60%, #581111 100%);
+      border: 2px solid #facc15;
+      color: #fffbeb;
+      box-shadow:
+        0 10px 26px rgba(153, 27, 27, 0.55),
+        0 0 22px rgba(250, 204, 21, 0.38),
+        inset 0 1px 1px rgba(254, 240, 138, 0.6);
+      animation: festiveFloat 2.8s infinite alternate ease-in-out;
+    }
+
+    .window-door.unlocked::before {
+      border-color: rgba(254, 240, 138, 0.62);
+    }
+
+    /* Destello dorado continuo (shimmer) recorriendo la tarjeta disponible */
+    .window-door.unlocked::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -80%;
+      width: 55%;
+      height: 210%;
+      background: linear-gradient(90deg, transparent, rgba(254, 249, 195, 0.38), transparent);
+      transform: rotate(25deg);
+      animation: ribbonSheen 3.6s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes ribbonSheen {
+      0%, 40% { left: -80%; }
+      100% { left: 150%; }
+    }
+
+    @keyframes festiveFloat {
+      0% {
+        box-shadow: 0 8px 20px rgba(153, 27, 27, 0.45), 0 0 14px rgba(234, 179, 8, 0.3);
+        transform: translateY(0);
+      }
+      100% {
+        box-shadow: 0 15px 32px rgba(185, 28, 28, 0.68), 0 0 30px rgba(250, 204, 21, 0.65);
+        transform: translateY(-4px);
+      }
+    }
+
+    .window-door.unlocked:hover {
+      transform: perspective(900px) rotateY(-12deg) translateY(-5px) scale(1.035);
+      box-shadow: 12px 16px 32px rgba(0, 0, 0, 0.62), 0 0 34px rgba(250, 204, 21, 0.72);
+    }
+
+    /* --- ESTADO 3: ABIERTA (Ventana iluminada cálida con resplandor interior vivo) --- */
+    .window-door.opened {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(254, 240, 138, 0.28), rgba(22, 101, 52, 0.22) 65%, transparent 100%),
+        linear-gradient(165deg, #174934 0%, #0e2e20 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.68);
+      color: #fef9c3;
+      animation: warmWindowBreath 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes warmWindowBreath {
+      0% {
+        box-shadow: inset 0 0 18px rgba(250, 204, 21, 0.14), 0 8px 20px rgba(0, 0, 0, 0.45);
+      }
+      100% {
+        box-shadow: inset 0 0 28px rgba(254, 240, 138, 0.28), 0 10px 24px rgba(234, 179, 8, 0.18);
+      }
+    }
+
+    .window-door.opened::before {
+      border-color: rgba(253, 224, 71, 0.38);
+    }
+
+    .window-door.opened:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: #fef08a;
+      box-shadow: inset 0 0 32px rgba(250, 204, 21, 0.3), 0 12px 26px rgba(0, 0, 0, 0.58);
+    }
+
+    .win-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      z-index: 2;
+      padding: 0 0.2rem;
+    }
+
+    .win-ornament-tag {
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    .win-number-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .win-number {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .window-door.unlocked .win-number {
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .window-door.opened .win-number {
+      color: #fde68a;
+    }
+
+    .win-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: inherit;
+      z-index: 2;
+    }
+
+    .window-door.unlocked .win-label {
+      background: rgba(254, 240, 138, 0.22);
+      border-color: rgba(254, 240, 138, 0.55);
+      color: #fef9c3;
+    }
+
+    /* ==========================================================================
+       7. MODAL, POSTAL NAVIDEÑA Y EXPLOSIÓN DE CHISPAS/CONFETI
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 9, 7, 0.86);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      animation: fadeOverlay 0.25s ease;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.14), transparent 55%),
+        linear-gradient(180deg, #132d22 0%, #091812 100%);
+      border: 2px solid rgba(234, 179, 8, 0.65);
+      border-radius: 22px;
+      max-width: 790px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        0 0 0 5px rgba(9, 24, 18, 0.7),
+        0 0 40px rgba(234, 179, 8, 0.18);
+      animation: modalPop 0.34s cubic-bezier(0.18, 0.89, 0.32, 1.15);
+      transition: background 0.35s, border-color 0.35s;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.93) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-content.horror-mode {
+      background: radial-gradient(circle at center, #24070a 0%, #070102 100%);
+      border-color: #dc2626;
+      box-shadow: 0 0 55px rgba(220, 38, 38, 0.38);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.15rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fef3c7;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: #991b1b;
+      border-color: #fde047;
+      transform: rotate(90deg);
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #fef3c7;
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+      padding-right: 2.5rem;
+    }
+
+    .modal-content.horror-mode .modal-title {
+      color: #fca5a5;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .modal-body {
+      line-height: 1.68;
+      font-size: 1rem;
+      color: var(--snow-white);
+    }
+
+    .gift-card {
+      position: relative;
+      background-color: var(--cream-paper);
+      background-image:
+        radial-gradient(rgba(180, 83, 9, 0.07) 1px, transparent 0),
+        linear-gradient(145deg, #fffdf7 0%, #f7ecd5 100%);
+      background-size: 18px 18px, 100% 100%;
+      color: var(--ink-dark);
+      border: 2px solid #d97706;
+      border-radius: 16px;
+      padding: 1.75rem 1.65rem;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 6px var(--cream-paper),
+        inset 0 0 0 7.5px rgba(180, 83, 9, 0.35);
+      overflow: hidden;
+    }
+
+    .gift-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(146, 64, 14, 0.25);
+      padding-bottom: 0.7rem;
+      margin-bottom: 1rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #92400e;
+      letter-spacing: 0.08em;
+    }
+
+    .postage-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #991b1b;
+      color: #fef3c7;
+      padding: 0.28rem 0.65rem;
+      border-radius: 4px;
+      border: 1.5px dashed #fde68a;
+      font-size: 0.72rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .gift-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #7f1d1d;
+      margin-bottom: 0.7rem;
+      line-height: 1.25;
+    }
+
+    .gift-text {
+      font-size: 1.04rem;
+      line-height: 1.72;
+      color: #292524;
+    }
+
+    .gift-card-footer {
+      margin-top: 1.35rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgba(146, 64, 14, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    /* Explosión de chispas doradas y confeti navideño al abrir casilla nueva */
+    .sparkle-burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 160;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a, #d97706);
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.9);
+      animation: sparkleFloat 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .sparkle-dot.confetti-red {
+      border-radius: 2px;
+      width: 9px;
+      height: 5px;
+      background: #ef4444;
+      box-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
+    }
+
+    .sparkle-dot.confetti-green {
+      border-radius: 2px;
+      width: 9px;
+      height: 5px;
+      background: #22c55e;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.8);
+    }
+
+    @keyframes sparkleFloat {
+      0% { transform: translate(0, 0) rotate(0deg) scale(0.4); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(1.15); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       8. BOTONES Y COMPONENTES REACTIVOS DE LOS 3 MINIJUEGOS
+       ========================================================================== */
+    .btn-primary {
+      background: linear-gradient(135deg, #fde047 0%, #eab308 60%, #ca8a04 100%);
+      color: #1c1917;
+      font-weight: 800;
+      border: 1px solid #fef9c3;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+      transition: transform 0.18s ease, filter 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(18, 48, 36, 0.9);
+      color: #fef3c7;
+      border: 1px solid rgba(234, 179, 8, 0.32);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(29, 75, 56, 0.95);
+      border-color: #fde047;
+    }
+
+    .btn-horror {
+      background: linear-gradient(180deg, #881313 0%, #5c0a0a 100%);
+      color: #fecaca;
+      border: 1px solid #ef4444;
+      padding: 0.72rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      margin-top: 0.65rem;
+      margin-right: 0.55rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s;
+    }
+
+    .btn-horror:hover {
+      background: #991b1b;
+      transform: translateY(-1px);
+    }
+
+    .scene-banner {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(234, 179, 8, 0.42);
+      background: #07130e;
+      margin-bottom: 0.95rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .scene-banner.horror-banner {
+      border-color: #7f1d1d;
+      background: #120406;
+    }
+
+    .scene-banner svg {
+      width: 100%;
+      height: 185px;
+      display: block;
+    }
+
+    @keyframes scenePopIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fireFlickerAnim {
+      0% { transform: scaleY(0.94); opacity: 0.85; }
+      100% { transform: scaleY(1.06); opacity: 1; }
+    }
+
+    @keyframes emergencyFlash {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.95; }
+    }
+
+    .scene-reveal {
+      animation: scenePopIn 0.35s ease-out;
+    }
+
+    .fire-anim {
+      transform-origin: center bottom;
+      animation: fireFlickerAnim 0.65s ease-in-out infinite alternate;
+    }
+
+    .siren-flash {
+      animation: emergencyFlash 1.1s ease-in-out infinite;
+    }
+
+    .escape-room-stage {
+      background: linear-gradient(180deg, rgba(18, 45, 34, 0.9) 0%, rgba(10, 26, 19, 0.95) 100%);
+      border: 1.5px solid rgba(234, 179, 8, 0.3);
+      border-radius: 16px;
+      padding: 1.2rem;
+      margin: 0.8rem 0;
+    }
+
+    .er-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: rgba(6, 17, 12, 0.9);
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      padding: 0.65rem 0.95rem;
+      border-radius: 12px;
+      margin-bottom: 0.95rem;
+      font-size: 0.85rem;
+    }
+
+    .er-inventory {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .inv-badge {
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid #eab308;
+      color: #fef3c7;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .room-objects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .room-item {
+      background: rgba(7, 19, 14, 0.92);
+      border: 1.5px solid rgba(52, 110, 84, 0.45);
+      border-radius: 14px;
+      padding: 0.85rem 0.6rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .room-item:hover {
+      border-color: #facc15;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .room-item.inspected {
+      border-color: #4ade80;
+      background: rgba(20, 83, 45, 0.42);
+    }
+
+    .room-item.active-focus {
+      border-color: #facc15;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
+    }
+
+    .room-item .obj-icon {
+      font-size: 1.9rem;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .room-item .obj-name {
+      font-size: 0.84rem;
+      color: #fef3c7;
+      font-weight: 600;
+    }
+
+    .clue-screen {
+      background: rgba(6, 17, 12, 0.92);
+      border-left: 4px solid #eab308;
+      padding: 0.9rem 1.05rem;
+      border-radius: 0 10px 10px 0;
+      min-height: 64px;
+      font-size: 0.95rem;
+      color: var(--snow-white);
+      margin-bottom: 1rem;
+    }
+
+    .safe-box {
+      background: rgba(9, 24, 18, 0.95);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .safe-box input {
+      background: #040d09;
+      border: 2px solid #eab308;
+      color: #4ade80;
+      font-family: 'Courier New', monospace;
+      font-size: 1.35rem;
+      font-weight: bold;
+      letter-spacing: 5px;
+      text-align: center;
+      width: 138px;
+      padding: 0.42rem;
+      border-radius: 10px;
+    }
+
+    .typewriter-box {
+      font-family: 'Courier New', Courier, monospace;
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid #5c0a0a;
+      padding: 1.25rem;
+      border-radius: 12px;
+      color: #fecaca;
+      margin: 0.8rem 0;
+      line-height: 1.72;
+      font-size: 0.96rem;
+    }
+
+    .typewriter-box p { margin-bottom: 0.8rem; }
+    .typewriter-box p:last-child { margin-bottom: 0; }
+
+    .horror-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: rgba(69, 10, 10, 0.48);
+      border: 1px solid #7f1d1d;
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
+      margin-top: 0.45rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.84rem;
+      color: #fecaca;
+    }
+
+    .horror-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #1f0707;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .horror-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7f1d1d, #ef4444);
+      transition: width 0.35s ease;
+    }
+
+    .detective-tabs {
+      display: flex;
+      gap: 0.55rem;
+      margin: 0.9rem 0;
+      border-bottom: 1px solid rgba(234, 179, 8, 0.25);
+      padding-bottom: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(9, 24, 18, 0.9);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 110, 84, 0.45);
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #fde047, #eab308);
+      color: #1c1917;
+      border-color: #fef08a;
+    }
+
+    .clue-pill-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .clue-pill-item {
+      background: rgba(7, 19, 14, 0.88);
+      border: 1px solid rgba(52, 110, 84, 0.45);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .clue-pill-item:hover, .clue-pill-item.active-clue {
+      border-color: #facc15;
+      background: rgba(20, 52, 38, 0.95);
+    }
+
+    .suspect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin: 0.8rem 0;
+    }
+
+    .suspect-card {
+      background: rgba(7, 19, 14, 0.92);
+      border: 1.5px solid rgba(52, 110, 84, 0.45);
+      border-radius: 12px;
+      padding: 0.8rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .suspect-card:hover, .suspect-card.selected {
+      border-color: #facc15;
+      background: rgba(20, 52, 38, 0.95);
+      transform: translateY(-2px);
+    }
+
+    .deduction-form {
+      display: grid;
+      gap: 0.8rem;
+      background: rgba(7, 19, 14, 0.92);
+      padding: 1.1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+
+    .deduction-form select {
+      width: 100%;
+      padding: 0.58rem;
+      background: #122d22;
+      color: white;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 8px;
+      margin-top: 0.3rem;
+    }
+
+    .notebook-box {
+      background: rgba(7, 19, 14, 0.92);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       9. NOTIFICACIÓN FLOTANTE
+       ========================================================================== */
+    .toast-notice {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130px);
+      background: rgba(11, 29, 22, 0.95);
+      border: 1.5px solid #eab308;
+      color: #fef3c7;
+      padding: 0.78rem 1.45rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72), 0 0 18px rgba(234, 179, 8, 0.25);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast-notice.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .windows-grid { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+      .calendar-board { padding: 1.35rem 0.85rem 1.65rem; border-radius: 0 0 18px 18px; }
+      .modal-content { padding: 1.4rem; }
+      .win-number { font-size: 1.85rem; }
+      .winter-horizon { height: 110px; }
+      .scene-banner svg { height: 155px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cielo Nocturno Vivo: Aurora Boreal y Estrellas Fugaces -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="aurora-ribbon"></div>
+    <div class="aurora-ribbon turquoise-wave"></div>
+    <div class="aurora-ribbon warm-glow"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star second"></div>
+  </div>
+
+  <!-- Estrellas titilantes -->
+  <div class="starfield-layer" id="starfieldLayer" aria-hidden="true"></div>
+
+  <!-- Trineo de Papá Noel con renos cruzando el cielo -->
+  <div class="santa-flyby" aria-hidden="true">
+    <svg viewBox="0 0 260 65" fill="none">
+      <path d="M 4,46 Q 45,54 92,42" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.75"/>
+      <path d="M 28,44 L 68,44 L 74,30 L 42,30 L 36,38 L 28,38 Z" fill="#fef3c7" opacity="0.9"/>
+      <path d="M 22,48 Q 52,51 80,44" stroke="#eab308" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="48" cy="24" r="5" fill="#fef3c7"/>
+      <path d="M 44,21 L 49,14 L 54,21 Z" fill="#ef4444"/>
+      <path d="M 72,34 Q 125,38 225,29" stroke="#fde047" stroke-width="0.9" opacity="0.8"/>
+      <g fill="#fef3c7" opacity="0.92">
+        <ellipse cx="115" cy="34" rx="9" ry="4.5"/>
+        <circle cx="124" cy="28" r="3"/>
+        <path d="M 124,25 L 122,20 M 126,25 L 128,20" stroke="#fef3c7" stroke-width="1.1"/>
+        <path d="M 109,38 L 106,44 M 120,38 L 124,43" stroke="#fef3c7" stroke-width="1.4"/>
+        <ellipse cx="162" cy="31" rx="9" ry="4.5"/>
+        <circle cx="171" cy="25" r="3"/>
+        <path d="M 171,22 L 169,17 M 173,22 L 175,17" stroke="#fef3c7" stroke-width="1.1"/>
+        <path d="M 156,35 L 153,41 M 167,35 L 171,40" stroke="#fef3c7" stroke-width="1.4"/>
+        <ellipse cx="212" cy="27" rx="9.5" ry="4.5"/>
+        <circle cx="222" cy="21" r="3.2"/>
+        <path d="M 222,18 L 220,13 M 224,18 L 226,13" stroke="#fef3c7" stroke-width="1.1"/>
+        <path d="M 206,31 L 203,37 M 217,31 L 221,36" stroke="#fef3c7" stroke-width="1.4"/>
+        <circle cx="226" cy="21" r="2.2" fill="#ef4444"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Paisaje Invernal Animado en el Horizonte Inferior -->
+  <div class="winter-horizon" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <polygon points="0,160 180,55 380,160" fill="#071812" opacity="0.85"/>
+      <polygon points="290,160 540,42 790,160" fill="#081c15" opacity="0.85"/>
+      <polygon points="720,160 980,48 1240,160" fill="#071812" opacity="0.85"/>
+      <polygon points="1080,160 1310,60 1440,140 1440,160" fill="#081c15" opacity="0.85"/>
+
+      <g fill="#05120d">
+        <polygon points="55,150 75,85 95,150"/>
+        <polygon points="85,150 110,72 135,150"/>
+        <polygon points="185,150 205,92 225,150"/>
+        <polygon points="360,150 385,78 410,150"/>
+        <polygon points="395,150 415,96 435,150"/>
+        <polygon points="995,150 1020,76 1045,150"/>
+        <polygon points="1035,150 1055,95 1075,150"/>
+        <polygon points="1280,150 1308,70 1336,150"/>
+        <polygon points="1325,150 1348,88 1371,150"/>
+      </g>
+
+      <g>
+        <circle class="horizon-smoke" cx="1174" cy="86" r="5" fill="#e2e8f0" opacity="0.35"/>
+        <circle class="horizon-smoke s2" cx="1180" cy="80" r="7" fill="#f8fafc" opacity="0.28"/>
+        <rect x="1168" y="90" width="10" height="16" fill="#29150e"/>
+        <polygon points="1132,112 1160,92 1188,112" fill="#3b1d14" stroke="#e2e8f0" stroke-width="2"/>
+        <rect x="1138" y="112" width="44" height="28" fill="#1e0e09"/>
+        <rect class="cabin-window-flicker" x="1146" y="118" width="10" height="10" rx="1.5" fill="#facc15"/>
+        <rect class="cabin-window-flicker" x="1164" y="118" width="10" height="10" rx="1.5" fill="#fef08a"/>
+      </g>
+
+      <path d="M 0,138 Q 360,115 720,136 T 1440,132 L 1440,160 L 0,160 Z" fill="#0b2219"/>
+      <path d="M 0,148 Q 480,132 960,148 T 1440,142 L 1440,160 L 0,160 Z" fill="#133326"/>
+    </svg>
+  </div>
+
+  <!-- Canvas de Nieve Bokeh y Luciérnagas Doradas -->
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Guirnalda Navideña Ilustrada SVG -->
+  <div class="garland-header" id="garlandContainer" aria-hidden="true"></div>
+
+  <!-- Cabecera Editorial -->
+  <header>
+    <div class="crest-emblem" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L14.6 8.2L21.3 8.8L16.2 13.2L17.7 19.8L12 16.3L6.3 19.8L7.8 13.2L2.7 8.8L9.4 8.2L12 2Z" fill="#78350f" stroke="#451a03" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="eyebrow-subtitle">Edición Especial Para Mi Mujer</div>
+    <h1>24 Días de Diciembre</h1>
+
+    <div class="top-controls-row">
+      <div class="progress-pill">
+        <span id="progressText">0 de 24 recuerdos abiertos</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+      <button type="button" class="test-unlock-btn" id="toggleTestUnlockBtn" title="Desbloquear temporalmente los 24 días para probar el calendario">
+        🔓 Modo prueba: Desbloquear todo
+      </button>
+    </div>
+  </header>
+
+  <!-- Tablero Cabaña Navideña Ilustrada -->
+  <section class="calendar-wrapper">
+    <svg class="cabin-roof-illustration" viewBox="0 0 1120 118" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="roofWoodGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b1d14"/>
+          <stop offset="100%" stop-color="#1e0e09"/>
+        </linearGradient>
+        <linearGradient id="snowSlopeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="68%" stop-color="#e2e8f0"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
+        </linearGradient>
+        <linearGradient id="goldTrimGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#92400e"/>
+          <stop offset="30%" stop-color="#fde047"/>
+          <stop offset="50%" stop-color="#eab308"/>
+          <stop offset="70%" stop-color="#fde047"/>
+          <stop offset="100%" stop-color="#92400e"/>
+        </linearGradient>
+      </defs>
+
+      <circle class="chimney-smoke" cx="876" cy="22" r="9" fill="#e2e8f0" opacity="0.38"/>
+      <circle class="chimney-smoke-2" cx="884" cy="16" r="12" fill="#f8fafc" opacity="0.3"/>
+
+      <rect x="852" y="24" width="48" height="44" rx="3" fill="#451a14" stroke="#78350f" stroke-width="1.5"/>
+      <rect x="847" y="20" width="58" height="9" rx="4" fill="#f8fafc"/>
+
+      <polygon points="16,114 560,18 1104,114" fill="url(#roofWoodGrad)" stroke="#eab308" stroke-width="2"/>
+      <polygon points="58,112 560,30 1062,112" fill="none" stroke="rgba(234, 179, 8, 0.38)" stroke-width="1.5"/>
+
+      <path d="M 6,112 Q 280,58 560,12 Q 840,58 1114,112 C 1095,120 1065,114 1035,116 C 980,119 920,104 860,96 C 750,80 650,48 560,32 C 470,48 370,80 260,96 C 200,104 140,119 85,116 C 55,114 25,120 6,112 Z" fill="url(#snowSlopeGrad)"/>
+
+      <g class="wreath-glow">
+        <circle cx="560" cy="74" r="24" fill="#0d261c" stroke="url(#goldTrimGrad)" stroke-width="2.5"/>
+        <circle cx="560" cy="74" r="16" fill="none" stroke="#15803d" stroke-width="6" stroke-dasharray="5 2"/>
+        <ellipse cx="548" cy="75" rx="8" ry="4.5" transform="rotate(-28 548 75)" fill="#16a34a"/>
+        <ellipse cx="572" cy="75" rx="8" ry="4.5" transform="rotate(28 572 75)" fill="#16a34a"/>
+        <circle cx="560" cy="72" r="3.5" fill="#dc2626"/>
+        <circle cx="556" cy="77" r="3" fill="#ef4444"/>
+        <circle cx="564" cy="77" r="3" fill="#ef4444"/>
+        <circle cx="546" cy="64" r="1.8" fill="#fef08a"/>
+        <circle cx="574" cy="64" r="1.8" fill="#fef08a"/>
+        <circle cx="560" cy="90" r="1.8" fill="#fef08a"/>
+      </g>
+
+      <rect x="0" y="112" width="1120" height="6" fill="url(#goldTrimGrad)"/>
+    </svg>
+
+    <div class="calendar-board">
+      <div class="windows-grid" id="calendarGrid"></div>
+    </div>
+  </section>
+
+  <!-- Modal de Regalo / Minijuego -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" id="modalContent">
+      <button class="close-btn" id="closeModal" aria-label="Cerrar">&times;</button>
+      <h2 class="modal-title" id="modalTitle">Día X</h2>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Aviso flotante -->
+  <div class="toast-notice" id="toastNotice"></div>
+
+  <script>
+    /* ==========================================================================
+       1. CONTENIDO COMPLETO DE LOS 24 DÍAS + 3 MINIJUEGOS AMPLIADOS
+       ========================================================================== */
+    const regalos = {
+      1: {
+        titulo: "Un Michi",
+        icono: "🐱",
+        etiqueta: "1 de diciembre",
+        cabecera: "Mochi",
+        texto: "Bueno este regalo ya lo sabias jaja pero bueno espero que sea el primero de muchos animalitos que tengamos juntos.",
+        pieIzq: "Regalo del día 1",
+        pieDer: "A darle mimos"
+      },
+      2: {
+        titulo: "Día 2 · Cargador nuevo",
+        icono: "🔌",
+        etiqueta: "2 de diciembre",
+        cabecera: "Espero que no hayas comprado uno tu ",
+        texto: "ya puedes cargar bien tu movil",
+        pieIzq: "Batería a salvo",
+        pieDer: "Listo para usar"
+      },
+      3: {
+        titulo: "Día 3 · Vale para un viaje fuera",
+        icono: "✈️",
+        etiqueta: "3 de diciembre",
+        cabecera: "Un viaje fuera del país a tu elección",
+        texto: "Vale oficial para hacer un viaje fuera de nuestro país donde tú elijas. No tiene por qué ser ahora mismo: puede ser más adelante, cuando nos apetezca o tengamos mas dineros.",
+        pieIzq: "Vale de viaje",
+        pieDer: "Lo eliges tú"
+      },
+      4: {
+        titulo: "Día 4 · Luces de Madrid y paseo",
+        icono: "✨",
+        etiqueta: "4 de diciembre",
+        cabecera: "Ir a ver las luces a Madrid y dar una vuelta",
+        texto: "Propuesta para ir juntos a ver las luces de Madrid y dar una vuelta tranquila.",
+        pieIzq: "Propuesta de plan",
+        pieDer: "Luces y paseo"
+      },
+      5: {
+    titulo: "Día 5· Bolsa de pistachos",
+        icono: "🥜",
+        etiqueta: "5 de diciembre",
+        cabecera: "Porque sé que te gustan",
+        texto: "Una bolsa de pistachos porque sé que te gustan.Te quiero ",
+        pieIzq: "Regalo del día 6",
+        pieDer: "A picar"
+      },
+      6: {
+      titulo: "Día 6 · Kit Kats",
+        icono: "🍫",
+        etiqueta: "6 de diciembre",
+        cabecera: "Unos Kit Kats para ti",
+        texto: "Unos Kit Kats para mi mujer.",
+        pieIzq: "Regalo del día 6",
+        pieDer: "A break, have a Kit Kat"
+      },
+      7: {
+        titulo: "Día 9 · Vale luces de Torrejón de Ardoz",
+        icono: "🎡",
+        etiqueta: "9 de diciembre",
+        cabecera: "Ir a ver las luces de Navidad en Torrejón de Ardoz",
+        texto: "Vale para ir juntos a ver las luces a Torrejon de Ardoz.",
+        pieIzq: "Vale navideño",
+        pieDer: "Torrejón de Ardoz"
+      },
+      8: {
+        tipo: "escape_room",
+        titulo: "Día 8 · Escape Room de la Cabaña",
+        icono: "🔐",
+        intro: "La puerta de la cabaña está echada y la caja fuerte guarda el pase del día. Revisa todos los rincones en dos rondas de pistas para sacar los 4 dígitos del código.",
+        codigoSecreto: "2418",
+        objetos: [
+          {
+            id: "chimenea",
+            icono: "🔥",
+            nombre: "Chimenea",
+            pista1: "Entre las cenizas hay un leño marcado con el número 2.",
+            pista2: "Al mover un ladrillo suelto detrás de la leña, aparece una nota: 'Primer dígito: 2'."
+          },
+          {
+            id: "ventana",
+            icono: "❄️",
+            nombre: "Ventana escarchada",
+            pista1: "En el cristal empañado alguien trazó un 4 y luego un 1.",
+            pista2: "Si juntas la escarcha de ambos lados: el segundo dígito es 4 y el tercero es 1."
+          },
+          {
+            id: "arbol",
+            icono: "🎄",
+            nombre: "Árbol de navidad",
+            pista1: "Cuelgan 8 bolas rojas en la rama más baja.",
+            pista2: "En el reverso de la estrella pone: 'El último dígito coincide con las bolas rojas de abajo (8)'."
+          },
+          {
+            id: "cajon",
+            icono: "🗄️",
+            nombre: "Cajón de la mesa",
+            pista1: "Hay un bloque de notas y un llavero viejo.",
+            pista2: "Un papel tachado dice: 'No es 1224; mira bien la chimenea, la ventana y el árbol'."
+          }
+        ],
+        premioCabecera: "Caja fuerte abierta",
+        premioTexto: "¡Bien hecho! Hoy tienes vale para elegir la peli o serie de esta noche y decidir qué picamos mientras la vemos."
+      },
+      9: {
+        titulo: "Día 9 · Vale luces de Torrejón de Ardoz",
+        icono: "🎡",
+        etiqueta: "9 de diciembre",
+        cabecera: "Ir a ver las luces de Navidad en Torrejón de Ardoz",
+        texto: "Vale para ir juntos a ver las luces a Torrejon de Ardoz.",
+        pieIzq: "Vale navideño",
+        pieDer: "Torrejón de Ardoz"
+      },
+      10: {
+        titulo: "Día 10 · Cámara de vídeo vintage",
+        icono: "📸",
+        etiqueta: "10 de diciembre",
+        cabecera: "Una cámara de vídeo vintage",
+        texto: "Una cámara de vídeo vintage para grabar momentos y recuerdos juntos con ese toque de época que tanto mola.",
+        pieIzq: "Regalo del día 10",
+        pieDer: "¡A grabar recuerdos!"
+      },
+      11: {
+        titulo: "Día 11 · Unos calcetines calentitos",
+        icono: "🧦",
+        etiqueta: "11 de diciembre",
+        cabecera: "Calcetines para no pasar frío en casa",
+        texto: "Calcetines a juego un par para ti uno para mi.",
+        pieIzq: "Regalo del día 11",
+        pieDer: "Pies calientes"
+      },
+      12: {
+        titulo: "Día 12 · Bolsa de pistachos",
+        icono: "🥜",
+        etiqueta: "12 de diciembre",
+        cabecera: "Picoteo crujiente para hoy",
+        texto: "Una buena bolsa de pistachos para abrir mientras charlamos, vemos algo o descansamos un rato. Sin tener que compartir si no quieres.",
+        pieIzq: "Snack del día 12",
+        pieDer: "A abrir cáscaras"
+      },
+      13: {
+        tipo: "horror",
+        titulo: "Día 13 · La Cabaña del Pinar Negro (Novela Interactiva)",
+        icono: "🕯️",
+        totalPaginasMeta: 20,
+        escenas: {
+          inicio: {
+            pagina: 1,
+            tension: 12,
+            atm: "tormenta",
+            texto: "Página 1 · 00:15 h — La nieve lleva tres horas cayendo sin tregua sobre el pinar. La cabaña está a cuatro kilómetros de la carretera principal y el viento golpea los postigos de madera como si alguien intentara abrirlos desde fuera. De pronto, las bombillas parpadean dos veces y toda la casa queda a oscuras, salvo por las brasas moribundas de la chimenea.",
+            opciones: [
+              { texto: "Buscar la linterna grande en el cajón del recibidor", siguiente: "pag2_recibidor" },
+              { texto: "Avivar las brasas de la chimenea y mirar por el ventanal", siguiente: "pag2_chimenea" }
+            ]
+          },
+          pag2_recibidor: {
+            pagina: 2,
+            tension: 18,
+            atm: "linterna",
+            texto: "Página 2 · 00:18 h — Abres el cajón a tientas. Tus dedos rozan unas llaves oxidadas, una caja de cerillas húmedas y finalmente el cilindro frío de la linterna de metal. Al encenderla, el haz blanco corta la penumbra del recibidor e ilumina la puerta principal: el felpudo interior está empapado, aunque nadie ha entrado en toda la tarde.",
+            opciones: [
+              { texto: "Revisar el cerrojo y mirar por la mirilla", siguiente: "pag3_mirilla" },
+              { texto: "Seguir el rastro de gotas de agua hacia el pasillo", siguiente: "pag3_pasillo" }
+            ]
+          },
+          pag2_chimenea: {
+            pagina: 2,
+            tension: 18,
+            atm: "chimenea",
+            texto: "Página 2 · 00:18 h — Remueves los troncos con el atizador y una lluvia de chispas ilumina el salón durante un segundo. En el cristal helado del ventanal ves el reflejo de la habitación... y algo más: pegada al vidrio por fuera, la silueta de una mano enguantada se retira despacio hacia la oscuridad del jardín.",
+            opciones: [
+              { texto: "Coger la linterna de la mesa y salir al porche", siguiente: "pag3_mirilla" },
+              { texto: "Apagar el móvil para no dar luz y cruzar al pasillo", siguiente: "pag3_pasillo" }
+            ]
+          },
+          pag3_mirilla: {
+            pagina: 3,
+            tension: 24,
+            atm: "huellas",
+            texto: "Página 3 · 00:22 h — Miras por la mirilla con la respiración contenida. El porche parece vacío bajo la farola apagada, pero en la nieve recién caída se distinguen unas pisadas profundas que suben los tres escalones de madera, se detienen justo frente a la puerta y giran hacia el lateral de la casa.",
+            opciones: [
+              { texto: "Ir hacia la cocina para vigilar la ventana lateral", siguiente: "pag4_cocina" },
+              { texto: "Comprobar el cuadro eléctrico en el pasillo", siguiente: "pag4_cuadro" }
+            ]
+          },
+          pag3_pasillo: {
+            pagina: 3,
+            tension: 24,
+            atm: "linterna",
+            texto: "Página 3 · 00:22 h — El pasillo huele a pino húmedo y tierra fría. Las gotas de agua no van hacia el salón, sino que se detienen junto a la puerta del aseo de invitados y la caja de fusibles. En la pared, el viejo reloj de péndulo se ha detenido exactamente a las 00:15.",
+            opciones: [
+              { texto: "Abrir la tapa del cuadro de fusibles", siguiente: "pag4_cuadro" },
+              { texto: "Avanzar despacio hacia la cocina al fondo", siguiente: "pag4_cocina" }
+            ]
+          },
+          pag4_cuadro: {
+            pagina: 4,
+            tension: 30,
+            atm: "tormenta",
+            texto: "Página 4 · 00:26 h — El interruptor diferencial está bajado, pero no ha saltado por sobrecarga: alguien lo ha bajado manualmente y ha dejado encima de la caja metálica una nota doblada en cuatro con un número escrito a lápiz: '407'. Antes de que puedas subirlo, oyes un golpe seco bajo tus pies.",
+            opciones: [
+              { texto: "Guardar la nota y entrar en la cocina", siguiente: "pag5_trampilla" },
+              { texto: "Subir el diferencial para ver si vuelve la luz", siguiente: "pag5_apagon" }
+            ]
+          },
+          pag4_cocina: {
+            pagina: 4,
+            tension: 30,
+            atm: "linterna",
+            texto: "Página 4 · 00:26 h — En la cocina hace más frío que en el resto de la planta baja. La ventana sobre el fregadero está cerrada por dentro, pero la alfombra de esparto junto a la despensa está desplazada, dejando al descubierto el tirador de hierro de la trampilla de la bodega.",
+            opciones: [
+              { texto: "Acercarte a examinar la trampilla de la bodega", siguiente: "pag5_trampilla" },
+              { texto: "Revisar la despensa y los cajones de los cubiertos", siguiente: "pag5_apagon" }
+            ]
+          },
+          pag5_trampilla: {
+            pagina: 5,
+            tension: 36,
+            atm: "bodega",
+            texto: "Página 5 · 00:30 h — El cerrojo de la trampilla está abierto y una corriente de aire helado sube por la rendija. Al enfocar con la linterna hacia los primeros peldaños de piedra, ves polvo removido recientemente y el brillo metálico de algo caído en el tercer escalón.",
+            opciones: [
+              { texto: "Bajar con cuidado los primeros escalones de la bodega", siguiente: "pag6_escalones" },
+              { texto: "Trancar la trampilla y subir a buscar cobertura arriba", siguiente: "pag6_escalera_arriba" }
+            ]
+          },
+          pag5_apagon: {
+            pagina: 5,
+            tension: 36,
+            atm: "tormenta",
+            texto: "Página 5 · 00:30 h — Al tocar el interruptor, un chispazo azul ilumina el pasillo y se oye un zumbido grave en el exterior, seguido por el crujido de una rama enorme cayendo sobre el tejado. La luz no vuelve, pero desde el piso superior llega el sonido de una puerta cerrándose.",
+            opciones: [
+              { texto: "Subir la escalera hacia el primer piso en silencio", siguiente: "pag6_escalera_arriba" },
+              { texto: "Bajar primero a revisar la bodega por seguridad", siguiente: "pag6_escalones" }
+            ]
+          },
+          pag6_escalones: {
+            pagina: 6,
+            tension: 42,
+            atm: "bodega",
+            texto: "Página 6 · 00:34 h — Desciendes despacio. La madera cruje bajo tu peso y en el tercer peldaño recoges una llave pequeña con una etiqueta de latón grabada: 'Desván'. Abajo, entre los barriles vacíos y las estanterías de conservas, algo se mueve con un roce rápido.",
+            opciones: [
+              { texto: "Alumbrar detrás de las estanterías del fondo", siguiente: "pag7_fondo_bodega" },
+              { texto: "Subir rápido con la llave del desván en el bolsillo", siguiente: "pag7_rellano" }
+            ]
+          },
+          pag6_escalera_arriba: {
+            pagina: 6,
+            tension: 42,
+            atm: "linterna",
+            texto: "Página 6 · 00:34 h — Subes los catorce peldaños pegado a la barandilla para no hacer ruido. En el rellano superior el aire es seco, pero la ventana del fondo golpea rítmicamente contra el marco. Sobre la cómoda del pasillo hay un manojo de llaves antiguas y una vela medio consumida.",
+            opciones: [
+              { texto: "Encender la vela y revisar el rellano", siguiente: "pag7_rellano" },
+              { texto: "Volver un momento a la bodega porque oyes un tintineo abajo", siguiente: "pag7_fondo_bodega" }
+            ]
+          },
+          pag7_fondo_bodega: {
+            pagina: 7,
+            tension: 48,
+            atm: "bodega",
+            texto: "Página 7 · 00:38 h — Apuntas el haz de luz hacia el rincón más oscuro de la bodega. Detrás de unas cajas de madera apiladas hay un respiradero metálico cuya rejilla está doblada hacia dentro, dejando un hueco estrecho por el que entra nieve polvo.",
+            opciones: [
+              { texto: "Comprobar el respiradero y volver a subir a la casa", siguiente: "pag8_corredor" },
+              { texto: "Seguir un rastro de arañazos hasta la escalera interior", siguiente: "pag8_estudio" }
+            ]
+          },
+          pag7_rellano: {
+            pagina: 7,
+            tension: 48,
+            atm: "linterna",
+            texto: "Página 7 · 00:38 h — Con la linterna y la llave en mano observas las tres puertas del piso superior: el dormitorio principal a la izquierda, el antiguo estudio al frente y una puerta estrecha al fondo con una cerradura de latón.",
+            opciones: [
+              { texto: "Entrar primero en el antiguo estudio", siguiente: "pag8_estudio" },
+              { texto: "Avanzar por el corredor hacia el dormitorio principal", siguiente: "pag8_corredor" }
+            ]
+          },
+          pag8_estudio: {
+            pagina: 8,
+            tension: 52,
+            atm: "chimenea",
+            texto: "Página 8 · 00:42 h — El estudio está lleno de libros cubiertos de polvo y mapas topográficos de la sierra. Sobre el escritorio hay un cuaderno abierto por una página escrita con letra nerviosa: 'Si se va la luz en noche de ventisca, no abras la puerta trasera hasta comprobar quién llama'.",
+            opciones: [
+              { texto: "Leer el resto de la página del cuaderno", siguiente: "pag9_diario" },
+              { texto: "Mirar por la ventana del estudio hacia el camino", siguiente: "pag9_ventana_alta" }
+            ]
+          },
+          pag8_corredor: {
+            pagina: 8,
+            tension: 52,
+            atm: "linterna",
+            texto: "Página 8 · 00:42 h — El corredor superior tiene una alfombra gruesa que amortigua tus pasos. Al pasar frente al espejo ovalado del fondo, el reflejo de tu linterna ilumina durante un instante la puerta estrecha del desván: el pestillo se mueve solo de arriba abajo.",
+            opciones: [
+              { texto: "Acercarte a la ventana del corredor para mirar fuera", siguiente: "pag9_ventana_alta" },
+              { texto: "Entrar en el estudio de al lado en busca de explicaciones", siguiente: "pag9_diario" }
+            ]
+          },
+          pag9_diario: {
+            pagina: 9,
+            tension: 56,
+            atm: "chimenea",
+            texto: "Página 9 · 00:46 h — Sigues leyendo el cuaderno bajo la luz de la linterna: 'El viejo transformador del bosque falla siempre con la nieve húmeda. Además, los animales del monte buscan refugio en los respiraderos y el guarda forestal suele pasar a revisar las cabañas aisladas'.",
+            opciones: [
+              { texto: "Guardar el cuaderno y revisar el dormitorio", siguiente: "pag10_dormitorio" },
+              { texto: "Ir hacia la puerta estrecha del desván", siguiente: "pag10_puerta_desvan" }
+            ]
+          },
+          pag9_ventana_alta: {
+            pagina: 9,
+            tension: 56,
+            atm: "coche",
+            texto: "Página 9 · 00:46 h — Desde la altura del primer piso ves el claro del bosque. A unos cien metros, entre los abetos cargados de nieve, se distinguen dos destellos intermitentes de color ámbar, como las luces de emergencia de un vehículo detenido en la pista.",
+            opciones: [
+              { texto: "Ir al dormitorio para intentar llamar desde la ventana", siguiente: "pag10_dormitorio" },
+              { texto: "Subir antes al desván para ver toda la finca desde arriba", siguiente: "pag10_puerta_desvan" }
+            ]
+          },
+          pag10_dormitorio: {
+            pagina: 10,
+            tension: 60,
+            atm: "coche",
+            texto: "Página 10 · 00:50 h — En el dormitorio consigues una raya de señal en el teléfono junto al marco de la ventana. Antes de marcar, un golpe fuerte retumba en el techo justo encima de tu cabeza, seguido de un arrastrar metálico.",
+            opciones: [
+              { texto: "Salir al pasillo y abrir la puerta del desván", siguiente: "pag11_subida_desvan" },
+              { texto: "Bajar rápidamente a la planta baja para vigilar la entrada", siguiente: "pag11_bajada_salon" }
+            ]
+          },
+          pag10_puerta_desvan: {
+            pagina: 10,
+            tension: 60,
+            atm: "viento",
+            texto: "Página 10 · 00:50 h — Introduces la llave de latón en la cerradura de la puerta estrecha. Gira con un chasquido seco. Al empujar la hoja, una ráfaga de aire helado te golpea la cara y apaga casi por completo el calor que quedaba en el rellano.",
+            opciones: [
+              { texto: "Subir los peldaños de madera hacia el desván", siguiente: "pag11_subida_desvan" },
+              { texto: "Cerrar con llave otra vez y bajar al salón", siguiente: "pag11_bajada_salon" }
+            ]
+          },
+          pag11_subida_desvan: {
+            pagina: 11,
+            tension: 64,
+            atm: "viento",
+            texto: "Página 11 · 00:54 h — El desván huele a madera seca, alcanfor y nieve fresca. Un postigo del tragaluz se ha soltado y golpea contra la teja con cada ráfaga de viento. Entre las cajas de adornos navideños hay una radio portátil antigua con antena telescópica.",
+            opciones: [
+              { texto: "Asegurar el postigo del tragaluz y probar la radio", siguiente: "pag12_radio" },
+              { texto: "Revisar el rincón de las cajas viejas del fondo", siguiente: "pag12_cajas" }
+            ]
+          },
+          pag11_bajada_salon: {
+            pagina: 11,
+            tension: 64,
+            atm: "chimenea",
+            texto: "Página 11 · 00:54 h — Bajas al salón y compruebas que las brasas siguen encendidas. En la mesa auxiliar encuentras una radio de emergencia de manivela junto a una caja de herramientas. Afuera vuelve a oírse el sonido de pasos crujiendo sobre la nieve compacta.",
+            opciones: [
+              { texto: "Girar la manivela de la radio de emergencia", siguiente: "pag12_radio" },
+              { texto: "Acercarte con sigilo al recibidor", siguiente: "pag12_cajas" }
+            ]
+          },
+          pag12_radio: {
+            pagina: 12,
+            tension: 68,
+            atm: "viento",
+            texto: "Página 12 · 00:58 h — Entre estática y chasquidos se cuela la voz entrecortada del boletín local: '...aviso por caída de ramas sobre el tendido eléctrico en el sector del Pinar Negro; patrullas rurales revisando accesos y viviendas aisladas...'.",
+            opciones: [
+              { texto: "Escuchar unos segundos más antes de moverte", siguiente: "pag13_senales" },
+              { texto: "Bajar hacia la planta baja con la linterna preparada", siguiente: "pag13_escalera_media" }
+            ]
+          },
+          pag12_cajas: {
+            pagina: 12,
+            tension: 68,
+            atm: "ojos",
+            texto: "Página 12 · 00:58 h — Al mover una caja de cartón humedecida oyes un leve tintineo metálico, como una campanilla diminuta. Dos puntos dorados reflejan la luz de tu linterna durante un segundo y desaparecen detrás de un baúl.",
+            opciones: [
+              { texto: "Agacharte despacio y alumbrar tras el baúl", siguiente: "pag13_senales" },
+              { texto: "Volver al pasillo central para no quedar encerrado", siguiente: "pag13_escalera_media" }
+            ]
+          },
+          pag13_senales: {
+            pagina: 13,
+            tension: 72,
+            atm: "ojos",
+            texto: "Página 13 · 01:02 h — Todo empieza a encajar, pero la tensión no baja: tres golpes firmes y pausados resuenan ahora en la puerta principal de la cabaña. No son golpes de rama ni de viento; alguien está llamando con los nudillos.",
+            opciones: [
+              { texto: "Bajar hasta el recibidor sin encender luces", siguiente: "pag14_recibidor_noche" },
+              { texto: "Asomarte primero desde la ventana lateral", siguiente: "pag14_ventana_lateral" }
+            ]
+          },
+          pag13_escalera_media: {
+            pagina: 13,
+            tension: 72,
+            atm: "huellas",
+            texto: "Página 13 · 01:02 h — A mitad de la escalera te detienes en seco. Tres golpes firmes resuenan en la puerta principal, seguidos de una voz apagada por la ventisca que pregunta si hay alguien dentro.",
+            opciones: [
+              { texto: "Bajar al recibidor y acercarte a la puerta", siguiente: "pag14_recibidor_noche" },
+              { texto: "Mirar primero por la ventana lateral del salón", siguiente: "pag14_ventana_lateral" }
+            ]
+          },
+          pag14_recibidor_noche: {
+            pagina: 14,
+            tension: 76,
+            atm: "huellas",
+            texto: "Página 14 · 01:06 h — En el recibidor el frío entra por debajo de la puerta. El picaporte gira un milímetro y se detiene al topar con el cerrojo. Al mismo tiempo, desde el pasillo de la cocina llega un suave rasguño sobre la madera.",
+            opciones: [
+              { texto: "Comprobar primero el ruido del pasillo de la cocina", siguiente: "pag15_pasillo_oscuro" },
+              { texto: "Preguntar en voz alta quién está al otro lado de la puerta", siguiente: "pag15_voz_puerta" }
+            ]
+          },
+          pag14_ventana_lateral: {
+            pagina: 14,
+            tension: 76,
+            atm: "coche",
+            texto: "Página 14 · 01:06 h — Desde la ventana lateral ves un haz de linterna potente moviéndose en el porche y un todoterreno con rotativo ámbar detenido junto al camino. Pero dentro de la casa, detrás de ti, cae un libro al suelo.",
+            opciones: [
+              { texto: "Girarte hacia el interior del pasillo con la linterna", siguiente: "pag15_pasillo_oscuro" },
+              { texto: "Dar unos golpes en el cristal para hacerte ver fuera", siguiente: "pag15_voz_puerta" }
+            ]
+          },
+          pag15_pasillo_oscuro: {
+            pagina: 15,
+            tension: 80,
+            atm: "ojos",
+            texto: "Página 15 · 01:10 h — El libro caído está junto a la puerta entreabierta de la despensa. En el suelo de madera hay pequeñas huellas húmedas, mucho más pequeñas que una bota humana, que se meten debajo del aparador.",
+            opciones: [
+              { texto: "Iluminar debajo del aparador con cuidado", siguiente: "pag16_aparador" },
+              { texto: "Ir directo hacia la entrada mientras siguen llamando", siguiente: "pag16_entrada_luz" }
+            ]
+          },
+          pag15_voz_puerta: {
+            pagina: 15,
+            tension: 80,
+            atm: "coche",
+            texto: "Página 15 · 01:10 h — Al otro lado de la puerta responde una voz grave y tranquila: '¡Buenas noches! Soy Martín, del servicio forestal. Ha caído un pino sobre la línea eléctrica del valle y estamos avisando a las cabañas'.",
+            opciones: [
+              { texto: "Acercarte a abrir el cerrojo con precaución", siguiente: "pag16_entrada_luz" },
+              { texto: "Revisar antes el ruido que oíste en el aparador", siguiente: "pag16_aparador" }
+            ]
+          },
+          pag16_aparador: {
+            pagina: 16,
+            tension: 84,
+            atm: "ojos",
+            texto: "Página 16 · 01:14 h — Te agachas junto al aparador. En la penumbra brilla un collar rojo con un cascabel diminuto y dos ojos grandes que te miran asustados: es un gato negro empapado de nieve que se coló por el respiradero de la bodega.",
+            opciones: [
+              { texto: "Ofrecerle la mano despacio para que salga", siguiente: "pag17_gato_salon" },
+              { texto: "Dejarlo tranquilo un segundo y abrir la puerta principal", siguiente: "pag17_puerta_abierta" }
+            ]
+          },
+          pag16_entrada_luz: {
+            pagina: 16,
+            tension: 84,
+            atm: "coche",
+            texto: "Página 16 · 01:14 h — Descorres el cerrojo con una mano mientras sostienes la linterna con la otra. Al abrir una rendija ves la chaqueta reflectante del guarda forestal y su todoterreno aparcado en el sendero.",
+            opciones: [
+              { texto: "Abrir la puerta por completo y hablar con él", siguiente: "pag17_puerta_abierta" },
+              { texto: "Asomarte un momento al salón donde sonó otro ruido", siguiente: "pag17_gato_salon" }
+            ]
+          },
+          pag17_gato_salon: {
+            pagina: 17,
+            tension: 88,
+            atm: "ojos",
+            texto: "Página 17 · 01:18 h — El gato sale despacio, sacude la nieve de sus patas y maúlla bajito buscando el calor de la chimenea. Lleva una chapa metálica con el número '407' y un nombre grabado: 'Mochi'.",
+            opciones: [
+              { texto: "Llevarlo junto al fuego y abrir al guarda forestal", siguiente: "pag18_encuentro" },
+              { texto: "Secarlo con una toalla antes de revisar el porche", siguiente: "pag18_calma" }
+            ]
+          },
+          pag17_puerta_abierta: {
+            pagina: 17,
+            tension: 88,
+            atm: "coche",
+            texto: "Página 17 · 01:18 h — El guarda te explica que la avería quedará reparada al amanecer y te entrega dos linternas químicas y una manta térmica de repuesto. Justo entonces, un maullido detrás de tus piernas hace sonreír al hombre.",
+            opciones: [
+              { texto: "Preguntarle si conoce al gato del collar rojo", siguiente: "pag18_encuentro" },
+              { texto: "Darle las gracias y cerrar la puerta al viento", siguiente: "pag18_calma" }
+            ]
+          },
+          pag18_encuentro: {
+            pagina: 18,
+            tension: 92,
+            atm: "chimenea",
+            texto: "Página 18 · 01:22 h — '¡Es el gato de la cabaña 407!', dice el guarda al ver la chapa. 'Se escapó esta tarde cuando empezó la ventisca; sus dueños me pidieron que avisara si lo veía por el pinar. Menos mal que encontró refugio aquí'.",
+            opciones: [
+              { texto: "Preparar un cuenco con agua y avivar la chimenea", siguiente: "pag19_noche_paz" },
+              { texto: "Revisar por última vez ventanas y cerraduras", siguiente: "pag19_ronda_final" }
+            ]
+          },
+          pag18_calma: {
+            pagina: 18,
+            tension: 92,
+            atm: "chimenea",
+            texto: "Página 18 · 01:22 h — Con el pestillo echado de nuevo, el silencio de la cabaña ya no resulta amenazante. El viento sigue silbando entre los pinos, pero cada sonido de la noche tiene por fin una explicación.",
+            opciones: [
+              { texto: "Hacer una última ronda por la casa con la linterna", siguiente: "pag19_ronda_final" },
+              { texto: "Sentarte frente a la chimenea con tu nuevo invitado", siguiente: "pag19_noche_paz" }
+            ]
+          },
+          pag19_noche_paz: {
+            pagina: 19,
+            tension: 96,
+            atm: "chimenea",
+            texto: "Página 19 · 01:26 h — Echas dos troncos secos al hogar. La llama prende con fuerza y tiñe de dorado las paredes de madera mientras el gato se enrosca sobre la alfombra ronroneando como un motor pequeño.",
+            opciones: [
+              { texto: "Pasar a la última página de la noche", siguiente: "pag20_final_hogar" },
+              { texto: "Mirar por última vez la nieve caer tras el cristal", siguiente: "pag20_final_amanecer" }
+            ]
+          },
+          pag19_ronda_final: {
+            pagina: 19,
+            tension: 96,
+            atm: "linterna",
+            texto: "Página 19 · 01:26 h — Compruebas la cocina, la trampilla de la bodega y el postigo del desván. Todo está cerrado y a salvo de la ventisca. Al volver al salón, la tormenta empieza por fin a amainar.",
+            opciones: [
+              { texto: "Cerrar el diario de esta noche (Página 20)", siguiente: "pag20_final_amanecer" },
+              { texto: "Quedarte junto al fuego hasta que vuelva la luz (Página 20)", siguiente: "pag20_final_hogar" }
+            ]
+          },
+          pag20_final_hogar: {
+            pagina: 20,
+            tension: 100,
+            atm: "final",
+            esFinal: true,
+            texto: "Página 20 · Final 1/2 — Refugio en el Pinar Negro: Has sobrevivido a las 20 páginas de la tormenta. Lo que parecía una noche de terror acabó siendo el rescate de un gato perdido y la visita del guarda forestal. Hoy te has ganado una noche de peli, manta y cero sustos."
+          },
+          pag20_final_amanecer: {
+            pagina: 20,
+            tension: 100,
+            atm: "final",
+            esFinal: true,
+            texto: "Página 20 · Final 2/2 — Calma tras la ventisca: Has completado las 20 páginas de la historia. Con toda la cabaña asegurada, el viento se detiene y las primeras luces del alba empiezan a teñir la nieve de azul. Misión nocturna superada."
+          }
+        }
+      },
+      14: {
+        titulo: "Día 14 · Vale luces de Madrid",
+        icono: "✨",
+        etiqueta: "14 de diciembre",
+        cabecera: "Paseo por las luces de Madrid",
+        texto: "Vale oficial para ir a ver las luces de Madrid y dar una vuelta tranquila por el centro, curiosear calles iluminadas y disfrutar del ambiente navideño.",
+        pieIzq: "Vale especial Madrid",
+        pieDer: "Luces y paseo"
+      },
+      15: {
+        titulo: "Día 15 · Lista de pelis y música",
+        icono: "🎶",
+        etiqueta: "15 de diciembre",
+        cabecera: "Banda sonora para estas semanas",
+        texto: "Hoy elegimos juntos un plan de sofá con buena música, villancicos o pelis pendientes y nos dejamos llevar sin mirar el reloj.",
+        pieIzq: "Plan de tarde",
+        pieDer: "A tu gusto"
+      },
+      16: {
+        titulo: "Día 16 · Luces de Torrejón de Ardoz",
+        icono: "🎡",
+        etiqueta: "16 de diciembre",
+        cabecera: "Escapada a ver las luces de Torrejón",
+        texto: "Hoy toca plan para ir a ver las luces de Torrejón de Ardoz y disfrutar de su parque navideño tan bonito, con toda la iluminación, el ambiente y el paseo.",
+        pieIzq: "Parque navideño",
+        pieDer: "Torrejón de Ardoz"
+      },
+      17: {
+        titulo: "Día 17 · Merienda con churros o dulce",
+        icono: "🍩",
+        etiqueta: "17 de diciembre",
+        cabecera: "Parada dulce a media tarde",
+        texto: "Vale para una buena merienda de invierno: chocolate caliente con churros, un dulce de pastelería o lo que te pida el cuerpo hoy.",
+        pieIzq: "Merienda del día 17",
+        pieDer: "Dulce invierno"
+      },
+      18: {
+        tipo: "detective",
+        titulo: "Día 18 · Murder Mystery: El misterio de la bandeja desaparecida",
+        icono: "🕵️",
+        caso: "Durante la cena navideña desapareció la bandeja grande de dulces y turrones recién horneados de la cocina. Revisa el plano de la casa, las pistas y las declaraciones de los tres sospechosos para resolver quién lo hizo, dónde y qué miente en su coartada.",
+        pistas: [
+          "En la cocina quedó azúcar glas esparcido y una envoltura roja arrugada.",
+          "La lámpara del pasillo se encendió a las 22:10 y el reloj de la entrada marcaba esa misma hora.",
+          "En el jardín trasero había huellas recientes sobre la nieve fresca cerca de la ventana de la cocina.",
+          "Uno de los sospechosos afirmó no haberse movido del sofá desde las 20:30, pero tenía azúcar en el jersey."
+        ],
+        sospechosos: [
+          {
+            id: "Leo",
+            nombre: "Leo",
+            rol: "El del sofá",
+            zona: "Salón",
+            coartada: "Dice que no se movió del sofá del salón desde las 20:30."
+          },
+          {
+            id: "Sofía",
+            nombre: "Sofía",
+            rol: "La repostera",
+            zona: "Cocina",
+            coartada: "Dice que salió a pasear al jardín a las 21:00 y no volvió hasta medianoche."
+          },
+          {
+            id: "Mateo",
+            nombre: "Mateo",
+            rol: "El despistado",
+            zona: "Pasillo",
+            coartada: "Dice que estuvo ordenando cajas en el trastero toda la tarde."
+          }
+        ],
+        culpableCorrecto: "Leo",
+        zonaCorrecta: "Cocina",
+        coartadaFalsaCorrecta: "Dice que no se movió del sofá del salón desde las 20:30."
+      },
+      19: {
+        titulo: "Día 19 · Carta de cosas que me gustan de ti",
+        icono: "💌",
+        etiqueta: "19 de diciembre",
+        cabecera: "Un detalle por escrito",
+        texto: "A veces el mejor regalo es pararse un momento a decir lo que se siente: me encanta cómo eres, los ratos que compartimos y lo bien que se está contigo.",
+        pieIzq: "De corazón",
+        pieDer: "Día 19"
+      },
+      20: {
+        titulo: "Día 20 · Comida elegida por ti",
+        icono: "🍽️",
+        etiqueta: "20 de diciembre",
+        cabecera: "Hoy mandas tú en el menú",
+        texto: "Eliges qué comemos o pedimos hoy: plato favorito, capricho o receta especial, sin darle más vueltas.",
+        pieIzq: "Carta blanca",
+        pieDer: "A disfrutar"
+      },
+      21: {
+        titulo: "Día 21 · La chaqueta de Adidas",
+        icono: "🧥",
+        etiqueta: "21 de diciembre",
+        cabecera: "Tu chaqueta de Adidas",
+        texto: "La que te gustó pero estaba carísima. La he pillado para ti; si aún no ha llegado hoy a casa, esto cuenta como reserva oficial hasta que la tengas puesta.",
+        pieIzq: "En camino si no llegó hoy",
+        pieDer: "A estrenarla pronto"
+      },
+      22: {
+        titulo: "Día 22 · Brindis y villancicos de pre-fiestas",
+        icono: "🥂",
+        etiqueta: "22 de diciembre",
+        cabecera: "Calentando motores para Navidad",
+        texto: "Ya estamos en la recta final de diciembre: brindamos por lo bueno que hemos vivido este año y por todo lo que viene.",
+        pieIzq: "Cuenta atrás",
+        pieDer: "Día 22"
+      },
+      23: {
+        titulo: "Día 23 · Preparativos de Nochebuena",
+        icono: "🎁",
+        etiqueta: "23 de diciembre",
+        cabecera: "Últimos detalles antes de la víspera",
+        texto: "Preparamos todo con calma para que mañana salga redondo: música, buena comida, ganas de pasarlo bien y cero agobios.",
+        pieIzq: "Víspera de la víspera",
+        pieDer: "Casi listos"
+      },
+      24: {
+        titulo: "Día 24 · Un anillo",
+        icono: "💍",
+        etiqueta: "24 de diciembre",
+        cabecera: "El gran cierre del día 24",
+        texto: "Llegamos al último día del calendario con un regalo muy especial: un anillo para cerrar estos 24 días de diciembre como se merecen y llevar un recuerdo contigo.",
+        pieIzq: "Gran final · 24 de diciembre",
+        pieDer: "Feliz Navidad"
+      }
+    };
+
+    /* ==========================================================================
+       2. ESTADO Y PERSISTENCIA EN LOCALSTORAGE
+       ========================================================================== */
+    const STORAGE_KEY = "adviento_navidad_juegos_v2";
+
+    let state = {
+      openedDays: [],
+      detectiveNotes: ""
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.openedDays = Array.isArray(parsed.openedDays) ? parsed.openedDays : [];
+          state.detectiveNotes = typeof parsed.detectiveNotes === "string" ? parsed.detectiveNotes : "";
+        }
+      } catch (e) {
+        console.warn("Error leyendo localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Error guardando localStorage:", e);
+      }
+    }
+
+    let referenceDate = new Date();
+    let referencePerfMs = performance.now();
+
+    function getCurrentTrustedDate() {
+      const elapsedMs = Math.max(0, performance.now() - referencePerfMs);
+      return new Date(referenceDate.getTime() + elapsedMs);
+    }
+
+    async function fetchWithTimeout(url, timeoutMs = 3500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function syncTrustedDate() {
+      let parsedDate = null;
+      try {
+        const data = await fetchWithTimeout("https://worldtimeapi.org/api/timezone/Europe/Madrid");
+        if (data && typeof data.datetime === "string") {
+          const candidate = new Date(data.datetime);
+          if (!Number.isNaN(candidate.getTime())) parsedDate = candidate;
+        }
+      } catch (e) {}
+
+      if (!parsedDate) {
+        try {
+          const fallbackData = await fetchWithTimeout("https://timeapi.io/api/time/current/zone?timeZone=Europe%2FMadrid");
+          if (fallbackData && typeof fallbackData.dateTime === "string") {
+            const candidate = new Date(fallbackData.dateTime);
+            if (!Number.isNaN(candidate.getTime())) parsedDate = candidate;
+          }
+        } catch (e) {}
+      }
+
+      if (parsedDate) {
+        referenceDate = parsedDate;
+        referencePerfMs = performance.now();
+      }
+    }
+
+    let testUnlockAll = false;
+
+    function isDayUnlocked(day) {
+      if (testUnlockAll) return true;
+      const now = getCurrentTrustedDate();
+      return now.getMonth() === 11 && now.getDate() >= day;
+    }
+
+    /* ==========================================================================
+       3. ESTRELLAS TITILANTES Y GUIRNALDA SUPERIOR SVG SIEMPRE ENCENDIDA
+       ========================================================================== */
+    function renderStarfield() {
+      const layer = document.getElementById("starfieldLayer");
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 65; i++) {
+        const star = document.createElement("span");
+        star.className = "sky-star";
+        const size = (Math.random() * 2.2 + 1).toFixed(1);
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.top = `${(Math.random() * 68).toFixed(2)}%`;
+        star.style.setProperty("--twinkle-dur", `${(Math.random() * 3 + 2).toFixed(2)}s`);
+        star.style.setProperty("--twinkle-delay", `${(Math.random() * 4).toFixed(2)}s`);
+        frag.appendChild(star);
+      }
+      layer.appendChild(frag);
+    }
+
+    function renderGarland() {
+      const container = document.getElementById("garlandContainer");
+      const width = 1440;
+      const bulbsCount = 26;
+      const colors = [
+        { fill: "#ef4444", glow: "rgba(239, 68, 68, 0.72)" },
+        { fill: "#facc15", glow: "rgba(250, 204, 21, 0.78)" },
+        { fill: "#10b981", glow: "rgba(16, 185, 129, 0.72)" },
+        { fill: "#fef08a", glow: "rgba(254, 240, 138, 0.85)" }
+      ];
+
+      let wirePath = "M 0,10 ";
+      let bulbsMarkup = "";
+
+      for (let i = 0; i < bulbsCount; i++) {
+        const x = (width / bulbsCount) * i + (width / bulbsCount) * 0.5;
+        const sag = Math.sin((i % 6) * (Math.PI / 5)) * 16 + 14;
+        const nextX = (width / bulbsCount) * (i + 1);
+        const ctrlX = (x + nextX) / 2;
+        const ctrlY = sag + 5;
+        wirePath += `Q ${x},${sag} ${ctrlX},${ctrlY} `;
+
+        const c = colors[i % colors.length];
+        bulbsMarkup += `
+          <g class="garland-bulb">
+            <circle class="garland-halo" cx="${x}" cy="${sag + 13}" r="17" fill="${c.glow}" opacity="0.34" />
+            <rect x="${x - 3.5}" y="${sag - 1}" width="7" height="6" rx="1.5" fill="#b45309" stroke="#fde047" stroke-width="0.6"/>
+            <ellipse cx="${x}" cy="${sag + 11}" rx="6" ry="9" fill="${c.fill}" />
+            <ellipse cx="${x - 2}" cy="${sag + 9}" rx="1.6" ry="3.5" fill="#ffffff" opacity="0.58" />
+          </g>
+        `;
+      }
+
+      container.innerHTML = `
+        <svg class="garland-svg" viewBox="0 0 ${width} 60" preserveAspectRatio="none">
+          <path d="${wirePath}" fill="none" stroke="#1e3a2f" stroke-width="2.5"/>
+          <path d="${wirePath}" fill="none" stroke="rgba(234, 179, 8, 0.38)" stroke-width="1"/>
+          ${bulbsMarkup}
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       4. RENDERIZADO DE CALENDARIO, PROGRESO Y MODAL CON CONFETI/CHISPAS
+       ========================================================================== */
+    const calendarGrid = document.getElementById("calendarGrid");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalContent = document.getElementById("modalContent");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+    const toastNotice = document.getElementById("toastNotice");
+    const progressText = document.getElementById("progressText");
+    const progressBarFill = document.getElementById("progressBarFill");
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      toastNotice.textContent = msg;
+      toastNotice.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastNotice.classList.remove("show");
+      }, 2800);
+    }
+
+    function updateProgressBar() {
+      const count = state.openedDays.length;
+      progressText.textContent = `${count} de 24 recuerdos abiertos`;
+      progressBarFill.style.width = `${Math.round((count / 24) * 100)}%`;
+    }
+
+    function renderCalendar() {
+      calendarGrid.innerHTML = "";
+      updateProgressBar();
+
+      const cornerOrnaments = ["✦", "❄", "✧", "⋆"];
+
+      for (let day = 1; day <= 24; day++) {
+        const gift = regalos[day];
+        const unlocked = isDayUnlocked(day);
+        const opened = state.openedDays.includes(day);
+
+        const door = document.createElement("div");
+        door.className = "window-door";
+        if (day % 3 === 0) door.classList.add("ornament-double");
+
+        if (!unlocked) door.classList.add("locked");
+        else if (opened) door.classList.add("opened");
+        else door.classList.add("unlocked");
+
+        const statusIcon = !unlocked ? "🔒" : (opened ? gift.icono : "🎀");
+        const statusText = !unlocked ? "Aún no" : (opened ? "Abierto" : "Abrir");
+        const cornerSymbol = cornerOrnaments[day % cornerOrnaments.length];
+
+        door.innerHTML = `
+          <div class="win-top">
+            <span>DIC</span>
+            <span class="win-ornament-tag">${cornerSymbol}</span>
+            <span>${statusIcon}</span>
+          </div>
+          <div class="win-number-wrap">
+            <div class="win-number">${day}</div>
+          </div>
+          <div class="win-label">${statusText}</div>
+        `;
+
+        door.addEventListener("click", (e) => handleDoorClick(day, e));
+        calendarGrid.appendChild(door);
+      }
+    }
+
+    function triggerFestiveBurst(originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
+      const burst = document.createElement("div");
+      burst.className = "sparkle-burst";
+      const total = 32;
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement("span");
+        dot.className = "sparkle-dot";
+        if (i % 3 === 1) dot.classList.add("confetti-red");
+        else if (i % 3 === 2) dot.classList.add("confetti-green");
+
+        const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.25;
+        const dist = 65 + Math.random() * 145;
+        dot.style.left = `${originX}px`;
+        dot.style.top = `${originY}px`;
+        dot.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        dot.style.setProperty("--dy", `${Math.sin(angle) * dist - 20}px`);
+        burst.appendChild(dot);
+      }
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 1650);
+    }
+
+    function handleDoorClick(day, event) {
+      if (!isDayUnlocked(day)) {
+        showToast(`El día ${day} toca abrirlo cuando llegue su fecha.`);
+        return;
+      }
+      const isFirstTime = !state.openedDays.includes(day);
+      if (isFirstTime) {
+        state.openedDays.push(day);
+        saveState();
+        renderCalendar();
+        const rect = event && event.currentTarget ? event.currentTarget.getBoundingClientRect() : null;
+        const cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+        const cy = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+        triggerFestiveBurst(cx, cy);
+      }
+      openDayModal(day);
+    }
+
+    function openDayModal(day) {
+      const gift = regalos[day];
+      modalContent.classList.remove("horror-mode");
+      modalTitle.textContent = gift.titulo;
+
+      if (gift.tipo === "escape_room") {
+        renderEscapeRoom(gift);
+      } else if (gift.tipo === "horror") {
+        modalContent.classList.add("horror-mode");
+        renderHorrorGame(gift, "inicio", [], 1);
+      } else if (gift.tipo === "detective") {
+        renderDetectiveGame(gift);
+      } else {
+        modalBody.innerHTML = `
+          <div class="gift-card">
+            <div class="gift-card-top">
+              <span>${gift.icono} ${gift.etiqueta}</span>
+              <span class="postage-stamp">★ POSTAL DE INVIERNO</span>
+            </div>
+            <div class="gift-heading">${gift.cabecera}</div>
+            <p class="gift-text">${gift.texto}</p>
+            <div class="gift-card-footer">
+              <span>${gift.pieIzq}</span>
+              <span>${gift.pieDer}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      modalOverlay.classList.add("active");
+    }
+
+    function closeGiftModal() {
+      modalOverlay.classList.remove("active");
+      modalContent.classList.remove("horror-mode");
+    }
+
+    closeModal.addEventListener("click", closeGiftModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeGiftModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeGiftModal();
+    });
+
+    /* ==========================================================================
+       5. ESCENARIOS VISUALES SVG REACTIVOS EN TIEMPO REAL
+       ========================================================================== */
+
+    // 5A. Escena interactiva del Escape Room de la Cabaña (Día 8)
+    function buildCabinSceneSVG(erState) {
+      const { inspected, round2, activeObj, safeUnlocked } = erState;
+
+      const hasFire1 = inspected.has("chimenea");
+      const hasFire2 = round2.has("chimenea");
+      const hasWin1 = inspected.has("ventana");
+      const hasWin2 = round2.has("ventana");
+      const hasTree1 = inspected.has("arbol");
+      const hasTree2 = round2.has("arbol");
+      const hasDrawer1 = inspected.has("cajon");
+      const hasDrawer2 = round2.has("cajon");
+
+      const focusRing = (id, x, y, w, h) =>
+        activeObj === id
+          ? `<rect x="${x - 4}" y="${y - 4}" width="${w + 8}" height="${h + 8}" rx="8" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="5 3" class="scene-reveal"/>`
+          : "";
+
+      return `
+        <svg viewBox="0 0 600 185" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="cabinWallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1d110a"/>
+              <stop offset="100%" stop-color="#110a06"/>
+            </linearGradient>
+            <radialGradient id="hearthLight" cx="50%" cy="60%" r="55%">
+              <stop offset="0%" stop-color="#f97316" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="600" height="154" fill="url(#cabinWallGrad)" />
+          <line x1="0" y1="38" x2="600" y2="38" stroke="#2c1a10" stroke-width="1.5"/>
+          <line x1="0" y1="76" x2="600" y2="76" stroke="#2c1a10" stroke-width="1.5"/>
+          <line x1="0" y1="114" x2="600" y2="114" stroke="#2c1a10" stroke-width="1.5"/>
+          <rect x="0" y="152" width="600" height="33" fill="#29170e" stroke="#452718" stroke-width="1.5"/>
+
+          <g>
+            ${focusRing("chimenea", 26, 46, 110, 106)}
+            ${hasFire1 ? `<circle cx="81" cy="115" r="68" fill="url(#hearthLight)" class="scene-reveal"/>` : ""}
+            <rect x="26" y="46" width="110" height="106" rx="4" fill="#3f2318" stroke="#6b3e2b" stroke-width="2"/>
+            <rect x="20" y="40" width="122" height="10" rx="3" fill="#5c3322"/>
+            <path d="M 46,152 L 46,96 Q 81,74 116,96 L 116,152 Z" fill="#120906" stroke="#78350f" stroke-width="2"/>
+            <rect x="56" y="136" width="50" height="9" rx="4" fill="#451a03" transform="rotate(-6 81 140)"/>
+            <rect x="58" y="140" width="48" height="9" rx="4" fill="#290f02" transform="rotate(5 81 144)"/>
+            ${hasFire1 ? `
+              <path d="M 66,136 Q 74,104 82,126 Q 90,98 98,136 Z" fill="#f97316" class="fire-anim"/>
+              <path d="M 72,136 Q 81,112 91,136 Z" fill="#fef08a" class="fire-anim"/>
+              <g class="scene-reveal">
+                <rect x="65" y="54" width="32" height="22" rx="4" fill="#091812" stroke="#facc15" stroke-width="1.5"/>
+                <text x="81" y="70" text-anchor="middle" fill="#fef08a" font-size="14" font-weight="bold" font-family="monospace">2···</text>
+              </g>
+            ` : `
+              <text x="81" y="122" text-anchor="middle" fill="#78716c" font-size="9">Brasas apagadas</text>
+            `}
+            ${hasFire2 ? `
+              <rect x="96" y="102" width="16" height="10" rx="1.5" fill="#fef3c7" stroke="#d97706" stroke-width="1" class="scene-reveal"/>
+              <text x="104" y="109" text-anchor="middle" fill="#7f1d1d" font-size="7" font-weight="bold">1º:2</text>
+            ` : ""}
+          </g>
+
+          <g>
+            ${focusRing("ventana", 162, 30, 100, 74)}
+            <rect x="162" y="30" width="100" height="74" rx="5" fill="${hasWin1 ? '#0c2738' : '#0b1e2b'}" stroke="#6b3e2b" stroke-width="4"/>
+            <circle cx="182" cy="48" r="2" fill="#e0f2fe" opacity="0.7"/>
+            <circle cx="242" cy="54" r="2.2" fill="#e0f2fe" opacity="0.7"/>
+            <circle cx="225" cy="42" r="1.5" fill="#e0f2fe" opacity="0.6"/>
+            <line x1="212" y1="30" x2="212" y2="104" stroke="#6b3e2b" stroke-width="3"/>
+            <line x1="162" y1="67" x2="262" y2="67" stroke="#6b3e2b" stroke-width="3"/>
+            ${hasWin1 ? `
+              <path d="M 165,33 L 184,33 L 165,52 Z M 259,101 L 238,101 L 259,82 Z" fill="#bae6fd" opacity="0.45" class="scene-reveal"/>
+              <g class="scene-reveal">
+                <text x="187" y="57" text-anchor="middle" fill="#e0f2fe" font-size="18" font-weight="bold" font-family="monospace">4</text>
+                <text x="237" y="92" text-anchor="middle" fill="#e0f2fe" font-size="18" font-weight="bold" font-family="monospace">1</text>
+              </g>
+            ` : ""}
+            ${hasWin2 ? `
+              <rect x="172" y="109" width="80" height="17" rx="4" fill="#091812" stroke="#38bdf8" stroke-width="1.2" class="scene-reveal"/>
+              <text x="212" y="121" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="bold" font-family="monospace">·41·</text>
+            ` : ""}
+          </g>
+
+          <g>
+            ${focusRing("cajon", 166, 128, 92, 26)}
+            <rect x="166" y="128" width="92" height="24" rx="3" fill="#452718" stroke="#78350f" stroke-width="1.5"/>
+            <circle cx="212" cy="140" r="3" fill="#eab308"/>
+            ${hasDrawer1 ? `
+              <rect x="174" y="133" width="76" height="16" rx="2" fill="#29150e" stroke="#facc15" stroke-width="1" class="scene-reveal"/>
+              <rect x="184" y="135" width="24" height="11" rx="1" fill="#fef3c7" class="scene-reveal"/>
+            ` : ""}
+            ${hasDrawer2 ? `
+              <g class="scene-reveal">
+                <rect x="212" y="134" width="34" height="13" rx="2" fill="#7f1d1d" stroke="#fca5a5" stroke-width="0.8"/>
+                <text x="229" y="143" text-anchor="middle" fill="#fecaca" font-size="8" text-decoration="line-through" font-family="monospace">1224</text>
+              </g>
+            ` : ""}
+          </g>
+
+          <g>
+            ${focusRing("arbol", 286, 22, 110, 130)}
+            <rect x="333" y="134" width="16" height="18" fill="#451a03"/>
+            <polygon points="341,28 296,82 386,82" fill="#14532d" stroke="#166534" stroke-width="1.5"/>
+            <polygon points="341,54 288,112 394,112" fill="#166534" stroke="#15803d" stroke-width="1.5"/>
+            <polygon points="341,80 282,138 400,138" fill="#15803d" stroke="#22c55e" stroke-width="1.5"/>
+            <polygon points="341,14 344,22 352,22 346,27 348,35 341,30 334,35 336,27 330,22 338,22" fill="#facc15"/>
+            ${hasTree1 ? `
+              <g class="scene-reveal">
+                <circle cx="297" cy="130" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
+                <circle cx="309" cy="127" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
+                <circle cx="321" cy="131" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
+                <circle cx="334" cy="128" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
+                <circle cx="347" cy="131" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
+                <circle cx="360" cy="127" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
+                <circle cx="372" cy="131" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
+                <circle cx="384" cy="129" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
+              </g>
+            ` : `
+              <circle cx="315" cy="128" r="2.5" fill="#7f1d1d"/>
+              <circle cx="342" cy="129" r="2.5" fill="#7f1d1d"/>
+              <circle cx="368" cy="128" r="2.5" fill="#7f1d1d"/>
+            `}
+            ${hasTree2 ? `
+              <g class="scene-reveal">
+                <rect x="323" y="42" width="36" height="18" rx="4" fill="#091812" stroke="#facc15" stroke-width="1.3"/>
+                <text x="341" y="54" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="bold" font-family="monospace">···8</text>
+              </g>
+            ` : ""}
+          </g>
+
+          <g>
+            <rect x="426" y="48" width="142" height="104" rx="8" fill="#1e293b" stroke="${safeUnlocked ? '#4ade80' : '#eab308'}" stroke-width="2.5"/>
+            <rect x="436" y="58" width="122" height="84" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+            ${safeUnlocked ? `
+              <rect x="442" y="64" width="110" height="72" rx="4" fill="#fef3c7" class="scene-reveal"/>
+              <text x="497" y="92" text-anchor="middle" fill="#7f1d1d" font-size="11" font-weight="bold">🎟️ VALE CINE</text>
+              <text x="497" y="108" text-anchor="middle" fill="#92400e" font-size="9" font-weight="bold">CÓDIGO 2418</text>
+              <text x="497" y="124" text-anchor="middle" fill="#15803d" font-size="9" font-weight="bold">¡DESBLOQUEADO!</text>
+            ` : `
+              <rect x="454" y="68" width="86" height="22" rx="4" fill="#040d09" stroke="#eab308" stroke-width="1.2"/>
+              <text x="497" y="83" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="bold" font-family="monospace" letter-spacing="3">
+                ${hasFire1 ? '2' : '?'}${hasWin1 ? '4' : '?'}${hasWin1 ? '1' : '?'}${hasTree1 ? '8' : '?'}
+              </text>
+              <circle cx="497" cy="114" r="16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+              <circle cx="497" cy="114" r="6" fill="#eab308"/>
+              <line x1="497" y1="98" x2="497" y2="104" stroke="#f8fafc" stroke-width="2"/>
+            `}
+          </g>
+
+          <rect x="0" y="165" width="600" height="20" fill="rgba(4, 13, 9, 0.88)"/>
+          <text x="300" y="178" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="bold" letter-spacing="1">
+            ${safeUnlocked
+              ? '🔓 CAJA FUERTE ABIERTA · RECOMPENSA DESBLOQUEADA'
+              : `PISTAS VISUALES REVELADAS: ${[hasFire1, hasWin1, hasTree1].filter(Boolean).length} DE 3 DÍGITOS EN ESCENA`}
+          </text>
+        </svg>
+      `;
+    }
+
+    // 5B. Escena interactiva de la Historia de Miedo (Día 13 - 20 páginas)
+    function buildHorrorSceneSVG(nodeKey, step, atm = "tormenta", pagina = 1) {
+      const showFlashlight = ["linterna", "huellas", "bodega", "ojos"].includes(atm);
+      const showFootprints = ["huellas", "coche"].includes(atm);
+      const showEyes = ["ojos", "final"].includes(atm);
+      const showAtticWind = ["viento", "tormenta"].includes(atm);
+      const showChimneySmoke = ["chimenea", "final"].includes(atm);
+      const showNeighborCar = ["coche"].includes(atm);
+      const isSafeEnding = atm === "final" || nodeKey.startsWith("pag20_");
+
+      return `
+        <svg viewBox="0 0 600 185" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="moonRedGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="${isSafeEnding ? '#fef08a' : '#fca5a5'}" stop-opacity="${isSafeEnding ? '0.45' : '0.28'}"/>
+              <stop offset="100%" stop-color="#120406" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="600" height="185" fill="${isSafeEnding ? '#0d1518' : '#100305'}" />
+          <circle cx="88" cy="38" r="42" fill="url(#moonRedGlow)"/>
+          <circle cx="88" cy="38" r="16" fill="${isSafeEnding ? '#fef9c3' : '#fecaca'}" opacity="0.55"/>
+
+          <polygon points="15,146 72,44 128,146" fill="#18070a" />
+          <polygon points="468,146 528,38 588,146" fill="#18070a" />
+
+          <rect x="0" y="142" width="600" height="43" fill="#272026" />
+
+          <rect x="195" y="58" width="210" height="86" fill="#19080b" stroke="#7f1d1d" stroke-width="2" />
+          <polygon points="180,60 300,16 420,60" fill="#26090e" stroke="#5c0a0a" stroke-width="1.5"/>
+
+          <g>
+            <rect x="286" y="34" width="28" height="20" rx="2" fill="${showAtticWind ? '#38bdf8' : '#0b0304'}" opacity="${showAtticWind ? '0.45' : '0.9'}" stroke="#7f1d1d" stroke-width="1.5"/>
+            ${showAtticWind ? `
+              <path d="M 260,38 Q 285,30 315,42" stroke="#bae6fd" stroke-width="1.5" fill="none" class="scene-reveal"/>
+              <path d="M 265,47 Q 290,40 322,49" stroke="#e0f2fe" stroke-width="1.2" fill="none" class="scene-reveal"/>
+            ` : ""}
+          </g>
+
+          ${showChimneySmoke ? `
+            <g class="scene-reveal">
+              <rect x="355" y="20" width="16" height="24" fill="#2a0b10"/>
+              <circle cx="363" cy="14" r="7" fill="#9ca3af" opacity="0.5" class="chimney-smoke"/>
+              <circle cx="370" cy="8" r="10" fill="#d1d5db" opacity="0.35" class="chimney-smoke-2"/>
+            </g>
+          ` : ""}
+
+          <rect x="222" y="76" width="38" height="32" fill="${showFlashlight ? '#fef08a' : '#450a0a'}" opacity="${showFlashlight ? '0.75' : '0.45'}" stroke="#7f1d1d" stroke-width="1.5"/>
+          <rect x="340" y="76" width="38" height="32" fill="${isSafeEnding || showChimneySmoke ? '#fde047' : '#3b0709'}" opacity="${isSafeEnding || showChimneySmoke ? '0.68' : '0.55'}" stroke="#7f1d1d" stroke-width="1.5"/>
+
+          <rect x="282" y="82" width="36" height="62" fill="#0c0204" stroke="#7f1d1d" stroke-width="1.8"/>
+          <circle cx="312" cy="114" r="2.5" fill="#fca5a5"/>
+
+          ${showFlashlight ? `
+            <polygon points="240,94 125,155 215,168" fill="url(#beamGrad)" class="scene-reveal"/>
+          ` : ""}
+
+          ${showFootprints ? `
+            <g fill="#090203" opacity="0.85" class="scene-reveal">
+              <ellipse cx="155" cy="160" rx="5" ry="2.5" transform="rotate(-15 155 160)"/>
+              <ellipse cx="174" cy="154" rx="5" ry="2.5" transform="rotate(-15 174 154)"/>
+              <ellipse cx="195" cy="150" rx="5" ry="2.5" transform="rotate(-15 195 150)"/>
+              <ellipse cx="216" cy="146" rx="5" ry="2.5" transform="rotate(-15 216 146)"/>
+            </g>
+          ` : ""}
+
+          ${showEyes ? `
+            <g class="scene-reveal">
+              <circle cx="295" cy="128" r="2.6" fill="#facc15"/>
+              <circle cx="305" cy="128" r="2.6" fill="#facc15"/>
+              ${isSafeEnding ? `<circle cx="300" cy="135" r="2.4" fill="#fbbf24"/>` : ""}
+            </g>
+          ` : ""}
+
+          ${showNeighborCar ? `
+            <g class="scene-reveal">
+              <rect x="445" y="128" width="76" height="22" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+              <path d="M 458,128 L 468,116 L 502,116 L 512,128 Z" fill="#334155"/>
+              <circle cx="460" cy="150" r="6" fill="#090d16"/>
+              <circle cx="506" cy="150" r="6" fill="#090d16"/>
+              <circle cx="445" cy="138" r="6" fill="#ef4444" class="siren-flash"/>
+              <circle cx="521" cy="138" r="6" fill="#facc15" class="siren-flash"/>
+            </g>
+          ` : ""}
+
+          <rect x="0" y="165" width="600" height="20" fill="rgba(10, 2, 4, 0.88)"/>
+          <text x="300" y="178" text-anchor="middle" fill="#fecaca" font-size="10" font-family="monospace">
+            PÁGINA ${pagina} DE 20 · ${isSafeEnding ? 'HISTORIA COMPLETADA · FINAL ALCANZADO' : 'LA CABAÑA DEL PINAR NEGRO'}
+          </text>
+        </svg>
+      `;
+    }
+
+    // 5C. Plano interactivo de la casa en Murder Mystery (Día 18)
+    function buildDetectiveSceneSVG(detState) {
+      const { activeZone, revealedClues, selectedSuspect, solved } = detState;
+
+      const showSugar = revealedClues.has(0) || selectedSuspect === "Leo" || solved;
+      const showClock = revealedClues.has(1) || selectedSuspect === "Mateo" || solved;
+      const showGardenPrints = revealedClues.has(2) || selectedSuspect === "Sofía" || solved;
+      const showSofaCrumbs = revealedClues.has(3) || selectedSuspect === "Leo" || solved;
+
+      const roomStroke = (zone) => (activeZone === zone ? "#facc15" : "rgba(234, 179, 8, 0.38)");
+      const roomFill = (zone) => (activeZone === zone ? "#183d2e" : "#10281e");
+
+      return `
+        <svg viewBox="0 0 600 185" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="185" fill="#07150f" />
+
+          <g>
+            <rect x="18" y="16" width="178" height="140" rx="10" fill="${roomFill('Cocina')}" stroke="${roomStroke('Cocina')}" stroke-width="${activeZone === 'Cocina' ? '2.8' : '1.5'}" />
+            <text x="107" y="36" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="bold">COCINA</text>
+            <rect x="34" y="48" width="146" height="26" rx="4" fill="#1e3f31" stroke="#346e54" stroke-width="1"/>
+            ${solved ? `
+              <g class="scene-reveal">
+                <rect x="64" y="52" width="86" height="18" rx="4" fill="#facc15" stroke="#fef9c3" stroke-width="1.2"/>
+                <text x="107" y="64" text-anchor="middle" fill="#451a03" font-size="9" font-weight="bold">🍪 BANDEJA HALLADA</text>
+              </g>
+            ` : `
+              <rect x="74" y="53" width="66" height="16" rx="3" fill="none" stroke="#facc15" stroke-dasharray="3 2" stroke-width="1.2"/>
+              <text x="107" y="64" text-anchor="middle" fill="#facc15" font-size="8.5">HUECO VACÍO</text>
+            `}
+
+            ${showSugar ? `
+              <g class="scene-reveal">
+                <circle cx="62" cy="98" r="3" fill="#ffffff" opacity="0.85"/>
+                <circle cx="74" cy="105" r="2.5" fill="#ffffff" opacity="0.85"/>
+                <circle cx="88" cy="96" r="3.5" fill="#ffffff" opacity="0.85"/>
+                <circle cx="101" cy="108" r="2.2" fill="#ffffff" opacity="0.85"/>
+                <polygon points="134,94 148,90 152,104 138,108" fill="#ef4444" stroke="#fca5a5" stroke-width="1"/>
+                <text x="107" y="132" text-anchor="middle" fill="#fef08a" font-size="9" font-weight="bold">✦ Azúcar glas + papel rojo</text>
+              </g>
+            ` : `
+              <text x="107" y="106" text-anchor="middle" fill="#7da393" font-size="9.5">Pulsa pistas para inspeccionar</text>
+            `}
+          </g>
+
+          <g>
+            <rect x="211" y="16" width="178" height="140" rx="10" fill="${roomFill('Salón')}" stroke="${roomStroke('Salón')}" stroke-width="${activeZone === 'Salón' ? '2.8' : '1.5'}" />
+            <text x="300" y="36" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="bold">PASILLO / SALÓN</text>
+
+            <circle cx="252" cy="64" r="15" fill="#091812" stroke="${showClock ? '#facc15' : '#346e54'}" stroke-width="1.8"/>
+            <line x1="252" y1="64" x2="252" y2="54" stroke="#fef3c7" stroke-width="1.5"/>
+            <line x1="252" y1="64" x2="260" y2="66" stroke="#facc15" stroke-width="1.5"/>
+            ${showClock ? `
+              <text x="318" y="68" text-anchor="middle" fill="#fde047" font-size="10" font-weight="bold" class="scene-reveal">💡 Luz 22:10</text>
+            ` : `
+              <text x="318" y="68" text-anchor="middle" fill="#7da393" font-size="9">Reloj entrada</text>
+            `}
+
+            <rect x="235" y="96" width="130" height="32" rx="7" fill="#1e3f31" stroke="#346e54" stroke-width="1.5"/>
+            <text x="300" y="115" text-anchor="middle" fill="#a7f3d0" font-size="9.5">Sofá de Leo</text>
+            ${showSofaCrumbs ? `
+              <g class="scene-reveal">
+                <circle cx="268" cy="94" r="2.8" fill="#ffffff"/>
+                <circle cx="276" cy="92" r="2.2" fill="#ffffff"/>
+                <text x="300" y="143" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="bold">⚠ Rastro de azúcar hacia cocina</text>
+              </g>
+            ` : ""}
+          </g>
+
+          <g>
+            <rect x="404" y="16" width="178" height="140" rx="10" fill="${roomFill('Jardín')}" stroke="${roomStroke('Jardín')}" stroke-width="${activeZone === 'Jardín' ? '2.8' : '1.5'}" />
+            <text x="493" y="36" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="bold">JARDÍN NEVADO</text>
+            <rect x="418" y="50" width="150" height="90" rx="8" fill="#dbeafe" opacity="0.14"/>
+            ${showGardenPrints ? `
+              <g class="scene-reveal">
+                <ellipse cx="452" cy="116" rx="6" ry="3.5" fill="#93c5fd" transform="rotate(-22 452 116)"/>
+                <ellipse cx="476" cy="102" rx="6" ry="3.5" fill="#93c5fd" transform="rotate(-22 476 102)"/>
+                <ellipse cx="502" cy="88" rx="6" ry="3.5" fill="#93c5fd" transform="rotate(-22 502 88)"/>
+                <ellipse cx="526" cy="74" rx="6" ry="3.5" fill="#93c5fd" transform="rotate(-22 526 74)"/>
+                <text x="493" y="134" text-anchor="middle" fill="#bae6fd" font-size="9" font-weight="bold">👣 Huellas junto a ventana</text>
+              </g>
+            ` : `
+              <text x="493" y="98" text-anchor="middle" fill="#7da393" font-size="9.5">Nieve sin revisar</text>
+            `}
+          </g>
+
+          <rect x="0" y="165" width="600" height="20" fill="rgba(4, 13, 9, 0.88)"/>
+          <text x="300" y="178" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="bold">
+            ${solved
+              ? '🕵️ CASO RESUELTO: LEO ROBÓ LA BANDEJA EN LA COCINA'
+              : `PLANO DE INVESTIGACIÓN · ZONA ENFOCADA: ${activeZone ? activeZone.toUpperCase() : 'VISTA GENERAL'}`}
+          </text>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       6. MINIJUEGO 1: ESCAPE ROOM REACTIVO (DÍA 8)
+       ========================================================================== */
+    function renderEscapeRoom(gift) {
+      const erState = {
+        inspected: new Set(),
+        round2: new Set(),
+        activeObj: null,
+        safeUnlocked: false
+      };
+
+      modalBody.innerHTML = `
+        <p>${gift.intro}</p>
+        <div class="scene-banner" id="erSceneBanner">
+          ${buildCabinSceneSVG(erState)}
+        </div>
+        <div class="escape-room-stage">
+          <div class="er-hud">
+            <span id="erCounter">Inspecciones: 0 / ${gift.objetos.length * 2}</span>
+            <div class="er-inventory" id="erInventory">
+              <span style="color:#a7f3d0;">Pistas:</span>
+              <span id="erEmptyInv" style="color:#7da393;">ninguna aún</span>
+            </div>
+            <button class="btn-secondary" id="erResetBtn" style="padding:0.35rem 0.7rem; font-size:0.78rem;">Reiniciar sala</button>
+          </div>
+          <div class="room-objects" id="erObjects"></div>
+          <div class="clue-screen" id="clueScreen">Toca un objeto para examinarlo y ver cómo reacciona la cabaña. Si lo tocas una segunda vez, mirarás más de cerca.</div>
+          <div class="safe-box">
+            <div>
+              <div style="font-weight:700; color:#fef3c7;">🔒 Caja fuerte (4 dígitos)</div>
+              <small style="color:#a7f3d0;">Escribe el código completo cuando lo tengas claro</small>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+              <input type="text" id="safeCodeInput" maxlength="4" placeholder="0000" inputmode="numeric">
+              <button class="btn-primary" id="unlockSafeBtn">Abrir</button>
+            </div>
+          </div>
+          <div id="safeResult" style="margin-top:0.8rem;"></div>
+        </div>
+      `;
+
+      const sceneBanner = document.getElementById("erSceneBanner");
+      const objContainer = document.getElementById("erObjects");
+      const clueScreen = document.getElementById("clueScreen");
+      const counterEl = document.getElementById("erCounter");
+      const invEl = document.getElementById("erInventory");
+
+      function updateCabinScene() {
+        sceneBanner.innerHTML = buildCabinSceneSVG(erState);
+      }
+
+      gift.objetos.forEach((obj) => {
+        const btn = document.createElement("div");
+        btn.className = "room-item";
+        btn.innerHTML = `<span class="obj-icon">${obj.icono}</span><span class="obj-name">${obj.nombre}</span>`;
+        btn.addEventListener("click", () => {
+          objContainer.querySelectorAll(".room-item").forEach((el) => el.classList.remove("active-focus"));
+          btn.classList.add("inspected", "active-focus");
+          erState.activeObj = obj.id;
+
+          if (!erState.inspected.has(obj.id)) {
+            erState.inspected.add(obj.id);
+            clueScreen.textContent = `${obj.nombre}: ${obj.pista1}`;
+            const emptySpan = document.getElementById("erEmptyInv");
+            if (emptySpan) emptySpan.remove();
+            const badge = document.createElement("span");
+            badge.className = "inv-badge";
+            badge.textContent = `${obj.icono} ${obj.nombre}`;
+            invEl.appendChild(badge);
+          } else {
+            erState.round2.add(obj.id);
+            clueScreen.textContent = `${obj.nombre} (revisión a fondo): ${obj.pista2}`;
+          }
+
+          const totalChecks = erState.inspected.size + erState.round2.size;
+          counterEl.textContent = `Inspecciones: ${totalChecks} / ${gift.objetos.length * 2}`;
+          updateCabinScene();
+        });
+        objContainer.appendChild(btn);
+      });
+
+      document.getElementById("unlockSafeBtn").addEventListener("click", () => {
+        const val = document.getElementById("safeCodeInput").value.trim();
+        const res = document.getElementById("safeResult");
+        if (val === gift.codigoSecreto) {
+          erState.safeUnlocked = true;
+          erState.activeObj = null;
+          updateCabinScene();
+          triggerFestiveBurst(window.innerWidth / 2, window.innerHeight / 2);
+          res.innerHTML = `
+            <div class="gift-card">
+              <div class="gift-card-top"><span>🔓 Caja abierta</span><span class="postage-stamp">Código ${val}</span></div>
+              <div class="gift-heading">${gift.premioCabecera}</div>
+              <p class="gift-text">${gift.premioTexto}</p>
+            </div>
+          `;
+        } else {
+          res.innerHTML = `<p style="color:#fca5a5; font-weight:600;">No abre. Prueba a revisar los objetos dos veces para leer la pista detallada de cada uno.</p>`;
+        }
+      });
+
+      document.getElementById("erResetBtn").addEventListener("click", () => renderEscapeRoom(gift));
+    }
+
+    /* ==========================================================================
+       7. MINIJUEGO 2: HISTORIA DE MIEDO INTERACTIVA REACTIVA (DÍA 13 - 20 PÁGINAS)
+       ========================================================================== */
+    function renderHorrorGame(gift, nodeKey, history, step, trail = []) {
+      const node = gift.escenas[nodeKey];
+      const totalPages = gift.totalPaginasMeta || 20;
+      const currentPage = node.pagina || step;
+      const pct = Math.min(100, node.tension || Math.round((currentPage / totalPages) * 100));
+
+      let html = `
+        <div class="scene-banner horror-banner">
+          ${buildHorrorSceneSVG(nodeKey, step, node.atm || "tormenta", currentPage)}
+        </div>
+        <div class="horror-hud">
+          <span>Página ${currentPage} / ${totalPages}</span>
+          <span>Tensión: ${pct}%</span>
+          <span>Decisiones: ${history.length}</span>
+        </div>
+        <div class="horror-progress-bar">
+          <div class="horror-progress-fill" style="width:${pct}%"></div>
+        </div>
+        <div class="typewriter-box">
+          <p>${node.texto}</p>
+        </div>
+      `;
+
+      if (history.length > 0) {
+        const recentChoices = history.slice(-3).join(" → ");
+        html += `<p style="font-size:0.82rem; color:#fca5a5; margin-bottom:0.5rem;">Últimas decisiones: ${recentChoices}</p>`;
+      }
+
+      if (node.esFinal) {
+        triggerFestiveBurst(window.innerWidth / 2, window.innerHeight / 2);
+        html += `
+          <div style="margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button class="btn-horror" id="restartHorrorBtn">Volver a empezar desde la página 1</button>
+          </div>
+        `;
+        modalBody.innerHTML = html;
+        document.getElementById("restartHorrorBtn").addEventListener("click", () => {
+          renderHorrorGame(gift, "inicio", [], 1, []);
+        });
+      } else {
+        html += `<div id="horrorChoices"></div>`;
+        if (trail.length > 0) {
+          html += `<div style="margin-top:0.65rem;"><button class="btn-secondary" id="prevHorrorPageBtn" style="font-size:0.8rem; padding:0.4rem 0.8rem;">← Volver a la página anterior</button></div>`;
+        }
+        modalBody.innerHTML = html;
+
+        const choicesDiv = document.getElementById("horrorChoices");
+        node.opciones.forEach((op) => {
+          const b = document.createElement("button");
+          b.className = "btn-horror";
+          b.textContent = op.texto;
+          b.addEventListener("click", () => {
+            renderHorrorGame(
+              gift,
+              op.siguiente,
+              [...history, op.texto],
+              step + 1,
+              [...trail, { nodeKey, history: [...history], step }]
+            );
+          });
+          choicesDiv.appendChild(b);
+        });
+
+        if (trail.length > 0) {
+          document.getElementById("prevHorrorPageBtn").addEventListener("click", () => {
+            const prev = trail[trail.length - 1];
+            renderHorrorGame(gift, prev.nodeKey, prev.history, prev.step, trail.slice(0, -1));
+          });
+        }
+      }
+    }
+
+    /* ==========================================================================
+       8. MINIJUEGO 3: MURDER MYSTERY REACTIVO (DÍA 18)
+       ========================================================================== */
+    function renderDetectiveGame(gift) {
+      const detState = {
+        activeZone: null,
+        revealedClues: new Set(),
+        selectedSuspect: null,
+        solved: false
+      };
+
+      const clueZones = ["Cocina", "Salón", "Jardín", "Salón"];
+
+      modalBody.innerHTML = `
+        <p>${gift.caso}</p>
+        <div class="scene-banner" id="detectiveSceneBanner">
+          ${buildDetectiveSceneSVG(detState)}
+        </div>
+        <div class="detective-tabs">
+          <button class="tab-btn active" data-tab="pistas">Pistas (${gift.pistas.length})</button>
+          <button class="tab-btn" data-tab="sospechosos">Sospechosos (${gift.sospechosos.length})</button>
+          <button class="tab-btn" data-tab="resolver">Resolver caso</button>
+        </div>
+        <div id="detectiveTabContent"></div>
+        <div class="notebook-box">
+          <label for="detectiveNotesInput" style="display:block; font-weight:700; color:#fef3c7; margin-bottom:0.35rem;">📓 Tus notas del caso</label>
+          <textarea id="detectiveNotesInput" rows="2" style="width:100%; background:#122d22; color:#fff; border:1px solid rgba(234,179,8,0.35); border-radius:8px; padding:0.45rem; font-size:0.88rem;" placeholder="Anota quién miente, qué hora cuadra y dónde estuvo...">${state.detectiveNotes}</textarea>
+        </div>
+      `;
+
+      const sceneBanner = document.getElementById("detectiveSceneBanner");
+      function updateDetectiveScene() {
+        sceneBanner.innerHTML = buildDetectiveSceneSVG(detState);
+      }
+
+      const notesArea = document.getElementById("detectiveNotesInput");
+      notesArea.addEventListener("input", () => {
+        state.detectiveNotes = notesArea.value;
+        saveState();
+      });
+
+      const tabContent = document.getElementById("detectiveTabContent");
+      const tabs = modalBody.querySelectorAll(".tab-btn");
+
+      function showTab(tabName) {
+        tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
+
+        if (tabName === "pistas") {
+          tabContent.innerHTML = `
+            <p style="font-size:0.84rem; color:#a7f3d0; margin-bottom:0.55rem;">Pulsa cada pista para marcarla en el plano de la casa:</p>
+            <ul class="clue-pill-list" id="cluePillList">
+              ${gift.pistas
+                .map(
+                  (p, idx) => `
+                  <li class="clue-pill-item ${detState.revealedClues.has(idx) ? "active-clue" : ""}" data-idx="${idx}">
+                    <span>🔍</span>
+                    <span>${p}</span>
+                  </li>`
+                )
+                .join("")}
+            </ul>
+          `;
+          tabContent.querySelectorAll(".clue-pill-item").forEach((item) => {
+            item.addEventListener("click", () => {
+              const idx = Number(item.dataset.idx);
+              detState.revealedClues.add(idx);
+              detState.activeZone = clueZones[idx] || "Cocina";
+              item.classList.add("active-clue");
+              updateDetectiveScene();
+            });
+          });
+        } else if (tabName === "sospechosos") {
+          tabContent.innerHTML = `
+            <div class="suspect-grid" id="suspectGrid"></div>
+            <div id="suspectDetail" class="clue-screen" style="margin-top:0.5rem;">Selecciona un sospechoso para leer su declaración e iluminar su zona en el plano.</div>
+          `;
+          const grid = document.getElementById("suspectGrid");
+          const detail = document.getElementById("suspectDetail");
+          gift.sospechosos.forEach((s) => {
+            const card = document.createElement("div");
+            card.className = "suspect-card" + (detState.selectedSuspect === s.id ? " selected" : "");
+            card.innerHTML = `
+              <div style="font-weight:800; color:#fef3c7;">${s.nombre}</div>
+              <div style="font-size:0.82rem; color:#a7f3d0;">${s.rol}</div>
+              <div style="font-size:0.76rem; color:#facc15; margin-top:0.2rem;">Zona: ${s.zona}</div>
+            `;
+            card.addEventListener("click", () => {
+              detState.selectedSuspect = s.id;
+              detState.activeZone = s.zona === "Pasillo" ? "Salón" : s.zona;
+              grid.querySelectorAll(".suspect-card").forEach((c) => c.classList.remove("selected"));
+              card.classList.add("selected");
+              detail.textContent = `${s.nombre} (${s.rol} · ${s.zona}): ${s.coartada}`;
+              updateDetectiveScene();
+            });
+            grid.appendChild(card);
+          });
+        } else if (tabName === "resolver") {
+          tabContent.innerHTML = `
+            <form class="deduction-form" id="deductionForm">
+              <div>
+                <label style="font-weight:700; color:#fef3c7;">1. ¿Quién se llevó la bandeja?</label>
+                <select id="culpritSelect">
+                  <option value="">-- Elige sospechoso --</option>
+                  ${gift.sospechosos.map((s) => `<option value="${s.id}">${s.nombre}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label style="font-weight:700; color:#fef3c7;">2. ¿En qué zona ocurrió?</label>
+                <select id="zoneSelect">
+                  <option value="">-- Elige zona --</option>
+                  <option value="Cocina">Cocina</option>
+                  <option value="Salón">Salón / Pasillo</option>
+                  <option value="Jardín">Jardín</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-weight:700; color:#fef3c7;">3. ¿Qué coartada no cuadra?</label>
+                <select id="alibiSelect">
+                  <option value="">-- Elige coartada --</option>
+                  ${gift.sospechosos.map((s) => `<option value="${s.coartada}">${s.nombre}: ${s.coartada}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <button type="submit" class="btn-primary">Comprobar deducción</button>
+              </div>
+              <div id="deductionResult"></div>
+            </form>
+          `;
+
+          document.getElementById("zoneSelect").addEventListener("change", (e) => {
+            if (e.target.value) {
+              detState.activeZone = e.target.value;
+              updateDetectiveScene();
+            }
+          });
+
+          document.getElementById("deductionForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const culp = document.getElementById("culpritSelect").value;
+            const zone = document.getElementById("zoneSelect").value;
+            const alib = document.getElementById("alibiSelect").value;
+            const out = document.getElementById("deductionResult");
+
+            if (culp === gift.culpableCorrecto && zone === gift.zonaCorrecta && alib === gift.coartadaFalsaCorrecta) {
+              detState.solved = true;
+              detState.activeZone = "Cocina";
+              updateDetectiveScene();
+              triggerFestiveBurst(window.innerWidth / 2, window.innerHeight / 2);
+              out.innerHTML = `<p style="color:#4ade80; font-weight:700;">¡Caso cerrado! Era Leo en la cocina: decía llevar desde las 20:30 en el sofá, pero dejó azúcar glas y la envoltura allí.</p>`;
+            } else {
+              out.innerHTML = `<p style="color:#fca5a5; font-weight:600;">Aún no cuadra del todo. Revisa quién decía no haberse levantado del sofá y dónde estaban los restos de dulce.</p>`;
+            }
+          });
+        }
+      }
+
+      tabs.forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
+      showTab("pistas");
+    }
+
+    /* ==========================================================================
+       9. NIEVE BOKEH CONTINUA Y LUCIÉRNAGAS DORADAS
+       ========================================================================== */
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+    let fireflies = [];
+    let windPhase = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createParticles() {
+      const snowCount = 105;
+      flakes = Array.from({ length: snowCount }, () => {
+        const isBokeh = Math.random() < 0.24;
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: isBokeh ? Math.random() * 6.5 + 3.5 : Math.random() * 2.5 + 0.9,
+          speedY: isBokeh ? Math.random() * 0.75 + 0.35 : Math.random() * 1.25 + 0.5,
+          swayAmp: Math.random() * 0.9 + 0.3,
+          swayOffset: Math.random() * Math.PI * 2,
+          alpha: isBokeh ? Math.random() * 0.22 + 0.08 : Math.random() * 0.68 + 0.25,
+          isBokeh
+        };
+      });
+
+      const fireflyCount = 28;
+      fireflies = Array.from({ length: fireflyCount }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.6 + 1.4,
+        speedY: -(Math.random() * 0.45 + 0.18),
+        swayAmp: Math.random() * 0.7 + 0.25,
+        phase: Math.random() * Math.PI * 2,
+        pulseSpeed: Math.random() * 0.04 + 0.02
+      }));
+    }
+
+    function drawAtmosphere() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      windPhase += 0.013;
+
+      for (const f of flakes) {
+        ctx.save();
+        ctx.beginPath();
+        if (f.isBokeh) {
+          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
+          grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = grad;
+        } else {
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        }
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        f.y += f.speedY;
+        f.x += Math.sin(windPhase + f.swayOffset) * f.swayAmp;
+
+        if (f.y > canvas.height + 12) {
+          f.y = -12;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width + 12) f.x = -12;
+        if (f.x < -12) f.x = canvas.width + 12;
+      }
+
+      for (const g of fireflies) {
+        g.phase += g.pulseSpeed;
+        const glowAlpha = 0.28 + ((Math.sin(g.phase) + 1) / 2) * 0.62;
+
+        ctx.save();
+        const grad = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r * 3.2);
+        grad.addColorStop(0, `rgba(254, 249, 195, ${glowAlpha})`);
+        grad.addColorStop(0.45, `rgba(250, 204, 21, ${glowAlpha * 0.65})`);
+        grad.addColorStop(1, "rgba(234, 179, 8, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(g.x, g.y, g.r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        g.y += g.speedY;
+        g.x += Math.cos(windPhase * 0.8 + g.phase) * g.swayAmp;
+
+        if (g.y < -15) {
+          g.y = canvas.height + 15;
+          g.x = Math.random() * canvas.width;
+        }
+      }
+
+      requestAnimationFrame(drawAtmosphere);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      createParticles();
+    });
+
+    const toggleTestUnlockBtn = document.getElementById("toggleTestUnlockBtn");
+    if (toggleTestUnlockBtn) {
+      toggleTestUnlockBtn.addEventListener("click", () => {
+        testUnlockAll = !testUnlockAll;
+        toggleTestUnlockBtn.classList.toggle("active", testUnlockAll);
+        toggleTestUnlockBtn.textContent = testUnlockAll
+          ? "🔒 Modo prueba activo (Volver a fechas reales)"
+          : "🔓 Modo prueba: Desbloquear todo";
+        renderCalendar();
+        showToast(
+          testUnlockAll
+            ? "Modo prueba activado: los 24 días están desbloqueados para revisar."
+            : "Modo prueba desactivado: vuelve el bloqueo por fecha real."
+        );
+      });
+    }
+
+    async function initApp() {
+      loadState();
+      renderStarfield();
+      renderGarland();
+      resizeCanvas();
+      createParticles();
+      drawAtmosphere();
+      renderCalendar();
+
+      await syncTrustedDate();
+      renderCalendar();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
