@@ -920,9 +920,14 @@
       gap: 0.35rem;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       filter: brightness(1.08);
       transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -1053,8 +1058,8 @@
 
     .room-objects {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-      gap: 0.8rem;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: 0.75rem;
       margin-bottom: 1rem;
     }
 
@@ -1062,7 +1067,7 @@
       background: rgba(7, 19, 14, 0.92);
       border: 1.5px solid rgba(52, 110, 84, 0.45);
       border-radius: 14px;
-      padding: 0.85rem 0.6rem;
+      padding: 0.8rem 0.55rem;
       text-align: center;
       cursor: pointer;
       transition: all 0.22s ease;
@@ -1085,13 +1090,13 @@
     }
 
     .room-item .obj-icon {
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       display: block;
       margin-bottom: 0.3rem;
     }
 
     .room-item .obj-name {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: #fef3c7;
       font-weight: 600;
     }
@@ -1131,6 +1136,12 @@
       width: 138px;
       padding: 0.42rem;
       border-radius: 10px;
+    }
+
+    .safe-box input:disabled {
+      opacity: 0.45;
+      border-color: #ef4444;
+      color: #ef4444;
     }
 
     .typewriter-box {
@@ -1528,7 +1539,7 @@
         pieDer: "Luces y paseo"
       },
       5: {
-       titulo: "Día 5 · Bolsa de pistachos",
+        titulo: "Día 5 · Bolsa de pistachos",
         icono: "🥜",
         etiqueta: "5 de diciembre",
         cabecera: "Porque sé que te gustan",
@@ -1537,7 +1548,7 @@
         pieDer: "A picar"
       },
       6: {
-         titulo: "Día 6 · Kit Kats",
+        titulo: "Día 6 · Kit Kats",
         icono: "🍫",
         etiqueta: "6 de diciembre",
         cabecera: "Unos Kit Kats para ti",
@@ -1546,7 +1557,7 @@
         pieDer: "A break, have a Kit Kat"
       },
       7: {
-         titulo: "Día 7 · ",
+        titulo: "Día 7 · ",
         icono: "📸",
         etiqueta: "7 de diciembre",
         cabecera: "?????",
@@ -1557,41 +1568,58 @@
       8: {
         tipo: "escape_room",
         titulo: "Día 8 · Escape Room de la Cabaña",
-        icono: "🔐",
-        intro: "La puerta de la cabaña está echada y la caja fuerte guarda el pase del día. Revisa todos los rincones en dos rondas de pistas para sacar los 4 dígitos del código.",
-        codigoSecreto: "2418",
+        icono: "🎬",
+        intro: "La caja fuerte tiene un bloqueo de seguridad de 3 intentos. No verás el código escrito en ningún sitio: explora los 6 rincones de la cabaña, encuentra la llave del cajón para leer la fórmula secreta y deduce los 4 dígitos.",
+        codigoSecreto: "7394",
         objetos: [
           {
             id: "chimenea",
             icono: "🔥",
             nombre: "Chimenea",
-            pista1: "Entre las cenizas hay un leño marcado con el número 2.",
-            pista2: "Al mover un ladrillo suelto detrás de la leña, aparece una nota: 'Primer dígito: 2'."
+            pista1: "Sobre la repisa hay 4 candelabros de hierro, pero solo 3 velas están encendidas.",
+            pista2: "Entre las cenizas frías brilla una pequeña llave de latón con una etiqueta que dice 'Escritorio'. (¡Has recogido la llave del cajón!)",
+            daLlave: true
           },
           {
-            id: "ventana",
-            icono: "❄️",
-            nombre: "Ventana escarchada",
-            pista1: "En el cristal empañado alguien trazó un 4 y luego un 1.",
-            pista2: "Si juntas la escarcha de ambos lados: el segundo dígito es 4 y el tercero es 1."
+            id: "reloj",
+            icono: "🕰️",
+            nombre: "Reloj de pared",
+            pista1: "El reloj de péndulo está parado. La aguja pequeña señala el VII y la grande el XII.",
+            pista2: "En la esfera pone 'Números romanos: VII = 7'. Debajo hay una inscripción: 'El tiempo marca el inicio de todo'."
           },
           {
             id: "arbol",
             icono: "🎄",
             nombre: "Árbol de navidad",
-            pista1: "Cuelgan 8 bolas rojas en la rama más baja.",
-            pista2: "En el reverso de la estrella pone: 'El último dígito coincide con las bolas rojas de abajo (8)'."
+            pista1: "Está decorado con 9 bolas rojas abajo, 5 piñas en medio y 2 estrellas arriba.",
+            pista2: "Una cinta en el tronco dice: 'Cuenta solo lo que brilla como el fuego de la chimenea (bolas rojas)'."
+          },
+          {
+            id: "ventana",
+            icono: "❄️",
+            nombre: "Ventana helada",
+            pista1: "Al echar vaho sobre el cristal aparecen unas letras grabadas: 'C - U - A - T - R - O'.",
+            pista2: "Debajo de las letras hay un dibujo de una palomita de maíz y dos entradas tachadas."
+          },
+          {
+            id: "cuadro",
+            icono: "🖼️",
+            nombre: "Cuadro del ciervo",
+            pista1: "Un óleo antiguo de un ciervo en la nieve. En la esquina inferior pone 'Invierno de 1986'.",
+            pista2: "Al mover el marco hacia un lado, ves escrito en la pared: 'No te fíes del año del cuadro; el orden real está dentro del cajón'."
           },
           {
             id: "cajon",
             icono: "🗄️",
-            nombre: "Cajón de la mesa",
-            pista1: "Hay un bloque de notas y un llavero viejo.",
-            pista2: "Un papel tachado dice: 'No es 1224; mira bien la chimenea, la ventana y el árbol'."
+            nombre: "Cajón cerrado",
+            requiereLlave: true,
+            pistaBloqueada: "Está cerrado con llave. Tienes que revisar bien otros rincones de la cabaña para encontrar una llave pequeña.",
+            pista1: "¡Abierto con la llave de latón! Dentro hay un pergamino: 'FÓRMULA DEL CÓDIGO: [Hora del reloj] - [Velas encendidas] - [Bolas rojas] - [Número escrito en la ventana]'.",
+            pista2: "Reverso del pergamino: 'Recuerda: Hora del reloj (1º) · Velas encendidas (2º) · Bolas rojas (3º) · Palabra en el cristal (4º)'."
           }
         ],
-        premioCabecera: "Caja fuerte abierta",
-        premioTexto: "¡Bien hecho! Hoy tienes vale para elegir la peli o serie de esta noche y decidir qué picamos mientras la vemos."
+        premioCabecera: "🎟️ Invitación oficial para ir al cine",
+        premioTexto: "¡Has descifrado el código y abierto la caja fuerte! Este vale te invita a una sesión de cine juntos: tú eliges la película, el día y por supuesto van incluidas las palomitas y la bebida."
       },
       9: {
         titulo: "Día 9 · Vale luces de Torrejón de Ardoz",
@@ -1612,12 +1640,12 @@
         pieDer: "¡A grabar recuerdos!"
       },
       11: {
-           titulo: "Día 7 · Unos calcetines calentitos",
+        titulo: "Día 11 · Unos calcetines calentitos",
         icono: "🧦",
-        etiqueta: "7 de diciembre",
+        etiqueta: "11 de diciembre",
         cabecera: "Calcetines para no pasar frío en casa",
         texto: "Calcetines a juego un par para ti uno para mi.",
-        pieIzq: "Regalo del día 7",
+        pieIzq: "Regalo del día 11",
         pieDer: "Pies calientes"
       },
       12: {
@@ -2454,18 +2482,16 @@
        5. ESCENARIOS VISUALES SVG REACTIVOS EN TIEMPO REAL
        ========================================================================== */
 
-    // 5A. Escena interactiva del Escape Room de la Cabaña (Día 8)
+    // 5A. Escena interactiva del Escape Room de la Cabaña (Día 8 - Difícil)
     function buildCabinSceneSVG(erState) {
-      const { inspected, round2, activeObj, safeUnlocked } = erState;
+      const { inspected, activeObj, safeUnlocked, hasKey, attemptsLeft } = erState;
 
-      const hasFire1 = inspected.has("chimenea");
-      const hasFire2 = round2.has("chimenea");
-      const hasWin1 = inspected.has("ventana");
-      const hasWin2 = round2.has("ventana");
-      const hasTree1 = inspected.has("arbol");
-      const hasTree2 = round2.has("arbol");
-      const hasDrawer1 = inspected.has("cajon");
-      const hasDrawer2 = round2.has("cajon");
+      const hasFire = inspected.has("chimenea");
+      const hasClock = inspected.has("reloj");
+      const hasTree = inspected.has("arbol");
+      const hasWin = inspected.has("ventana");
+      const hasFrame = inspected.has("cuadro");
+      const hasDrawer = inspected.has("cajon");
 
       const focusRing = (id, x, y, w, h) =>
         activeObj === id
@@ -2479,10 +2505,6 @@
               <stop offset="0%" stop-color="#1d110a"/>
               <stop offset="100%" stop-color="#110a06"/>
             </linearGradient>
-            <radialGradient id="hearthLight" cx="50%" cy="60%" r="55%">
-              <stop offset="0%" stop-color="#f97316" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
-            </radialGradient>
           </defs>
 
           <rect width="600" height="154" fill="url(#cabinWallGrad)" />
@@ -2491,122 +2513,105 @@
           <line x1="0" y1="114" x2="600" y2="114" stroke="#2c1a10" stroke-width="1.5"/>
           <rect x="0" y="152" width="600" height="33" fill="#29170e" stroke="#452718" stroke-width="1.5"/>
 
+          <!-- Chimenea + velas -->
           <g>
-            ${focusRing("chimenea", 26, 46, 110, 106)}
-            ${hasFire1 ? `<circle cx="81" cy="115" r="68" fill="url(#hearthLight)" class="scene-reveal"/>` : ""}
-            <rect x="26" y="46" width="110" height="106" rx="4" fill="#3f2318" stroke="#6b3e2b" stroke-width="2"/>
-            <rect x="20" y="40" width="122" height="10" rx="3" fill="#5c3322"/>
-            <path d="M 46,152 L 46,96 Q 81,74 116,96 L 116,152 Z" fill="#120906" stroke="#78350f" stroke-width="2"/>
-            <rect x="56" y="136" width="50" height="9" rx="4" fill="#451a03" transform="rotate(-6 81 140)"/>
-            <rect x="58" y="140" width="48" height="9" rx="4" fill="#290f02" transform="rotate(5 81 144)"/>
-            ${hasFire1 ? `
-              <path d="M 66,136 Q 74,104 82,126 Q 90,98 98,136 Z" fill="#f97316" class="fire-anim"/>
-              <path d="M 72,136 Q 81,112 91,136 Z" fill="#fef08a" class="fire-anim"/>
+            ${focusRing("chimenea", 20, 48, 102, 104)}
+            <rect x="20" y="48" width="102" height="104" rx="4" fill="#3f2318" stroke="#6b3e2b" stroke-width="2"/>
+            <rect x="14" y="42" width="114" height="9" rx="3" fill="#5c3322"/>
+            <path d="M 38,152 L 38,96 Q 71,76 104,96 L 104,152 Z" fill="#120906" stroke="#78350f" stroke-width="2"/>
+            ${hasFire ? `
               <g class="scene-reveal">
-                <rect x="65" y="54" width="32" height="22" rx="4" fill="#091812" stroke="#facc15" stroke-width="1.5"/>
-                <text x="81" y="70" text-anchor="middle" fill="#fef08a" font-size="14" font-weight="bold" font-family="monospace">2···</text>
+                <rect x="30" y="30" width="4" height="12" fill="#fef3c7"/>
+                <circle cx="32" cy="27" r="2.5" fill="#facc15"/>
+                <rect x="50" y="30" width="4" height="12" fill="#fef3c7"/>
+                <circle cx="52" cy="27" r="2.5" fill="#facc15"/>
+                <rect x="70" y="30" width="4" height="12" fill="#fef3c7"/>
+                <circle cx="72" cy="27" r="2.5" fill="#facc15"/>
+                <rect x="90" y="30" width="4" height="12" fill="#78716c"/>
               </g>
+            ` : ""}
+            ${hasKey ? `
+              <text x="71" y="135" text-anchor="middle" fill="#fde047" font-size="11" font-weight="bold" class="scene-reveal">🗝️ LLAVE HALLADA</text>
             ` : `
-              <text x="81" y="122" text-anchor="middle" fill="#78716c" font-size="9">Brasas apagadas</text>
+              <text x="71" y="128" text-anchor="middle" fill="#78716c" font-size="8.5">Cenizas frías</text>
             `}
-            ${hasFire2 ? `
-              <rect x="96" y="102" width="16" height="10" rx="1.5" fill="#fef3c7" stroke="#d97706" stroke-width="1" class="scene-reveal"/>
-              <text x="104" y="109" text-anchor="middle" fill="#7f1d1d" font-size="7" font-weight="bold">1º:2</text>
+          </g>
+
+          <!-- Reloj de pared -->
+          <g>
+            ${focusRing("reloj", 136, 18, 44, 44)}
+            <circle cx="158" cy="40" r="20" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+            <line x1="158" y1="40" x2="158" y2="25" stroke="#1c1917" stroke-width="2"/>
+            <line x1="158" y1="40" x2="148" y2="48" stroke="#991b1b" stroke-width="2.2"/>
+            ${hasClock ? `<text x="158" y="72" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="bold" class="scene-reveal">VII:00</text>` : ""}
+          </g>
+
+          <!-- Ventana helada -->
+          <g>
+            ${focusRing("ventana", 192, 22, 84, 66)}
+            <rect x="192" y="22" width="84" height="66" rx="5" fill="#0c2738" stroke="#6b3e2b" stroke-width="3.5"/>
+            <line x1="234" y1="22" x2="234" y2="88" stroke="#6b3e2b" stroke-width="2.5"/>
+            <line x1="192" y1="55" x2="276" y2="55" stroke="#6b3e2b" stroke-width="2.5"/>
+            ${hasWin ? `
+              <text x="234" y="50" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="bold" letter-spacing="1.5" class="scene-reveal">C-U-A-T-R-O</text>
+              <text x="234" y="74" text-anchor="middle" fill="#fde68a" font-size="9" class="scene-reveal">🍿🎟️</text>
             ` : ""}
           </g>
 
+          <!-- Cuadro del ciervo -->
           <g>
-            ${focusRing("ventana", 162, 30, 100, 74)}
-            <rect x="162" y="30" width="100" height="74" rx="5" fill="${hasWin1 ? '#0c2738' : '#0b1e2b'}" stroke="#6b3e2b" stroke-width="4"/>
-            <circle cx="182" cy="48" r="2" fill="#e0f2fe" opacity="0.7"/>
-            <circle cx="242" cy="54" r="2.2" fill="#e0f2fe" opacity="0.7"/>
-            <circle cx="225" cy="42" r="1.5" fill="#e0f2fe" opacity="0.6"/>
-            <line x1="212" y1="30" x2="212" y2="104" stroke="#6b3e2b" stroke-width="3"/>
-            <line x1="162" y1="67" x2="262" y2="67" stroke="#6b3e2b" stroke-width="3"/>
-            ${hasWin1 ? `
-              <path d="M 165,33 L 184,33 L 165,52 Z M 259,101 L 238,101 L 259,82 Z" fill="#bae6fd" opacity="0.45" class="scene-reveal"/>
-              <g class="scene-reveal">
-                <text x="187" y="57" text-anchor="middle" fill="#e0f2fe" font-size="18" font-weight="bold" font-family="monospace">4</text>
-                <text x="237" y="92" text-anchor="middle" fill="#e0f2fe" font-size="18" font-weight="bold" font-family="monospace">1</text>
-              </g>
-            ` : ""}
-            ${hasWin2 ? `
-              <rect x="172" y="109" width="80" height="17" rx="4" fill="#091812" stroke="#38bdf8" stroke-width="1.2" class="scene-reveal"/>
-              <text x="212" y="121" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="bold" font-family="monospace">·41·</text>
+            ${focusRing("cuadro", 288, 24, 52, 42)}
+            <rect x="288" y="24" width="52" height="42" rx="3" fill="#29150e" stroke="#eab308" stroke-width="2" transform="${hasFrame ? 'rotate(-6 314 45)' : ''}"/>
+            <text x="314" y="49" text-anchor="middle" fill="#fef3c7" font-size="15">🦌</text>
+          </g>
+
+          <!-- Cajón escritorio -->
+          <g>
+            ${focusRing("cajon", 150, 118, 122, 34)}
+            <rect x="150" y="118" width="122" height="34" rx="3" fill="#452718" stroke="${hasDrawer ? '#4ade80' : '#78350f'}" stroke-width="1.8"/>
+            <circle cx="211" cy="135" r="3.5" fill="${hasKey ? '#facc15' : '#78716c'}"/>
+            <text x="211" y="112" text-anchor="middle" fill="${hasDrawer ? '#4ade80' : '#a7f3d0'}" font-size="8.5" font-weight="bold">
+              ${hasDrawer ? '📜 FÓRMULA LEÍDA' : (hasKey ? '🔓 LISTO PARA ABRIR' : '🔒 CERRADO CON LLAVE')}
+            </text>
+          </g>
+
+          <!-- Árbol -->
+          <g>
+            ${focusRing("arbol", 348, 22, 92, 130)}
+            <rect x="387" y="134" width="14" height="18" fill="#451a03"/>
+            <polygon points="394,28 356,80 432,80" fill="#14532d"/>
+            <polygon points="394,54 350,110 438,110" fill="#166534"/>
+            <polygon points="394,80 344,136 444,136" fill="#15803d"/>
+            <polygon points="394,16 397,23 404,23 398,27 400,34 394,30 388,34 390,27 384,23 391,23" fill="#facc15"/>
+            ${hasTree ? `
+              <text x="394" y="128" text-anchor="middle" fill="#fecaca" font-size="9.5" font-weight="bold" class="scene-reveal">🔴 x9 bolas</text>
             ` : ""}
           </g>
 
+          <!-- Caja fuerte -->
           <g>
-            ${focusRing("cajon", 166, 128, 92, 26)}
-            <rect x="166" y="128" width="92" height="24" rx="3" fill="#452718" stroke="#78350f" stroke-width="1.5"/>
-            <circle cx="212" cy="140" r="3" fill="#eab308"/>
-            ${hasDrawer1 ? `
-              <rect x="174" y="133" width="76" height="16" rx="2" fill="#29150e" stroke="#facc15" stroke-width="1" class="scene-reveal"/>
-              <rect x="184" y="135" width="24" height="11" rx="1" fill="#fef3c7" class="scene-reveal"/>
-            ` : ""}
-            ${hasDrawer2 ? `
-              <g class="scene-reveal">
-                <rect x="212" y="134" width="34" height="13" rx="2" fill="#7f1d1d" stroke="#fca5a5" stroke-width="0.8"/>
-                <text x="229" y="143" text-anchor="middle" fill="#fecaca" font-size="8" text-decoration="line-through" font-family="monospace">1224</text>
-              </g>
-            ` : ""}
-          </g>
-
-          <g>
-            ${focusRing("arbol", 286, 22, 110, 130)}
-            <rect x="333" y="134" width="16" height="18" fill="#451a03"/>
-            <polygon points="341,28 296,82 386,82" fill="#14532d" stroke="#166534" stroke-width="1.5"/>
-            <polygon points="341,54 288,112 394,112" fill="#166534" stroke="#15803d" stroke-width="1.5"/>
-            <polygon points="341,80 282,138 400,138" fill="#15803d" stroke="#22c55e" stroke-width="1.5"/>
-            <polygon points="341,14 344,22 352,22 346,27 348,35 341,30 334,35 336,27 330,22 338,22" fill="#facc15"/>
-            ${hasTree1 ? `
-              <g class="scene-reveal">
-                <circle cx="297" cy="130" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
-                <circle cx="309" cy="127" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
-                <circle cx="321" cy="131" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
-                <circle cx="334" cy="128" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
-                <circle cx="347" cy="131" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
-                <circle cx="360" cy="127" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
-                <circle cx="372" cy="131" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
-                <circle cx="384" cy="129" r="3.5" fill="#ef4444" stroke="#fef08a" stroke-width="0.8"/>
-              </g>
-            ` : `
-              <circle cx="315" cy="128" r="2.5" fill="#7f1d1d"/>
-              <circle cx="342" cy="129" r="2.5" fill="#7f1d1d"/>
-              <circle cx="368" cy="128" r="2.5" fill="#7f1d1d"/>
-            `}
-            ${hasTree2 ? `
-              <g class="scene-reveal">
-                <rect x="323" y="42" width="36" height="18" rx="4" fill="#091812" stroke="#facc15" stroke-width="1.3"/>
-                <text x="341" y="54" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="bold" font-family="monospace">···8</text>
-              </g>
-            ` : ""}
-          </g>
-
-          <g>
-            <rect x="426" y="48" width="142" height="104" rx="8" fill="#1e293b" stroke="${safeUnlocked ? '#4ade80' : '#eab308'}" stroke-width="2.5"/>
-            <rect x="436" y="58" width="122" height="84" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+            <rect x="454" y="46" width="126" height="106" rx="8" fill="#1e293b" stroke="${safeUnlocked ? '#4ade80' : (attemptsLeft === 0 ? '#ef4444' : '#eab308')}" stroke-width="2.5"/>
+            <rect x="462" y="54" width="110" height="90" rx="5" fill="#0f172a"/>
             ${safeUnlocked ? `
-              <rect x="442" y="64" width="110" height="72" rx="4" fill="#fef3c7" class="scene-reveal"/>
-              <text x="497" y="92" text-anchor="middle" fill="#7f1d1d" font-size="11" font-weight="bold">🎟️ VALE CINE</text>
-              <text x="497" y="108" text-anchor="middle" fill="#92400e" font-size="9" font-weight="bold">CÓDIGO 2418</text>
-              <text x="497" y="124" text-anchor="middle" fill="#15803d" font-size="9" font-weight="bold">¡DESBLOQUEADO!</text>
+              <rect x="467" y="60" width="100" height="78" rx="4" fill="#fef3c7" class="scene-reveal"/>
+              <text x="517" y="88" text-anchor="middle" fill="#7f1d1d" font-size="10.5" font-weight="bold">🎟️ VALE CINE</text>
+              <text x="517" y="105" text-anchor="middle" fill="#92400e" font-size="8.5" font-weight="bold">CÓDIGO 7394</text>
+              <text x="517" y="122" text-anchor="middle" fill="#15803d" font-size="8.5" font-weight="bold">¡DESBLOQUEADO!</text>
             ` : `
-              <rect x="454" y="68" width="86" height="22" rx="4" fill="#040d09" stroke="#eab308" stroke-width="1.2"/>
-              <text x="497" y="83" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="bold" font-family="monospace" letter-spacing="3">
-                ${hasFire1 ? '2' : '?'}${hasWin1 ? '4' : '?'}${hasWin1 ? '1' : '?'}${hasTree1 ? '8' : '?'}
+              <rect x="476" y="65" width="82" height="22" rx="4" fill="#040d09" stroke="#eab308" stroke-width="1.2"/>
+              <text x="517" y="80" text-anchor="middle" fill="${attemptsLeft === 0 ? '#ef4444' : '#4ade80'}" font-size="12" font-weight="bold" font-family="monospace" letter-spacing="3">
+                ${attemptsLeft === 0 ? 'LOCK' : '????'}
               </text>
-              <circle cx="497" cy="114" r="16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
-              <circle cx="497" cy="114" r="6" fill="#eab308"/>
-              <line x1="497" y1="98" x2="497" y2="104" stroke="#f8fafc" stroke-width="2"/>
+              <circle cx="517" cy="112" r="15" fill="#1e293b" stroke="#94a3b8" stroke-width="2.2"/>
+              <circle cx="517" cy="112" r="5" fill="#eab308"/>
             `}
           </g>
 
-          <rect x="0" y="165" width="600" height="20" fill="rgba(4, 13, 9, 0.88)"/>
-          <text x="300" y="178" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="bold" letter-spacing="1">
+          <rect x="0" y="165" width="600" height="20" fill="rgba(4, 13, 9, 0.9)"/>
+          <text x="300" y="178" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="bold" letter-spacing="0.8">
             ${safeUnlocked
-              ? '🔓 CAJA FUERTE ABIERTA · RECOMPENSA DESBLOQUEADA'
-              : `PISTAS VISUALES REVELADAS: ${[hasFire1, hasWin1, hasTree1].filter(Boolean).length} DE 3 DÍGITOS EN ESCENA`}
+              ? '🔓 CAJA FUERTE ABIERTA · INVITACIÓN AL CINE DESBLOQUEADA'
+              : `INTENTOS RESTANTES: ${attemptsLeft}/3 · ${hasKey ? '🗝️ LLAVE EN INVENTARIO' : 'SIN LLAVE AÚN'}`}
           </text>
         </svg>
       `;
@@ -2805,13 +2810,15 @@
     }
 
     /* ==========================================================================
-       6. MINIJUEGO 1: ESCAPE ROOM REACTIVO (DÍA 8)
+       6. MINIJUEGO 1: ESCAPE ROOM DIFÍCIL (DÍA 8)
        ========================================================================== */
     function renderEscapeRoom(gift) {
       const erState = {
         inspected: new Set(),
         round2: new Set(),
         activeObj: null,
+        hasKey: false,
+        attemptsLeft: 3,
         safeUnlocked: false
       };
 
@@ -2824,17 +2831,17 @@
           <div class="er-hud">
             <span id="erCounter">Inspecciones: 0 / ${gift.objetos.length * 2}</span>
             <div class="er-inventory" id="erInventory">
-              <span style="color:#a7f3d0;">Pistas:</span>
-              <span id="erEmptyInv" style="color:#7da393;">ninguna aún</span>
+              <span style="color:#a7f3d0;">Inventario:</span>
+              <span id="erEmptyInv" style="color:#7da393;">vacío</span>
             </div>
             <button class="btn-secondary" id="erResetBtn" style="padding:0.35rem 0.7rem; font-size:0.78rem;">Reiniciar sala</button>
           </div>
           <div class="room-objects" id="erObjects"></div>
-          <div class="clue-screen" id="clueScreen">Toca un objeto para examinarlo y ver cómo reacciona la cabaña. Si lo tocas una segunda vez, mirarás más de cerca.</div>
+          <div class="clue-screen" id="clueScreen">Explora los objetos de la cabaña. Pulsa un objeto una segunda vez para revisarlo a fondo (puede esconder herramientas o notas).</div>
           <div class="safe-box">
             <div>
               <div style="font-weight:700; color:#fef3c7;">🔒 Caja fuerte (4 dígitos)</div>
-              <small style="color:#a7f3d0;">Escribe el código completo cuando lo tengas claro</small>
+              <small id="attemptsLabel" style="color:#fde68a;">Tienes 3 intentos antes del bloqueo</small>
             </div>
             <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
               <input type="text" id="safeCodeInput" maxlength="4" placeholder="0000" inputmode="numeric">
@@ -2850,9 +2857,19 @@
       const clueScreen = document.getElementById("clueScreen");
       const counterEl = document.getElementById("erCounter");
       const invEl = document.getElementById("erInventory");
+      const attemptsLabel = document.getElementById("attemptsLabel");
 
       function updateCabinScene() {
         sceneBanner.innerHTML = buildCabinSceneSVG(erState);
+      }
+
+      function addInventoryBadge(text) {
+        const emptySpan = document.getElementById("erEmptyInv");
+        if (emptySpan) emptySpan.remove();
+        const badge = document.createElement("span");
+        badge.className = "inv-badge";
+        badge.textContent = text;
+        invEl.appendChild(badge);
       }
 
       gift.objetos.forEach((obj) => {
@@ -2861,21 +2878,28 @@
         btn.innerHTML = `<span class="obj-icon">${obj.icono}</span><span class="obj-name">${obj.nombre}</span>`;
         btn.addEventListener("click", () => {
           objContainer.querySelectorAll(".room-item").forEach((el) => el.classList.remove("active-focus"));
-          btn.classList.add("inspected", "active-focus");
+          btn.classList.add("active-focus");
           erState.activeObj = obj.id;
+
+          if (obj.requiereLlave && !erState.hasKey) {
+            clueScreen.innerHTML = `<strong style="color:#fca5a5;">${obj.nombre}:</strong> ${obj.pistaBloqueada}`;
+            updateCabinScene();
+            return;
+          }
+
+          btn.classList.add("inspected");
 
           if (!erState.inspected.has(obj.id)) {
             erState.inspected.add(obj.id);
             clueScreen.textContent = `${obj.nombre}: ${obj.pista1}`;
-            const emptySpan = document.getElementById("erEmptyInv");
-            if (emptySpan) emptySpan.remove();
-            const badge = document.createElement("span");
-            badge.className = "inv-badge";
-            badge.textContent = `${obj.icono} ${obj.nombre}`;
-            invEl.appendChild(badge);
+            addInventoryBadge(`${obj.icono} ${obj.nombre}`);
           } else {
             erState.round2.add(obj.id);
             clueScreen.textContent = `${obj.nombre} (revisión a fondo): ${obj.pista2}`;
+            if (obj.daLlave && !erState.hasKey) {
+              erState.hasKey = true;
+              addInventoryBadge("🗝️ Llave de latón");
+            }
           }
 
           const totalChecks = erState.inspected.size + erState.round2.size;
@@ -2886,8 +2910,11 @@
       });
 
       document.getElementById("unlockSafeBtn").addEventListener("click", () => {
+        if (erState.safeUnlocked || erState.attemptsLeft <= 0) return;
+
         const val = document.getElementById("safeCodeInput").value.trim();
         const res = document.getElementById("safeResult");
+
         if (val === gift.codigoSecreto) {
           erState.safeUnlocked = true;
           erState.activeObj = null;
@@ -2895,13 +2922,29 @@
           triggerFestiveBurst(window.innerWidth / 2, window.innerHeight / 2);
           res.innerHTML = `
             <div class="gift-card">
-              <div class="gift-card-top"><span>🔓 Caja abierta</span><span class="postage-stamp">Código ${val}</span></div>
+              <div class="gift-card-top"><span>🍿 Sesión de Cine · 8 de diciembre</span><span class="postage-stamp">★ ENTRADA VIP</span></div>
               <div class="gift-heading">${gift.premioCabecera}</div>
               <p class="gift-text">${gift.premioTexto}</p>
+              <div class="gift-card-footer">
+                <span>Vale por 2 entradas + palomitas</span>
+                <span>Peli a tu elección</span>
+              </div>
             </div>
           `;
         } else {
-          res.innerHTML = `<p style="color:#fca5a5; font-weight:600;">No abre. Prueba a revisar los objetos dos veces para leer la pista detallada de cada uno.</p>`;
+          erState.attemptsLeft -= 1;
+          updateCabinScene();
+          if (erState.attemptsLeft > 0) {
+            attemptsLabel.textContent = `Código incorrecto · Quedan ${erState.attemptsLeft} intento(s)`;
+            attemptsLabel.style.color = "#fca5a5";
+            res.innerHTML = `<p style="color:#fca5a5; font-weight:600;">No abre. Asegúrate de encontrar la llave del cajón para leer la fórmula exacta y no gastar intentos.</p>`;
+          } else {
+            attemptsLabel.textContent = "🔒 Caja fuerte bloqueada por seguridad";
+            attemptsLabel.style.color = "#ef4444";
+            document.getElementById("safeCodeInput").disabled = true;
+            document.getElementById("unlockSafeBtn").disabled = true;
+            res.innerHTML = `<p style="color:#ef4444; font-weight:700;">Has agotado los 3 intentos y la caja fuerte se ha bloqueado. Pulsa "Reiniciar sala" arriba para volver a intentarlo.</p>`;
+          }
         }
       });
 
