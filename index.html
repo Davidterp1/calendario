@@ -2258,7 +2258,9 @@
 
     function isDayUnlocked(day) {
       const now = getCurrentTrustedDate();
-      return now.getMonth() === 11 && now.getDate() >= day;
+      // Adelantar 1 hora: a las 23:00 del día anterior equivale a las 00:00 del día `day`
+      const effectiveNow = new Date(now.getTime() + 60 * 60 * 1000);
+      return effectiveNow.getMonth() === 11 && effectiveNow.getDate() >= day;
     }
 
     /* ==========================================================================
@@ -3306,4 +3308,5 @@
     initApp();
   </script>
 </body>
-</html>  
+</html>
+```[cite: 1]
